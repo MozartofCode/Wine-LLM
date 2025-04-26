@@ -12,7 +12,7 @@ import { ComparisonView } from "@/components/comparison-view"
 import type { ModelType } from "@/lib/types"
 
 // Flask backend URL - use environment variable or default to localhost
-const FLASK_API_URL = process.env.NEXT_PUBLIC_FLASK_API_URL || "http://localhost:5000"
+const FLASK_API_URL = "http://localhost:5001"
 
 export function Chat() {
   const [messages, setMessages] = useState<

@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import openai
+from openai import OpenAI
 import os
 from dotenv import load_dotenv
 import time
@@ -14,7 +14,7 @@ app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes
 
 # Configure OpenAI
-openai.api_key = os.getenv("OPENAI_API_KEY")
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 # Configure Groq (if using their Python client)
 os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
@@ -53,20 +53,21 @@ def chat():
 
 def handle_openai_request(messages, system_prompt):
     """Handle request to OpenAI API"""
-    try:
-        response = openai.ChatCompletion.create(
-            model="gpt-4o",
+
+    try:        
+        response = client.chat.completions.create(
+            model="gpt-4.1",
             messages=[
                 {"role": "system", "content": system_prompt},
                 *[{"role": m["role"], "content": m["content"]} for m in messages]
-            ],
-            temperature=0.7,
-            max_tokens=800
+            ]
         )
+
         return response.choices[0].message.content
     except Exception as e:
         print(f"OpenAI API error: {str(e)}")
         return f"Error getting response from OpenAI: {str(e)}"
+
 
 def handle_groq_request(messages, system_prompt):
     """Handle request to Groq API"""
@@ -135,4 +136,4 @@ If asked about non-wine topics, politely redirect the conversation back to wine.
 """
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=True, port=5001)
