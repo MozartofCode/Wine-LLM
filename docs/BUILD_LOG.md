@@ -88,7 +88,7 @@ Phase 2. Each entry says what was built, why, and what was left out. Times are s
 | Grapes | 15 of 15 | The lesson is the page. It gained what other lessons say about the grape and links to places and words. |
 | Countries | 8 lessons, 11 countries | The lesson is the page. It gained links to its grapes, places and words. |
 | Places, like Barolo | 6 of 30 | New, under `/learn/places`, plus one list of all 30. |
-| Glossary terms | 6 of 41 | New, under `/learn/glossary`. The full glossary still has all 41. |
+| Glossary terms | 6 of 40 | New, under `/learn/glossary`. The full glossary still has all 40. |
 
 Each one has its own title, description, address tag and structured data, and is in the sitemap.
 
@@ -98,7 +98,7 @@ Each one has its own title, description, address tag and structured data, and is
 
 **Skipped for too little content.**
 - 24 places. No text beyond one line: Tokaj, Kakheti, Stellenbosch, Santorini, Bekaa Valley, Canelones, Niagara Peninsula, Sussex. Too little: Rioja, Marlborough, Mosel, Chianti, Barossa Valley, Napa Valley, Willamette Valley, Maipo Valley, Montalcino, Wachau, Hunter Valley, Alsace, Ribera del Duero, Vinho Verde, Sonoma, Priorat.
-- 35 terms. Closest to having enough: vintage, finish, lees, malolactic fermentation, phylloxera.
+- 34 terms. Closest to having enough: vintage, finish, lees, malolactic fermentation, phylloxera.
 
 **Site address.** `npm run build` now stops if `NEXT_PUBLIC_SITE_URL` is missing or local, so the sitemap can't point to localhost. To try a production build on your own computer, set `ALLOW_LOCAL_SITE_URL=1`.
 
@@ -109,3 +109,13 @@ Each one has its own title, description, address tag and structured data, and is
 **To check by someone with a source.**
 - The glossary says "Sec" on sparkling wine means "fairly sweet". It is usually described as only slightly sweet.
 - The Cabernet Sauvignon lesson dates the crossing to the 17th century. The exact date isn't known.
+
+# Phase 8: README and system design
+
+**Built.** A README that starts with the pitch, who it is for, a diagram and measured results, and [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) with the decisions, bugs, limits and a plan for growth.
+
+**Removed from the old README** because nothing measured backs them: that the wider embedding text "measurably improves" search, and that the two kinds of vector index find equally good results.
+
+**TODO for Bertan:** live link, screenshot, new demo video, interviews, results and decisions from feedback.
+
+**Not checked.** How GitHub draws the two diagrams. Look at them after pushing.
