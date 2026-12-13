@@ -2,6 +2,7 @@
 
     python scripts/benchmark.py reads --label before            # no AI calls
     python scripts/benchmark.py vectors --label before          # no AI calls
+    python scripts/benchmark.py lookups --label before          # chat without the AI answer
     python scripts/benchmark.py chat --label before             # 30 AI answers, costs money
     python scripts/benchmark.py reads --only explore_name -n 20
 
@@ -226,11 +227,39 @@ def run_chat(limit: int, pause: float) -> dict:
     return {"n": len(runs), "errors": len(runs) - len(ok), "summary": summary, "mean_tokens": tokens, "runs": runs}
 
 
+def run_lookups(rounds: int) -> dict:
+    """Everything chat does before the AI starts writing, without the AI."""
+    spent: dict = {}
+    retriever.embed_for_request = timed("embedding", spent, retriever.embed_for_request)
+    chat.run_searches = timed("search", spent, chat.run_searches)
+    chat.generate_recommendation = lambda query, history, wines: "No wines named here."
+    runs = []
+    for round_ in range(rounds):
+        for conversation in CHATS:
+            messages, shown = [], []
+            for question in conversation:
+                messages.append({"role": "user", "content": question})
+                spent.clear()
+                status, ms, data = call("/api/chat", {"messages": messages, "shown_ids": shown})
+                wines = [w["id"] for w in data.get("wines", [])]
+                runs.append({"round": round_ + 1, "question": question, "status": status, "ms": round(ms, 1),
+                             "stages": {k: round(v, 1) for k, v in spent.items()}, "wines": wines})
+                messages.append({"role": "assistant", "content": data.get("text", "")})
+                shown = wines[:6] or shown
+    searched = [r for r in runs if "search" in r["stages"]]  # the rest are "what is..." questions
+    ok = [r for r in searched if r["status"] == 200]
+    summary = {"n": len(searched), "errors": len(searched) - len(ok), **percentile_row([r["ms"] for r in ok]),
+               "embedding": percentile_row([r["stages"]["embedding"] for r in ok])}
+    print(json.dumps(summary))
+    return {**summary, "runs": runs}
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["reads", "vectors", "chat"])
+    parser.add_argument("kind", choices=["reads", "vectors", "lookups", "chat"])
     parser.add_argument("--label", required=True)
     parser.add_argument("-n", type=int, default=50, help="requests per read scenario")
+    parser.add_argument("--rounds", type=int, default=3, help="times to repeat the chat lookups")
     parser.add_argument("--only", help="only read scenarios whose name contains this")
     parser.add_argument("--limit", type=int, default=30, help="most chat messages to send")
     parser.add_argument("--pause", type=float, default=12, help="seconds between chat messages")
@@ -248,6 +277,8 @@ def main():
         results = run_reads(args.n, args.only)
     elif args.kind == "vectors":
         results = run_vectors(args.n)
+    elif args.kind == "lookups":
+        results = run_lookups(args.rounds)
     else:
         results = run_chat(args.limit, args.pause)
     OUT.mkdir(parents=True, exist_ok=True)
