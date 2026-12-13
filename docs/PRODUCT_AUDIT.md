@@ -68,7 +68,7 @@ The base is good: clear short lessons, real tasting notes, no accounts, clean li
 ### Explorer, Compare and errors
 
 - Compare only searches the 100 top-scored wines of 111,567.
-- Explorer filters, sort and page are not saved in the URL, so a filtered view cannot be shared and Back loses it. The README says otherwise only for links that are typed or generated.
+- Explorer filters, sort and page are not saved in the URL, so a filtered view cannot be shared and Back loses it.
 - Sorting has no tie-breaker, so many wines with equal scores can repeat or be skipped between pages. From the code; to be confirmed against the live database.
 - Each keystroke in the price box sends a request, and slow replies can overwrite newer ones.
 - When the database is down, Explorer says "No wines match those filters" and a wine page returns 404. Search engines could drop those pages. Confirmed in the browser.
@@ -76,7 +76,7 @@ The base is good: clear short lessons, real tasting notes, no accounts, clean li
 ### Focus and design
 
 - The home page leads with "Find your next favorite bottle", which speaks to shoppers. Learning is the second of three cards.
-- The menu has 18 links in 5 groups plus Passport. A new learner is not told where to start, and a returning one is not told what is next.
+- The menu has 20 links in 5 groups, plus Passport. A new learner is not told where to start, and a returning one is not told what is next.
 - The look is generic: Arial, pastel gradients, emoji icons and near-identical cards.
 - Most pages built as client pages (chat, explore, quiz, pair, compare) share the title "Pour Decisions".
 
