@@ -15,18 +15,22 @@ A quick walkthrough of the sommelier chat, Explorer, interactive map, and Compar
 ## Key Features
 
 **Sommelier chat** (`/chat`)
-- Ask things like "I'm having seafood tonight; what French wine pairs well?" — the model recommends only from wines actually retrieved via vector search, and says so if nothing fits well.
+- Ask things like "I'm having seafood tonight; what French wine pairs well?" — the model recommends only from wines actually retrieved from the database. Grapes, places, styles and prices in the question become filters, follow-ups like "show me something cheaper" work, and a word search takes over when embeddings are unavailable.
 - After a wine-bearing answer, quick **Refine** chips ("Cheaper," "Bolder," "Different region," "Lighter") let you steer the same conversation without retyping.
 
 **Discovery, for people who don't know what to ask**
 - **Guided Taste Quiz** (`/quiz`): a 4-question flow (wine type, budget, occasion, flavor) that hands off a pre-filled prompt straight into chat.
 - **"What's for Dinner?" Pairing Tool** (`/pair`): pick a dish or cuisine and get grounded pairings in a dedicated results layout (a "Sommelier's Note" card + a wine grid) — not a chat bubble.
-- **Wine of the Day**: a deterministic daily pick (same wine for everyone, all day), featured on the homepage.
+- **Wine of the Day**: a deterministic daily pick (same wine for everyone, all day), shown on `/today`.
+
+**Practice** (`/practice`)
+- **Review** (`/practice/review`): 199 cards made from the lessons, brought back at growing intervals (Leitner boxes, 0 to 90 days). Missed lesson questions join automatically, and the weakest topics are listed. Saved only in the browser.
+- **Read a tasting note** (`/practice/notes`): a real critic's note with the grape hidden. Judge its structure, then pick between similar grapes.
 
 **Daily habit & games** (no account; progress lives in the browser)
 - **Today** (`/today`): a three-minute daily edition, the same for everyone: Blind Guess, a 60-second lesson, a word of the day, a wine-history fact, the daily pour and a weekly theme (plus a weekend bottle pick under $25). Streaks are tracked in `localStorage`.
 - **Blind Guess** (`/play/blind`): a real critic's note with every grape, place and producer word redacted (`API/games/blind.py`). Five guesses, a clue after each miss, and a shareable emoji result.
-- **Unlimited games** (`/play`): Higher or Lower (guess the pricier bottle), Grape Match (match 4 notes to 4 grapes) and Map Drop (find famous regions on the world map).
+- **Unlimited games** (on `/practice`): Higher or Lower (guess the pricier bottle), Grape Match (match 4 notes to 4 grapes) and Map Drop (find famous regions on the world map).
 - Daily content pools live in `frontend/content/daily/*.json` and are picked by UTC date (`frontend/lib/daily.ts`).
 
 **Wine Academy** (`/learn`)
@@ -42,7 +46,7 @@ A quick walkthrough of the sommelier chat, Explorer, interactive map, and Compar
 - Lesson stamps, streaks, game high scores and wines you've marked "I tried this", grouped by country. A private transfer link (code in the URL hash, never sent to a server) moves progress to another device.
 
 **Browsing & filtering**
-- **Wine Explorer** (`/explore`): browse and filter all 111K+ wines with multi-select variety and country pickers (searchable for the 697 varieties), sort by price or rating, and removable filter chips. Deep-linkable (`/explore?variety=Sangiovese&country=Italy`).
+- **Wine Explorer** (`/explore`): search all 111K+ wines by name, and filter with multi-select variety and country pickers (searchable for the 697 varieties), sort by price or rating, and removable filter chips. Deep-linkable (`/explore?variety=Sangiovese&country=Italy`).
 - **Country Explorer** (`/map`): an interactive world map — hover a country to see its name, click to jump straight into the Explorer filtered to that country.
 
 **Comparing & sharing**

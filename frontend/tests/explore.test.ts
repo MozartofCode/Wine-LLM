@@ -15,6 +15,7 @@ describe("explorer address", () => {
 
   it("ignores defaults and nonsense", () => {
     expect(roundTrip("sort=points_desc&page=1")).toBe("")
+    expect(roundTrip("page=99999")).toBe("page=100")
     expect(roundTrip("sort=drop&page=-4&price_min=abc&price_max=-5&variety=")).toBe("")
   })
 })

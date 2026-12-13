@@ -4,6 +4,9 @@
 export const SORTS = { points_desc: "Top rated", price_asc: "Price: low to high", price_desc: "Price: high to low" } as const
 export type Sort = keyof typeof SORTS
 
+/** The API stops here too: skipping further into 111,567 wines times out. */
+export const MAX_PAGE = 100
+
 export interface ExploreFilters {
   q: string
   varieties: string[]
@@ -25,7 +28,7 @@ export function readFilters(params: URLSearchParams): ExploreFilters {
     priceMin: price(params.get("price_min")),
     priceMax: price(params.get("price_max")),
     sort: sort in SORTS ? (sort as Sort) : "points_desc",
-    page: Math.max(1, parseInt(params.get("page") ?? "1", 10) || 1),
+    page: Math.min(MAX_PAGE, Math.max(1, parseInt(params.get("page") ?? "1", 10) || 1)),
   }
 }
 

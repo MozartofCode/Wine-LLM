@@ -16,7 +16,7 @@ async function getCountries(): Promise<string[]> {
 }
 
 export const metadata = {
-  title: "Explore by Country | Pour Decisions",
+  title: "Browse by country | Pour Decisions",
   description: "Browse wines from around the world on an interactive map.",
 }
 

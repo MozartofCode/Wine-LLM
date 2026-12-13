@@ -70,7 +70,7 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-900 text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose-900 text-white">
             <EyeOff className="h-4 w-4" />
           </span>
           <div>

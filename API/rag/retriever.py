@@ -341,8 +341,9 @@ def get_wine_of_the_day() -> dict | None:
     # UTC, so it changes at the same moment as the other daily content.
     seed = datetime.now(timezone.utc).date().isoformat()
     offset = int(hashlib.sha256(seed.encode()).hexdigest(), 16) % total
-    resp = client.table("wines").select(PUBLIC_COLUMNS).order("id").range(offset, offset).execute()
-    return resp.data[0] if resp.data else None
+    # Id only: skipping through full rows this deep runs into the statement timeout.
+    row = client.table("wines").select("id").order("id").range(offset, offset).execute().data
+    return get_wine(row[0]["id"]) if row else None
 
 
 def get_wine(wine_id: int) -> dict | None:

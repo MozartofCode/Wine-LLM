@@ -116,7 +116,8 @@ def _list_param(name):
 @app.route("/api/wines", methods=["GET"])
 def wines():
     try:
-        page = max(int(request.args.get("page", 1)), 1)
+        # Skipping very far into the list times out; the Explorer stops at the same page.
+        page = min(max(int(request.args.get("page", 1)), 1), 100)
         page_size = min(max(int(request.args.get("page_size", 24)), 1), 100)
         price_min = request.args.get("price_min", type=float)
         price_max = request.args.get("price_max", type=float)

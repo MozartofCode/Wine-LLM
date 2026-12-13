@@ -22,7 +22,7 @@ import { WineCard } from "@/components/wine-card"
 import { Nav } from "@/components/nav"
 import type { Wine } from "@/lib/types"
 import { API_URL } from "@/lib/api"
-import { SORTS, readFilters, writeFilters, type ExploreFilters, type Sort } from "@/lib/explore-params"
+import { MAX_PAGE, SORTS, readFilters, writeFilters, type ExploreFilters, type Sort } from "@/lib/explore-params"
 import { ChevronLeft, ChevronRight, Search, X } from "lucide-react"
 
 const PAGE_SIZE = 24
@@ -160,7 +160,7 @@ export function ExploreContent() {
 
   const { varieties, countries, page } = filters
   const total = result?.total ?? 0
-  const totalPages = Math.max(Math.ceil(total / PAGE_SIZE), 1)
+  const totalPages = Math.min(Math.max(Math.ceil(total / PAGE_SIZE), 1), MAX_PAGE)
   const lessonSlug = varieties.length === 1 ? VARIETY_TO_GRAPE_SLUG[varieties[0]] : undefined
 
   const chips = [
@@ -311,13 +311,14 @@ export function ExploreContent() {
               <ChevronLeft className="mr-1 h-4 w-4" /> Previous
             </Button>
             <span className="text-sm text-ink/70">
-              Page {page.toLocaleString("en-US")} of {totalPages.toLocaleString("en-US")}
+              Page {page} of {totalPages}
             </span>
             <Button variant="outline" disabled={page >= totalPages} onClick={() => goTo(page + 1)}>
               Next <ChevronRight className="ml-1 h-4 w-4" />
             </Button>
           </nav>
         )}
+        {page >= MAX_PAGE && <p className="mt-3 text-center text-sm text-ink/70">The list stops here. Add a filter to see other wines.</p>}
       </main>
     </div>
   )
