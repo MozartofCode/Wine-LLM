@@ -299,8 +299,9 @@ def list_wines(
     start = (page - 1) * page_size
     end = start + page_size - 1
     # Many wines share a score or price; the id keeps pages from repeating or skipping any.
+    # (Don't add nullsfirst: it stops Postgres using the index, 12 ms becomes 5 s.)
     try:
-        response = query.order(column, desc=desc, nullsfirst=False).order("id").range(start, end).execute()
+        response = query.order(column, desc=desc).order("id").range(start, end).execute()
     except APIError as exc:
         if exc.code == "PGRST103":  # a page past the end, e.g. from an old link
             return {"wines": [], "total": 0, "page": page, "page_size": page_size}
@@ -321,6 +322,15 @@ def get_wines_by_ids(ids: list[int]) -> list[dict]:
     response = client.table("wines").select(PUBLIC_COLUMNS).in_("id", ids).execute()
     by_id = {w["id"]: w for w in response.data}
     return [by_id[i] for i in ids if i in by_id]
+
+
+def find_wine_by_title(title: str) -> dict | None:
+    """The wine someone asks about by name, e.g. from a wine page."""
+    name = name_query(title)
+    if not name:
+        return None
+    rows = get_supabase_client().rpc("wines_named", {"q": name}).select(PUBLIC_COLUMNS).limit(20).execute().data or []
+    return min(rows, key=lambda w: abs(len(w["title"]) - len(title)), default=None)
 
 
 def get_wine_of_the_day() -> dict | None:

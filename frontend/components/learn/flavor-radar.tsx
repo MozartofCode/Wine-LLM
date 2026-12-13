@@ -21,17 +21,17 @@ export function FlavorRadar({ profile, name }: { profile: NonNullable<Lesson["pr
       <div className="h-56 w-full" role="img" aria-label={`${name} profile: ${summary}`}>
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart data={data} outerRadius="72%">
-            <PolarGrid stroke="#fecdd3" />
-            <PolarAngleAxis dataKey="trait" tick={{ fill: "#881337", fontSize: 12 }} />
+            <PolarGrid stroke="#DCC8CF" />
+            <PolarAngleAxis dataKey="trait" tick={{ fill: "#17251F", fontSize: 12 }} />
             <PolarRadiusAxis domain={[0, 5]} tick={false} axisLine={false} />
-            <Radar dataKey="value" stroke="#be123c" fill="#be123c" fillOpacity={0.35} isAnimationActive={false} />
+            <Radar dataKey="value" stroke="#761D3B" fill="#761D3B" fillOpacity={0.35} isAnimationActive={false} />
           </RadarChart>
         </ResponsiveContainer>
       </div>
-      <dl className="mt-1 grid grid-cols-5 gap-1 text-center text-[11px] text-rose-800">
+      <dl className="mt-1 grid grid-cols-5 gap-1 text-center text-[11px] text-ink/70">
         {LABELS.map((l, i) => (
           <div key={l}>
-            <dt className="sr-only">{l}</dt>
+            <dt>{l}</dt>
             <dd>
               <span className="font-bold">{data[i].value}</span>/5
             </dd>

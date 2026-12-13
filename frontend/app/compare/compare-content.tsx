@@ -6,15 +6,17 @@ import { Nav } from "@/components/nav"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ShareButton } from "@/components/share-button"
 import { WinePickerInput } from "@/components/wine-picker-input"
-import { DollarSign, Grape, MapPin, Building2, FileText, Plus, X } from "lucide-react"
+import { Award, DollarSign, Grape, MapPin, Building2, FileText, Plus, X } from "lucide-react"
 import { parseIdsParam, fetchWinesByIds } from "@/lib/wine-ids"
-import { getWineVisual } from "@/lib/wine-visual"
+import { getWineCategory } from "@/lib/wine-visual"
+import { Glass, STYLE_COLORS } from "@/components/glass"
 import { shortWineTitle } from "@/lib/wine-format"
 import type { Wine } from "@/lib/types"
 
 const MAX_COMPARE = 3
 
 const ROWS: { label: string; icon: typeof DollarSign; render: (w: Wine) => React.ReactNode }[] = [
+  { label: "Score", icon: Award, render: (w) => (w.points != null ? `${w.points} / 100` : "—") },
   { label: "Price", icon: DollarSign, render: (w) => (w.price != null ? `$${w.price.toFixed(0)}` : "—") },
   { label: "Variety", icon: Grape, render: (w) => w.variety || "—" },
   {
@@ -32,6 +34,7 @@ export function CompareContent() {
 
   const [selected, setSelected] = useState<Wine[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     const ids = parseIdsParam(searchParams.get("ids"), MAX_COMPARE)
@@ -40,9 +43,13 @@ export function CompareContent() {
       setIsLoading(false)
       return
     }
+    // Adding or removing a wine updates the address too; it's already on screen.
+    if (ids.length === selected.length && ids.every((id, i) => selected[i].id === id)) return
     setIsLoading(true)
+    setFailed(false)
     fetchWinesByIds(ids)
       .then(setSelected)
+      .catch(() => setFailed(true))
       .finally(() => setIsLoading(false))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams.get("ids")])
@@ -70,7 +77,7 @@ export function CompareContent() {
       <Nav />
 
       <main className="flex-1 container mx-auto px-4 py-12 max-w-5xl">
-        <h1 className="mb-8 text-center text-3xl font-bold text-rose-900">Compare Wines</h1>
+        <h1 className="mb-6 text-center text-4xl text-ink">Compare wines</h1>
 
         {selected.length < MAX_COMPARE && (
           <div className="mx-auto mb-6 max-w-md">
@@ -91,7 +98,6 @@ export function CompareContent() {
                 </div>
               )
             }
-            const visual = getWineVisual(wine.variety)
             return (
               <div
                 key={wine.id}
@@ -105,9 +111,7 @@ export function CompareContent() {
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
-                <div className={`flex h-8 w-8 items-center justify-center rounded-full text-sm ${visual.bg}`}>
-                  {visual.emoji}
-                </div>
+                <Glass color={STYLE_COLORS[getWineCategory(wine.variety)]} className="h-8 w-8" />
                 <p className="line-clamp-2 text-xs font-semibold leading-snug text-rose-900">
                   {shortWineTitle(wine.title)}
                 </p>
@@ -122,7 +126,11 @@ export function CompareContent() {
               <Skeleton key={i} className="h-32 rounded-lg" />
             ))}
           </div>
-        ) : selected.length >= 2 ? (
+        ) : failed ? (
+          <p className="text-center text-ink/75">These wines didn&apos;t load. Refresh the page to try again.</p>
+        ) : selected.length < 2 ? (
+          <p className="text-center text-ink/70">Add {selected.length === 0 ? "two or three wines" : "one more wine"} to see them side by side.</p>
+        ) : (
           <>
             <div className="overflow-x-auto rounded-3xl border border-rose-200 bg-white shadow-sm">
               <div
@@ -131,15 +139,12 @@ export function CompareContent() {
               >
                 <div className="border-b border-r border-rose-100 bg-rose-50/50" />
                 {selected.map((wine) => {
-                  const visual = getWineVisual(wine.variety)
-                  return (
+                        return (
                     <div
                       key={wine.id}
                       className="flex flex-col items-center gap-2 border-b border-rose-100 bg-rose-50/50 px-4 py-5 text-center"
                     >
-                      <div className={`flex h-10 w-10 items-center justify-center rounded-full text-lg ${visual.bg}`}>
-                        {visual.emoji}
-                      </div>
+                      <Glass color={STYLE_COLORS[getWineCategory(wine.variety)]} />
                       <p className="text-sm font-semibold leading-snug text-rose-900">
                         {shortWineTitle(wine.title)}
                       </p>
@@ -176,7 +181,7 @@ export function CompareContent() {
               <ShareButton title="Wine Comparison" text="Compare these wines on Pour Decisions" />
             </div>
           </>
-        ) : null}
+        )}
       </main>
     </div>
   )

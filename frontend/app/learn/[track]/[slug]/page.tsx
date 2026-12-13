@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Clock, Lightbulb } from "lucide-react"
+import { Glass, grapeColor } from "@/components/glass"
 import { Nav } from "@/components/nav"
 import { FlavorRadar } from "@/components/learn/flavor-radar"
 import { LessonActions } from "@/components/learn/lesson-actions"
@@ -44,9 +45,7 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
         </nav>
 
         <header className="mt-3">
-          <span className="text-4xl" aria-hidden>
-            {lesson.emoji}
-          </span>
+          {lesson.track === "grapes" && <Glass color={grapeColor(lesson.slug)} className="h-14 w-14" />}
           <h1 className="mt-2 text-4xl text-ink">{lesson.title}</h1>
           <p className="mt-2 text-lg text-rose-800/90">{lesson.summary}</p>
           <p className="mt-3 flex items-center gap-3 text-sm text-rose-600">

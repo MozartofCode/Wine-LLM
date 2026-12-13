@@ -16,7 +16,7 @@ async function getCountries(): Promise<string[]> {
 }
 
 export const metadata = {
-  title: "Explore by Country — Pour Decisions",
+  title: "Explore by Country | Pour Decisions",
   description: "Browse wines from around the world on an interactive map.",
 }
 
@@ -30,7 +30,7 @@ export default async function MapPage() {
 
       <main className="container mx-auto px-4 py-12 max-w-5xl">
         <div className="mb-8 text-center">
-          <h1 className="text-4xl text-ink">Explore by Country</h1>
+          <h1 className="text-4xl text-ink">Browse by country</h1>
           <p className="mt-2 text-rose-700">Hover a highlighted country to see its name, click to browse its wines.</p>
         </div>
 

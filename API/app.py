@@ -11,7 +11,13 @@ from flask_limiter import Limiter  # noqa: E402
 from flask_limiter.util import get_remote_address  # noqa: E402
 from werkzeug.middleware.proxy_fix import ProxyFix  # noqa: E402
 
-from games.blind import get_daily_blind, get_grape_match_round, get_random_wines  # noqa: E402
+from games.blind import (  # noqa: E402
+    PRACTICE_VARIETIES,
+    get_daily_blind,
+    get_grape_match_round,
+    get_practice_note,
+    get_random_wines,
+)
 from places.communities import (  # noqa: E402
     KINDS,
     PRICE_TIERS,
@@ -141,7 +147,12 @@ def wine_detail(wine_id):
     wine = get_wine(wine_id)
     if wine is None:
         return jsonify({"error": "Wine not found"}), 404
-    return jsonify({"wine": wine, "similar": get_similar_wines(wine_id)})
+    try:
+        similar = get_similar_wines(wine_id)
+    except Exception as e:  # the wine itself is worth showing without them
+        log.exception("similar wines failed: %s", e)
+        similar = []
+    return jsonify({"wine": wine, "similar": similar})
 
 
 @app.route("/api/wines/batch", methods=["GET"])
@@ -194,6 +205,20 @@ def play_grape_match():
     except Exception as e:
         log.exception("grape match failed: %s", e)
         return jsonify({"error": GENERIC_ERROR}), 500
+
+
+@app.route("/api/practice/note", methods=["GET"])
+@limiter.limit("30 per minute")
+def practice_note():
+    """A real tasting note for one of the course grapes, with the grape hidden."""
+    grape = request.args.get("grape", "")
+    if grape not in PRACTICE_VARIETIES:
+        return jsonify({"error": "grape must be one of the course grapes"}), 400
+    # A batch can contain no fair note, so try a second one before giving up.
+    puzzle = get_practice_note(grape) or get_practice_note(grape)
+    if puzzle is None:
+        return jsonify({"error": "No note available"}), 404
+    return jsonify(puzzle)
 
 
 @app.route("/api/simulate", methods=["POST"])

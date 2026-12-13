@@ -41,7 +41,14 @@ GUESSABLE_VARIETIES = [
 ALIASES = {
     "Shiraz": "Syrah",
     "Pinot Grigio": "Pinot Gris",
+    "Garnacha": "Grenache",
 }
+
+# The grapes that have a lesson, so a practice answer can link to one.
+PRACTICE_VARIETIES = [
+    "Cabernet Sauvignon", "Merlot", "Pinot Noir", "Syrah", "Grenache", "Tempranillo", "Sangiovese", "Nebbiolo",
+    "Malbec", "Zinfandel", "Chardonnay", "Sauvignon Blanc", "Riesling", "Pinot Gris", "Chenin Blanc",
+]
 
 # Extra words that would make each grape too easy (synonyms, signature regions).
 GIVEAWAYS = {
@@ -64,6 +71,7 @@ GIVEAWAYS = {
     "Gewürztraminer": ["gewürztraminer", "gewurztraminer", "gewürz", "traminer"],
     "Gamay": ["gamay", "beaujolais", "morgon", "fleurie"],
     "Grenache": ["grenache", "garnacha", "châteauneuf"],
+    "Chenin Blanc": ["chenin", "blanc", "vouvray", "steen"],
 }
 
 COUNTRY_ADJECTIVES = [
@@ -74,6 +82,7 @@ COUNTRY_ADJECTIVES = [
 
 MASK = "▇▇▇"
 LAUNCH_DATE = date(2026, 11, 16)
+PRACTICE_BATCH = 15
 _DATASET_LABELS = GUESSABLE_VARIETIES + list(ALIASES.keys())
 
 
@@ -203,3 +212,36 @@ def get_grape_match_round(size: int = 4) -> list[dict]:
         if rows:
             rounds.append(_public_puzzle(rows[0]))
     return rounds
+
+
+_STRUCTURE_RE = re.compile(r"\b(?:tannins?|tannic|acid\w*|bod(?:y|ied)|crisp|sweet\w*|dry|full|light|rich)\b", re.IGNORECASE)
+
+
+def _names_another_grape(note: str, variety: str) -> bool:
+    others = {v for v in _DATASET_LABELS + PRACTICE_VARIETIES if canonical_variety(v) != variety}
+    return any(re.search(rf"(?<!\w){re.escape(v)}(?!\w)", note, re.IGNORECASE) for v in others)
+
+
+def best_practice_note(wines: list[dict], variety: str) -> dict | None:
+    """The note that says most about structure. Short notes and notes that name
+    another grape ("blended with Merlot") are not fair questions."""
+    fair = [w for w in wines if len(w["description"]) >= 150 and not _names_another_grape(w["description"], variety)]
+    return max(fair, key=lambda w: len(set(m.lower() for m in _STRUCTURE_RE.findall(w["description"]))), default=None)
+
+
+def get_practice_note(variety: str) -> dict | None:
+    """A random real note for one grape, with the grape hidden."""
+    client = get_supabase_client()
+    labels = [variety] + [k for k, v in ALIASES.items() if v == variety]
+
+    def query(count=None):
+        return client.table("wines").select("id", count=count).in_("variety", labels).gte("points", 87)
+
+    total = query("exact").limit(1).execute().count or 0
+    if total == 0:
+        return None
+    offset = random.randrange(max(total - PRACTICE_BATCH, 0) + 1)
+    ids = [r["id"] for r in query().order("id").range(offset, offset + PRACTICE_BATCH - 1).execute().data or []]
+    wines = client.table("wines").select(PUBLIC_COLUMNS).in_("id", ids).execute().data or []
+    wine = best_practice_note(wines, variety)
+    return {**_public_puzzle(wine), "title": wine["title"]} if wine else None

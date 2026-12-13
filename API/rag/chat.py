@@ -5,13 +5,21 @@ import re
 
 from rag.generator import generate_recommendation
 from rag.query import is_follow_up, is_knowledge_question, normalise, read_refinement
-from rag.retriever import drop_seen_places, get_wines_by_ids, plan_chat_searches, run_searches
+from rag.retriever import (
+    drop_seen_places,
+    find_wine_by_title,
+    get_wines_by_ids,
+    plan_chat_searches,
+    run_searches,
+)
 
 # Everything here is paid for per token, so keep what we accept small.
 MAX_MESSAGE_CHARS = 600
 MAX_REPLY_CHARS = 2000
 MAX_HISTORY = 8
 MAX_SHOWN = 6
+
+_ABOUT_RE = re.compile(r"^\s*(?:please )?tell me (?:more )?about (.+)$", re.IGNORECASE)
 
 
 class BadRequest(ValueError):
@@ -58,6 +66,11 @@ def answer(messages: list[dict], shown_ids: list[int]) -> dict:
 
     if is_knowledge_question(query) and not (earlier and is_follow_up(query)):
         return {"text": generate_recommendation(query, history, None), "wines": []}
+
+    about = _ABOUT_RE.match(query)
+    wine = find_wine_by_title(about.group(1)) if about else None
+    if wine:
+        return {"text": generate_recommendation(query, history, [wine]), "wines": [wine]}
 
     shown = get_wines_by_ids(shown_ids) if earlier and is_follow_up(query) else []
     searches, exclude = plan_chat_searches(query, earlier, shown)

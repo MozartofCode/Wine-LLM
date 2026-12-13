@@ -13,7 +13,6 @@ export function parseIdsParam(param: string | null, max: number): number[] {
 export async function fetchWinesByIds(ids: number[]): Promise<Wine[]> {
   if (ids.length === 0) return []
   const res = await fetch(`${API_URL}/api/wines/batch?ids=${ids.join(",")}`)
-  if (!res.ok) return []
-  const data = await res.json()
-  return data.wines || []
+  if (!res.ok) throw new Error("Failed to load wines")
+  return (await res.json()).wines
 }

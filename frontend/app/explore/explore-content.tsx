@@ -2,7 +2,7 @@
 
 import { VARIETY_TO_GRAPE_SLUG } from "@/content/learn/grapes"
 
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -22,13 +22,10 @@ import { WineCard } from "@/components/wine-card"
 import { Nav } from "@/components/nav"
 import type { Wine } from "@/lib/types"
 import { API_URL } from "@/lib/api"
-import { ChevronLeft, ChevronRight, X } from "lucide-react"
+import { SORTS, readFilters, writeFilters, type ExploreFilters, type Sort } from "@/lib/explore-params"
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react"
 
 const PAGE_SIZE = 24
-
-function csvParam(param: string | null): string[] {
-  return param ? param.split(",").filter(Boolean) : []
-}
 
 interface MultiSelectPopoverProps {
   label: string
@@ -51,7 +48,7 @@ function MultiSelectPopover({ label, options, selected, onChange, searchable }: 
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" className="w-full justify-start font-normal mt-1">
+        <Button variant="outline" className="mt-1 w-full justify-start truncate font-normal">
           {selected.length > 0 ? `${label} (${selected.length})` : `All ${label.toLowerCase()}`}
         </Button>
       </PopoverTrigger>
@@ -68,7 +65,7 @@ function MultiSelectPopover({ label, options, selected, onChange, searchable }: 
           {filtered.map((option) => (
             <label
               key={option}
-              className="flex items-center gap-2 rounded px-1.5 py-1 text-sm hover:bg-rose-50 cursor-pointer"
+              className="flex items-center gap-2 rounded px-1.5 py-1.5 text-sm hover:bg-paper cursor-pointer"
             >
               <Checkbox checked={selected.includes(option)} onCheckedChange={() => toggle(option)} />
               {option}
@@ -81,171 +78,226 @@ function MultiSelectPopover({ label, options, selected, onChange, searchable }: 
   )
 }
 
+const TYPING_PAUSE_MS = 350
+
+const RELATED = [
+  { href: "/map", label: "Browse by country" },
+  { href: "/compare", label: "Compare bottles" },
+  { href: "/pair", label: "Pair with food" },
+  { href: "/quiz", label: "Find your taste" },
+  { href: "/near", label: "Wine near me" },
+]
+
+/** A text box that tells the page about changes once typing pauses. */
+function usePausedInput(value: string, onChange: (v: string) => void) {
+  const [text, setText] = useState(value)
+  const [sent, setSent] = useState(value)
+
+  // The address changed elsewhere (back button, "clear"): show that instead.
+  if (value !== sent) {
+    setSent(value)
+    if (value !== text.trim()) setText(value)
+  }
+
+  useEffect(() => {
+    if (text.trim() === value) return
+    const timer = setTimeout(() => {
+      setSent(text.trim())
+      onChange(text.trim())
+    }, TYPING_PAUSE_MS)
+    return () => clearTimeout(timer)
+  }, [text, value, onChange])
+
+  return [text, setText] as const
+}
+
 export function ExploreContent() {
   const searchParams = useSearchParams()
+  const query = searchParams.toString()
+  const filters = useMemo(() => readFilters(new URLSearchParams(query)), [query])
 
-  const [varietyOptions, setVarietyOptions] = useState<string[]>([])
-  const [countryOptions, setCountryOptions] = useState<string[]>([])
+  const [options, setOptions] = useState<{ varieties: string[]; countries: string[] }>({ varieties: [], countries: [] })
+  const [result, setResult] = useState<{ wines: Wine[]; total: number } | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
-  const [varieties, setVarieties] = useState<string[]>(() => csvParam(searchParams.get("variety")))
-  const [countries, setCountries] = useState<string[]>(() => csvParam(searchParams.get("country")))
-  const [sort, setSort] = useState("points_desc")
-  const [priceMin, setPriceMin] = useState("")
-  const [priceMax, setPriceMax] = useState("")
-  const [page, setPage] = useState(1)
+  const update = useCallback((change: Partial<ExploreFilters>) => {
+    // Read the live address: two quick changes must not undo each other.
+    const current = readFilters(new URLSearchParams(window.location.search))
+    const next = writeFilters({ ...current, page: 1, ...change }).toString()
+    window.history.pushState(null, "", next ? `/explore?${next}` : "/explore")
+  }, [])
 
-  const [wines, setWines] = useState<Wine[]>([])
-  const [total, setTotal] = useState(0)
-  const [isLoading, setIsLoading] = useState(true)
+  const [q, setQ] = usePausedInput(filters.q, useCallback((v: string) => update({ q: v }), [update]))
+  const [priceMin, setPriceMin] = usePausedInput(filters.priceMin, useCallback((v: string) => update({ priceMin: v }), [update]))
+  const [priceMax, setPriceMax] = usePausedInput(filters.priceMax, useCallback((v: string) => update({ priceMax: v }), [update]))
 
   useEffect(() => {
     fetch(`${API_URL}/api/wines/filters`)
       .then((r) => r.json())
-      .then((data) => {
-        setVarietyOptions(data.varieties || [])
-        setCountryOptions(data.countries || [])
-      })
+      .then((data) => setOptions({ varieties: data.varieties || [], countries: data.countries || [] }))
       .catch(() => {})
   }, [])
 
   useEffect(() => {
-    setIsLoading(true)
-    const params = new URLSearchParams({ page: String(page), page_size: String(PAGE_SIZE), sort })
-    if (varieties.length > 0) params.set("variety", varieties.join(","))
-    if (countries.length > 0) params.set("country", countries.join(","))
-    if (priceMin) params.set("price_min", priceMin)
-    if (priceMax) params.set("price_max", priceMax)
+    const controller = new AbortController()
+    const params = writeFilters(filters)
+    params.set("page_size", String(PAGE_SIZE))
+    setResult(null)
+    setFailed(false)
 
-    fetch(`${API_URL}/api/wines?${params.toString()}`)
-      .then((r) => r.json())
-      .then((data) => {
-        setWines(data.wines || [])
-        setTotal(data.total || 0)
+    fetch(`${API_URL}/api/wines?${params}`, { signal: controller.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status))
+        return r.json()
       })
-      .finally(() => setIsLoading(false))
-  }, [varieties, countries, sort, priceMin, priceMax, page])
+      .then((data) => setResult({ wines: data.wines, total: data.total }))
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true)
+      })
+    return () => controller.abort()
+  }, [filters, attempt])
 
+  const { varieties, countries, page } = filters
+  const total = result?.total ?? 0
   const totalPages = Math.max(Math.ceil(total / PAGE_SIZE), 1)
-
-  const resetToFirstPage = <T,>(setter: (v: T) => void) => (value: T) => {
-    setter(value)
-    setPage(1)
-  }
+  const lessonSlug = varieties.length === 1 ? VARIETY_TO_GRAPE_SLUG[varieties[0]] : undefined
 
   const chips = [
-    ...varieties.map((v) => ({ label: v, remove: () => resetToFirstPage(setVarieties)(varieties.filter((x) => x !== v)) })),
-    ...countries.map((c) => ({ label: c, remove: () => resetToFirstPage(setCountries)(countries.filter((x) => x !== c)) })),
+    ...varieties.map((v) => ({ label: v, remove: () => update({ varieties: varieties.filter((x) => x !== v) }) })),
+    ...countries.map((c) => ({ label: c, remove: () => update({ countries: countries.filter((x) => x !== c) }) })),
   ]
+  const isFiltered = writeFilters({ ...filters, page: 1, sort: "points_desc" }).toString() !== ""
+
+  function goTo(next: number) {
+    update({ page: next })
+    window.scrollTo({ top: 0 })
+  }
 
   return (
     <div className="min-h-screen">
       <Nav />
 
-      <main className="container mx-auto px-4 py-8 max-w-6xl">
-        <div className="mb-6">
-          <h1 className="text-3xl text-ink">Find Your Favorite Wine</h1>
-          <p className="text-rose-700 mt-1">Browse and filter {total.toLocaleString()} wines</p>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-3 p-4 bg-white rounded-lg border border-rose-200 shadow-sm">
-          <div>
-            <Label className="text-rose-900">Variety</Label>
-            <MultiSelectPopover
-              label="Varieties"
-              options={varietyOptions}
-              selected={varieties}
-              onChange={resetToFirstPage(setVarieties)}
-              searchable
-            />
-          </div>
+      <main className="container mx-auto max-w-6xl px-4 py-10">
+        <h1 className="text-4xl text-ink">Explore wines</h1>
+        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          {RELATED.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="text-rose-700 underline underline-offset-4 hover:text-rose-900">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-          <div>
-            <Label className="text-rose-900">Country</Label>
-            <MultiSelectPopover
-              label="Countries"
-              options={countryOptions}
-              selected={countries}
-              onChange={resetToFirstPage(setCountries)}
-            />
-          </div>
-
-          <div>
-            <Label className="text-rose-900">Min price</Label>
+        <div className="mt-7 rounded-3xl border border-ink/10 bg-white p-4 sm:p-5">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/50" aria-hidden />
             <Input
-              type="number"
-              min={0}
-              placeholder="$0"
-              className="mt-1"
-              value={priceMin}
-              onChange={(e) => resetToFirstPage(setPriceMin)(e.target.value)}
+              type="search"
+              value={q}
+              maxLength={100}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search by winery, wine, grape or place"
+              aria-label="Search wines"
+              className="h-12 pl-11 text-base"
             />
           </div>
-
-          <div>
-            <Label className="text-rose-900">Max price</Label>
-            <Input
-              type="number"
-              min={0}
-              placeholder="Any"
-              className="mt-1"
-              value={priceMax}
-              onChange={(e) => resetToFirstPage(setPriceMax)(e.target.value)}
-            />
-          </div>
-
-          <div>
-            <Label className="text-rose-900">Sort by</Label>
-            <Select value={sort} onValueChange={resetToFirstPage(setSort)}>
-              <SelectTrigger className="mt-1">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="points_desc">Top rated</SelectItem>
-                <SelectItem value="price_asc">Price: low to high</SelectItem>
-                <SelectItem value="price_desc">Price: high to low</SelectItem>
-              </SelectContent>
-            </Select>
+          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-5">
+            <div>
+              <Label>Grape or blend</Label>
+              <MultiSelectPopover label="Varieties" options={options.varieties} selected={varieties} onChange={(v) => update({ varieties: v })} searchable />
+            </div>
+            <div>
+              <Label>Country</Label>
+              <MultiSelectPopover label="Countries" options={options.countries} selected={countries} onChange={(c) => update({ countries: c })} searchable />
+            </div>
+            <div>
+              <Label htmlFor="price-min">Min price</Label>
+              <Input id="price-min" type="number" min={0} placeholder="$0" className="mt-1" value={priceMin} onChange={(e) => setPriceMin(e.target.value)} />
+            </div>
+            <div>
+              <Label htmlFor="price-max">Max price</Label>
+              <Input id="price-max" type="number" min={0} placeholder="Any" className="mt-1" value={priceMax} onChange={(e) => setPriceMax(e.target.value)} />
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <Label htmlFor="sort">Sort by</Label>
+              <Select value={filters.sort} onValueChange={(v) => update({ sort: v as Sort })}>
+                <SelectTrigger id="sort" className="mt-1">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(SORTS).map(([value, label]) => (
+                    <SelectItem key={value} value={value}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
         </div>
 
-        {chips.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-6">
-            {chips.map((chip) => (
-              <button
-                key={chip.label}
-                type="button"
-                onClick={chip.remove}
-                className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-white px-3 py-1 text-sm text-rose-700 hover:bg-rose-50"
-              >
-                {chip.label}
-                <X className="h-3 w-3" />
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="mb-5 mt-5 flex flex-wrap items-center gap-2">
+          <p className="mr-2 text-ink/70" aria-live="polite">
+            {failed ? "" : result ? `${total.toLocaleString("en-US")} ${total === 1 ? "wine" : "wines"}` : "Searching…"}
+          </p>
+          {chips.map((chip) => (
+            <button
+              key={chip.label}
+              type="button"
+              onClick={chip.remove}
+              aria-label={`Remove ${chip.label}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-white px-3 py-1 text-sm text-ink hover:border-ink/50"
+            >
+              {chip.label}
+              <X className="h-3.5 w-3.5" aria-hidden />
+            </button>
+          ))}
+          {isFiltered && (
+            <button
+              type="button"
+              onClick={() => window.history.pushState(null, "", "/explore")}
+              className="text-sm font-medium text-rose-700 underline underline-offset-4 hover:text-rose-900"
+            >
+              Clear all
+            </button>
+          )}
+        </div>
 
-        {varieties.length === 1 && VARIETY_TO_GRAPE_SLUG[varieties[0]] && (
+        {lessonSlug && (
           <Link
-            href={`/learn/grapes/${VARIETY_TO_GRAPE_SLUG[varieties[0]]}`}
-            className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 hover:bg-amber-100"
+            href={`/learn/grapes/${lessonSlug}`}
+            className="mb-6 block rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-amber-950 hover:bg-amber-100"
           >
-            <span>
-              New to <span className="font-semibold">{varieties[0]}</span>? Get to know it in a 3-minute lesson.
-            </span>
-            <span className="shrink-0 font-semibold">Learn →</span>
+            New to {varieties[0]}? <span className="font-semibold underline underline-offset-4">Take the 3-minute lesson</span>
           </Link>
         )}
 
-        {isLoading ? (
+        {failed ? (
+          <div className="rounded-3xl border border-ink/10 bg-white p-8 text-center">
+            <p className="text-lg font-semibold text-ink">The wine list didn&apos;t load</p>
+            <p className="mt-1 text-ink/70">Your search is fine; we couldn&apos;t reach the catalog.</p>
+            <Button onClick={() => setAttempt((n) => n + 1)} className="mt-4 bg-rose-700 hover:bg-rose-800">
+              Try again
+            </Button>
+          </div>
+        ) : !result ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 9 }).map((_, i) => (
-              <Skeleton key={i} className="h-40 rounded-lg" />
+              <Skeleton key={i} className="h-44 rounded-2xl" />
             ))}
           </div>
-        ) : wines.length === 0 ? (
-          <p className="text-center text-rose-700 py-12">No wines match those filters.</p>
+        ) : result.wines.length === 0 ? (
+          <div className="rounded-3xl border border-ink/10 bg-white p-8 text-center">
+            <p className="text-lg font-semibold text-ink">No wines match</p>
+            <p className="mt-1 text-ink/70">
+              {filters.q ? "Try fewer words, or only the winery's name." : "Try removing a filter or widening the price range."}
+            </p>
+          </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {wines.map((wine) => (
+            {result.wines.map((wine) => (
               <Link key={wine.id} href={`/wine/${wine.id}`}>
                 <WineCard wine={wine} />
               </Link>
@@ -254,27 +306,17 @@ export function ExploreContent() {
         )}
 
         {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-4 mt-8">
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={page <= 1}
-              onClick={() => setPage((p) => Math.max(p - 1, 1))}
-            >
-              <ChevronLeft className="h-4 w-4 mr-1" /> Previous
+          <nav aria-label="Pages" className="mt-8 flex items-center justify-center gap-4">
+            <Button variant="outline" disabled={page <= 1} onClick={() => goTo(page - 1)}>
+              <ChevronLeft className="mr-1 h-4 w-4" /> Previous
             </Button>
-            <span className="text-sm text-rose-700">
-              Page {page} of {totalPages}
+            <span className="text-sm text-ink/70">
+              Page {page.toLocaleString("en-US")} of {totalPages.toLocaleString("en-US")}
             </span>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={page >= totalPages}
-              onClick={() => setPage((p) => Math.min(p + 1, totalPages))}
-            >
-              Next <ChevronRight className="h-4 w-4 ml-1" />
+            <Button variant="outline" disabled={page >= totalPages} onClick={() => goTo(page + 1)}>
+              Next <ChevronRight className="ml-1 h-4 w-4" />
             </Button>
-          </div>
+          </nav>
         )}
       </main>
     </div>

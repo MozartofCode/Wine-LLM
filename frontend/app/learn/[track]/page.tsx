@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { Glass, grapeColor } from "@/components/glass"
 import { Nav } from "@/components/nav"
 import { Certificate, DoneCheck, TrackProgressBar } from "@/components/learn/track-progress"
 import { TRACKS, getTrack, lessonStamp, lessonsFor, trackStampIds } from "@/content/learn"
@@ -42,8 +43,8 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
                 href={`/learn/${t.id}/${l.slug}`}
                 className="group flex items-center gap-4 rounded-2xl border border-rose-100 bg-white p-4 shadow-sm transition-all hover:border-rose-300"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-xl" aria-hidden>
-                  {l.emoji}
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center text-2xl" aria-hidden>
+                  {l.track === "grapes" ? <Glass color={grapeColor(l.slug)} className="h-8 w-8" /> : l.emoji}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold text-ink group-hover:text-rose-700">
