@@ -154,4 +154,4 @@ Done last, because it was planned for after OpenAI credits. It was run on the wo
 
 **Not done.** Anything that needs OpenAI. The list is at the end of RAG_EVAL.md.
 
-**Whole-app check, 13 December 2026.** 34 addresses opened at phone width with the live database: none scrolled sideways and no button lacked a name. Two pages had no main heading, now fixed. Chat was tested with a stand-in answer, so no AI was called. A lesson quiz was clicked through, and the review cards, Grape Match, Explorer and a wine page were looked at on screen.
+**Whole-app check, 13 December 2026.** 35 addresses opened at phone width with the live database: none scrolled sideways and no button lacked a name. Two pages had no main heading, now fixed. Chat was tested with a stand-in answer, so no AI was called. A lesson quiz was clicked through, and the review cards, Grape Match, Explorer and a wine page were looked at on screen.
