@@ -10,8 +10,9 @@ import random
 import re
 from datetime import date, datetime, timezone
 
+from db.remember import HOUR, remember
 from db.supabase_client import get_supabase_client
-from rag.retriever import PUBLIC_COLUMNS
+from rag.retriever import PUBLIC_COLUMNS, at_once
 
 # Single-grape wines that are common in the dataset and recognisable to players.
 # Blends are excluded because "Red Blend" is not a fair answer.
@@ -83,6 +84,10 @@ COUNTRY_ADJECTIVES = [
 MASK = "▇▇▇"
 LAUNCH_DATE = date(2026, 11, 16)
 PRACTICE_BATCH = 15
+# The games deal from a pool of random wines that is redrawn every hour, instead
+# of a dozen database lookups per round.
+RANDOM_POOL = 400
+GRAPE_POOL = 60
 _DATASET_LABELS = GUESSABLE_VARIETIES + list(ALIASES.keys())
 
 
@@ -169,49 +174,44 @@ def get_daily_blind(today: date | None = None) -> dict | None:
     return puzzle
 
 
-def _random_rows(client, count: int, query_factory) -> list[dict]:
-    total = query_factory("id", "exact").limit(1).execute().count or 0
+@remember(size=1, seconds=HOUR)
+def _random_pool() -> list[dict]:
+    """Random wines that have both price and points."""
+    client = get_supabase_client()
+    total = client.table("wines").select("id", count="exact").limit(1).execute().count or 0
+    ids = random.sample(range(1, total + 1), min(RANDOM_POOL, total))  # the import numbers wines from 1
+    query = client.table("wines").select(PUBLIC_COLUMNS).in_("id", ids)
+    return query.not_.is_("price", "null").not_.is_("points", "null").execute().data or []
+
+
+@remember(size=50, seconds=HOUR)
+def _grape_pool(variety: str) -> list[dict]:
+    """Well-scored wines of one grape, from a random place in the catalogue."""
+    client = get_supabase_client()
+    labels = [variety] + [k for k, v in ALIASES.items() if v == variety]
+
+    def query(count=None):
+        return client.table("wines").select("id", count=count).in_("variety", labels).gte("points", 87)
+
+    total = query("exact").limit(1).execute().count or 0
     if total == 0:
         return []
-    offsets = random.sample(range(total), min(count, total))
-    ids = []
-    for offset in offsets:
-        # id-only lookups use an index; full rows are fetched once, below.
-        resp = query_factory("id", None).order("id").range(offset, offset).execute()
-        ids.extend(r["id"] for r in resp.data or [])
-    if not ids:
-        return []
-    by_id = {w["id"]: w for w in client.table("wines").select(PUBLIC_COLUMNS).in_("id", ids).execute().data or []}
-    return [by_id[i] for i in ids if i in by_id]
+    offset = random.randrange(max(total - GRAPE_POOL, 0) + 1)
+    # id-only lookups use an index; full rows are fetched once, below.
+    ids = [r["id"] for r in query().order("id").range(offset, offset + GRAPE_POOL - 1).execute().data or []]
+    return client.table("wines").select(PUBLIC_COLUMNS).in_("id", ids).execute().data or []
 
 
 def get_random_wines(count: int = 10) -> list[dict]:
-    """Random wines that have both price and points (for Higher or Lower)."""
-    client = get_supabase_client()
-
-    def factory(columns, cnt):
-        q = client.table("wines").select(columns, count=cnt) if cnt else client.table("wines").select(columns)
-        return q.not_.is_("price", "null").not_.is_("points", "null")
-
-    return _random_rows(client, count, factory)
+    """Random wines for Higher or Lower."""
+    pool = _random_pool()
+    return random.sample(pool, min(count, len(pool)))
 
 
 def get_grape_match_round(size: int = 4) -> list[dict]:
     """`size` wines, each a different guessable grape, with redacted notes."""
-    client = get_supabase_client()
-    picks = random.sample(GUESSABLE_VARIETIES, size)
-    rounds = []
-    for variety in picks:
-        labels = [variety] + [k for k, v in ALIASES.items() if v == variety]
-
-        def factory(columns, cnt, labels=labels):
-            q = client.table("wines").select(columns, count=cnt) if cnt else client.table("wines").select(columns)
-            return q.in_("variety", labels).gte("points", 87)
-
-        rows = _random_rows(client, 1, factory)
-        if rows:
-            rounds.append(_public_puzzle(rows[0]))
-    return rounds
+    pools = at_once(_grape_pool, random.sample(GUESSABLE_VARIETIES, size))
+    return [_public_puzzle(random.choice(pool)) for pool in pools if pool]
 
 
 _STRUCTURE_RE = re.compile(r"\b(?:tannins?|tannic|acid\w*|bod(?:y|ied)|crisp|sweet\w*|dry|full|light|rich)\b", re.IGNORECASE)
@@ -231,17 +231,7 @@ def best_practice_note(wines: list[dict], variety: str) -> dict | None:
 
 def get_practice_note(variety: str) -> dict | None:
     """A random real note for one grape, with the grape hidden."""
-    client = get_supabase_client()
-    labels = [variety] + [k for k, v in ALIASES.items() if v == variety]
-
-    def query(count=None):
-        return client.table("wines").select("id", count=count).in_("variety", labels).gte("points", 87)
-
-    total = query("exact").limit(1).execute().count or 0
-    if total == 0:
-        return None
-    offset = random.randrange(max(total - PRACTICE_BATCH, 0) + 1)
-    ids = [r["id"] for r in query().order("id").range(offset, offset + PRACTICE_BATCH - 1).execute().data or []]
-    wines = client.table("wines").select(PUBLIC_COLUMNS).in_("id", ids).execute().data or []
+    pool = _grape_pool(variety)
+    wines = random.sample(pool, min(PRACTICE_BATCH, len(pool)))
     wine = best_practice_note(wines, variety)
     return {**_public_puzzle(wine), "title": wine["title"]} if wine else None

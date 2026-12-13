@@ -215,6 +215,11 @@ alter table public.places_cache enable row level security;
 -- No policies and no grants: only the service-role key (the Flask API) can read or write it.
 revoke all on public.places_cache from anon, authenticated;
 
+-- Plan every API query for its own values (why: migrations/004_plan_each_api_query.sql).
+alter role anon set plan_cache_mode = 'force_custom_plan';
+alter role service_role set plan_cache_mode = 'force_custom_plan';
+notify pgrst, 'reload config';
+
 -- ---------------------------------------------------------------------------
 -- After ingest: build the ANN index (IVFFlat builds in well under a minute on
 -- the free tier; HNSW tends to hit the statement timeout at this size).

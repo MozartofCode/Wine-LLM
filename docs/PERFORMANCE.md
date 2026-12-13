@@ -27,7 +27,7 @@ Measured on 13 December 2026 with `API/scripts/benchmark.py`, the same way as th
 
 Counting US wines from $10 to $30 read 14,828 blocks before and 251 after. That number doesn't depend on how busy the database is.
 
-**Correction, found in the load test:** this fix is only partial. Requests with a country, a lowest and a highest price can still time out, because the database sometimes reuses a general plan that ignores the new index. In a later sweep of 160 combinations, 5 failed. The cause and a proposed fix are in [LOAD_TEST.md](LOAD_TEST.md).
+**Correction, found in the load test:** this fix was only partial. Requests with a country, a lowest and a highest price could still time out, because the database sometimes reused a general plan that ignored the new index. In a sweep of 160 combinations, 5 failed. A database setting fixed that: none failed in the same sweep, run three times. See [LOAD_TEST.md](LOAD_TEST.md).
 
 Cost: the database was 345 MB before and 352 MB after, on a 500 MB plan.
 
@@ -77,6 +77,7 @@ Both versions in 3b returned the same wines for every question. 120 searches wit
 
 ## Still slow
 
-- **Higher or Lower** (about 1.2 s) and **Grape Match** (about 1 s) make many small database requests in a row.
-- **Search by name** had one 3.0 s request in the final run. The baseline's slowest was 0.4 s, and this code didn't change, so it may be the database's swings. Worth watching in the load test.
+- **Wine pages that nobody opened recently**, when many people visit at once: about 8 s with 50 visitors. See [LOAD_TEST.md](LOAD_TEST.md).
+- **A name searched for the first time** can be slow. Repeats come from memory. One took 3.0 s in the final run here.
+- **Higher or Lower** and **Grape Match** are only slow for the first player each hour.
 - **Groq's free limits** allow about 6 chat messages a minute for everyone together.

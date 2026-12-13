@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 import httpx
 from postgrest.exceptions import APIError
 
+from db.remember import DAY, remember
 from db.supabase_client import get_supabase_client
 from rag.embeddings import EmbeddingsUnavailable, embed_for_request
 from rag.query import VOCAB, Search, is_follow_up, note_words, normalise, parse_searches, read_refinement
@@ -161,7 +162,7 @@ def _match_by_words(search: Search) -> list[dict]:
     else:
         # One query per word, unsorted: sorting every "fresh" wine would time out.
         asked = words[:MAX_WORD_QUERIES]
-        per_word = _at_once(
+        per_word = at_once(
             lambda word: fetch(client.rpc("wines_described", {"q": word}).select(PUBLIC_COLUMNS), by_score=False), asked
         )
         for word, found in zip(asked, per_word):
@@ -183,7 +184,7 @@ def name_query(text: str) -> str:
     return " & ".join(f"{w}:*" for w in re.findall(r"[a-z0-9]+", normalise(text))[:8])
 
 
-def _at_once(fn, *items) -> list:
+def at_once(fn, *items) -> list:
     """Like list(map(...)), but a visitor waits for the slowest lookup, not the sum."""
     if len(items[0]) < 2:
         return list(map(fn, *items))
@@ -194,7 +195,7 @@ def _at_once(fn, *items) -> list:
 def _find(search: Search, embedding: list[float] | None, count: int) -> list[dict]:
     if embedding is not None:
         try:
-            per_grape = _at_once(lambda grape: _match(embedding, search, grape, count), search.varieties or [None])
+            per_grape = at_once(lambda grape: _match(embedding, search, grape, count), search.varieties or [None])
             found = [w for wines in per_grape for w in wines]
             if found:
                 return found
@@ -217,7 +218,7 @@ def run_searches(searches: list[Search], top_k: int = TOP_K, exclude: frozenset[
         candidates = _find(search, embedding, CANDIDATES if picky else per_search)
         return rank_candidates(search, candidates, per_search, exclude)
 
-    results = _at_once(best, searches, embeddings)
+    results = at_once(best, searches, embeddings)
 
     merged: dict[int, dict] = {}
     for i in range(per_search):
@@ -287,6 +288,7 @@ _SORTS = {
 }
 
 
+@remember(size=500, seconds=DAY)
 def list_wines(
     variety: list[str] | None = None,
     country: list[str] | None = None,
@@ -355,24 +357,30 @@ def find_wine_by_title(title: str) -> dict | None:
 
 
 def get_wine_of_the_day() -> dict | None:
+    # UTC, so it changes at the same moment as the other daily content.
+    return _wine_of(datetime.now(timezone.utc).date().isoformat())
+
+
+@remember(size=2, seconds=DAY)
+def _wine_of(day: str) -> dict | None:
     client = get_supabase_client()
     total = client.table("wines").select("id", count="exact").limit(1).execute().count or 0
     if total == 0:
         return None
-    # UTC, so it changes at the same moment as the other daily content.
-    seed = datetime.now(timezone.utc).date().isoformat()
-    offset = int(hashlib.sha256(seed.encode()).hexdigest(), 16) % total
+    offset = int(hashlib.sha256(day.encode()).hexdigest(), 16) % total
     # Id only: skipping through full rows this deep runs into the statement timeout.
     row = client.table("wines").select("id").order("id").range(offset, offset).execute().data
     return get_wine(row[0]["id"]) if row else None
 
 
+@remember(size=2000, seconds=DAY)
 def get_wine(wine_id: int) -> dict | None:
     client = get_supabase_client()
     response = client.table("wines").select(PUBLIC_COLUMNS).eq("id", wine_id).limit(1).execute()
     return response.data[0] if response.data else None
 
 
+@remember(size=2000, seconds=DAY)
 def get_similar_wines(wine_id: int, top_k: int = 4) -> list[dict]:
     client = get_supabase_client()
     source = client.table("wines").select("embedding").eq("id", wine_id).limit(1).execute()
