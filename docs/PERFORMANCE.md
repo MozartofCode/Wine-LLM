@@ -47,7 +47,7 @@ Chat doesn't use this search yet, because the OpenAI account has no credits. Sto
 **What this does and doesn't show**
 - "Unrelated" is the hard case, such as a Spanish wine's vector with the filter set to Austria. Real questions probably sit between the two. **TODO:** check with real questions once OpenAI works.
 - When the question was about the country or grape itself, the old search already found all 6 of the true best wines. The gain is for the other questions, where it found about 60 to 70% of them.
-- The remaining failures are mostly the first search of a large group. France, Italy and Pinot Noir are over 7,000 wines, so they still use the old method.
+- 15 of the 17 remaining failures are France, Italy, Pinot Noir and Chardonnay. They have more than 7,000 wines each, so they still use the old method. The other two were the first search for Spain and for Portugal.
 - Two more runs of 100 unrelated searches, during a slow spell, had 9 and 10 failures. Their files weren't kept, so they aren't in the table. Counting them, it is 36 of 500 failed, against 19 of 100 before.
 
 **Tried and undone**
