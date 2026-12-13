@@ -1,0 +1,879 @@
+{
+ "started": "2026-12-13T18:34:30+00:00",
+ "results": {
+  "n": 30,
+  "errors": 0,
+  "summary": {
+   "total": {
+    "p50": 1840,
+    "p95": 3798,
+    "max": 4080
+   },
+   "embedding": {
+    "n": 25,
+    "p50": 303,
+    "p95": 1162,
+    "max": 1315
+   },
+   "search": {
+    "n": 25,
+    "p50": 979,
+    "p95": 3031,
+    "max": 3206
+   },
+   "llm": {
+    "n": 30,
+    "p50": 800,
+    "p95": 1204,
+    "max": 1236
+   }
+  },
+  "mean_tokens": {
+   "prompt_tokens": 1090.5666666666666,
+   "completion_tokens": 208.66666666666666
+  },
+  "runs": [
+   {
+    "question": "A bold red under $20",
+    "turn": 1,
+    "status": 200,
+    "ms": 2988.6,
+    "stages": {
+     "embedding": 1315.0,
+     "search": 1958.8,
+     "llm": 1026.5
+    },
+    "usage": {
+     "completion_tokens": 236,
+     "prompt_tokens": 1003,
+     "total_tokens": 1239,
+     "completion_time": 0.500843831,
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     },
+     "prompt_time": 0.056032505,
+     "prompt_tokens_details": null,
+     "queue_time": 0.171274566,
+     "total_time": 0.556876336,
+     "retries": 0,
+     "tokens_left_this_minute": "6796",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 3
+   },
+   {
+    "question": "Show me something cheaper",
+    "turn": 2,
+    "status": 200,
+    "ms": 2440.3,
+    "stages": {
+     "shown_wines": 278.6,
+     "embedding": 1162.2,
+     "search": 1396.1,
+     "llm": 761.5
+    },
+    "usage": {
+     "completion_tokens": 197,
+     "prompt_tokens": 1174,
+     "total_tokens": 1371,
+     "completion_time": 0.407078215,
+     "completion_tokens_details": {
+      "reasoning_tokens": 30
+     },
+     "prompt_time": 0.051785514,
+     "prompt_tokens_details": null,
+     "queue_time": 0.138859666,
+     "total_time": 0.458863729,
+     "retries": 0,
+     "tokens_left_this_minute": "6614",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 4
+   },
+   {
+    "question": "What about a different region?",
+    "turn": 3,
+    "status": 200,
+    "ms": 1547.5,
+    "stages": {
+     "shown_wines": 346.1,
+     "embedding": 214.7,
+     "search": 501.3,
+     "llm": 696.6
+    },
+    "usage": {
+     "completion_tokens": 170,
+     "prompt_tokens": 1386,
+     "total_tokens": 1556,
+     "completion_time": 0.350991376,
+     "completion_tokens_details": {
+      "reasoning_tokens": 45
+     },
+     "prompt_time": 0.061131333,
+     "prompt_tokens_details": null,
+     "queue_time": 0.112703992,
+     "total_time": 0.412122709,
+     "retries": 0,
+     "tokens_left_this_minute": "6377",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 2
+   },
+   {
+    "question": "What pairs well with grilled salmon?",
+    "turn": 1,
+    "status": 200,
+    "ms": 2420.0,
+    "stages": {
+     "embedding": 298.6,
+     "search": 1178.9,
+     "llm": 1236.5
+    },
+    "usage": {
+     "completion_tokens": 277,
+     "prompt_tokens": 1023,
+     "total_tokens": 1300,
+     "completion_time": 0.580738901,
+     "completion_tokens_details": {
+      "reasoning_tokens": 76
+     },
+     "prompt_time": 0.116791247,
+     "prompt_tokens_details": null,
+     "queue_time": 0.315113155,
+     "total_time": 0.697530148,
+     "retries": 0,
+     "tokens_left_this_minute": "6774",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 4
+   },
+   {
+    "question": "Something lighter",
+    "turn": 2,
+    "status": 200,
+    "ms": 2388.6,
+    "stages": {
+     "shown_wines": 309.5,
+     "embedding": 462.0,
+     "search": 1154.1,
+     "llm": 921.2
+    },
+    "usage": {
+     "completion_tokens": 193,
+     "prompt_tokens": 1176,
+     "total_tokens": 1369,
+     "completion_time": 0.398802177,
+     "completion_tokens_details": {
+      "reasoning_tokens": 50
+     },
+     "prompt_time": 0.051578562,
+     "prompt_tokens_details": null,
+     "queue_time": 0.230272468,
+     "total_time": 0.450380739,
+     "retries": 0,
+     "tokens_left_this_minute": "6588",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 3
+   },
+   {
+    "question": "And a white instead?",
+    "turn": 3,
+    "status": 200,
+    "ms": 1723.3,
+    "stages": {
+     "shown_wines": 228.9,
+     "embedding": 440.5,
+     "search": 680.5,
+     "llm": 809.9
+    },
+    "usage": {
+     "completion_tokens": 195,
+     "prompt_tokens": 1329,
+     "total_tokens": 1524,
+     "completion_time": 0.401315997,
+     "completion_tokens_details": {
+      "reasoning_tokens": 86
+     },
+     "prompt_time": 0.059499647,
+     "prompt_tokens_details": null,
+     "queue_time": 0.113157918,
+     "total_time": 0.460815644,
+     "retries": 0,
+     "tokens_left_this_minute": "6472",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 2
+   },
+   {
+    "question": "Italian white, $20 to $40",
+    "turn": 1,
+    "status": 200,
+    "ms": 4080.4,
+    "stages": {
+     "embedding": 488.8,
+     "search": 3206.2,
+     "llm": 871.4
+    },
+    "usage": {
+     "completion_tokens": 287,
+     "prompt_tokens": 1030,
+     "total_tokens": 1317,
+     "completion_time": 0.592832317,
+     "completion_tokens_details": {
+      "reasoning_tokens": 63
+     },
+     "prompt_time": 0.043394456,
+     "prompt_tokens_details": null,
+     "queue_time": 0.076769683,
+     "total_time": 0.636226773,
+     "retries": 0,
+     "tokens_left_this_minute": "6761",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 4
+   },
+   {
+    "question": "Which one has the most acidity?",
+    "turn": 2,
+    "status": 200,
+    "ms": 2014.3,
+    "stages": {
+     "embedding": 597.8,
+     "search": 1252.4,
+     "llm": 758.3
+    },
+    "usage": {
+     "completion_tokens": 192,
+     "prompt_tokens": 1332,
+     "total_tokens": 1524,
+     "completion_time": 0.404132251,
+     "completion_tokens_details": {
+      "reasoning_tokens": 114
+     },
+     "prompt_time": 0.116066249,
+     "prompt_tokens_details": null,
+     "queue_time": 0.070483718,
+     "total_time": 0.5201985,
+     "retries": 0,
+     "tokens_left_this_minute": "6381",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 1
+   },
+   {
+    "question": "Something bolder",
+    "turn": 3,
+    "status": 200,
+    "ms": 1715.2,
+    "stages": {
+     "shown_wines": 192.9,
+     "embedding": 208.1,
+     "search": 616.9,
+     "llm": 901.6
+    },
+    "usage": {
+     "completion_tokens": 277,
+     "prompt_tokens": 1409,
+     "total_tokens": 1686,
+     "completion_time": 0.582076246,
+     "completion_tokens_details": {
+      "reasoning_tokens": 72
+     },
+     "prompt_time": 0.070736187,
+     "prompt_tokens_details": null,
+     "queue_time": 0.076975095,
+     "total_time": 0.652812433,
+     "retries": 0,
+     "tokens_left_this_minute": "6304",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 4
+   },
+   {
+    "question": "What is malolactic fermentation?",
+    "turn": 1,
+    "status": 200,
+    "ms": 803.0,
+    "stages": {
+     "llm": 799.6
+    },
+    "usage": {
+     "completion_tokens": 176,
+     "prompt_tokens": 283,
+     "total_tokens": 459,
+     "completion_time": 0.367834161,
+     "completion_tokens_details": {
+      "reasoning_tokens": 15
+     },
+     "prompt_time": 0.013471591,
+     "prompt_tokens_details": null,
+     "queue_time": 0.207921961,
+     "total_time": 0.381305752,
+     "retries": 0,
+     "tokens_left_this_minute": "7440",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 0
+   },
+   {
+    "question": "Which wines use it?",
+    "turn": 2,
+    "status": 200,
+    "ms": 2040.2,
+    "stages": {
+     "embedding": 579.0,
+     "search": 978.6,
+     "llm": 1057.8
+    },
+    "usage": {
+     "completion_tokens": 352,
+     "prompt_tokens": 1398,
+     "total_tokens": 1750,
+     "completion_time": 0.731131267,
+     "completion_tokens_details": {
+      "reasoning_tokens": 35
+     },
+     "prompt_time": 0.066375196,
+     "prompt_tokens_details": null,
+     "queue_time": 0.129332551,
+     "total_time": 0.797506463,
+     "retries": 0,
+     "tokens_left_this_minute": "6407",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 4
+   },
+   {
+    "question": "What are tannins?",
+    "turn": 3,
+    "status": 200,
+    "ms": 863.5,
+    "stages": {
+     "llm": 861.5
+    },
+    "usage": {
+     "completion_tokens": 155,
+     "prompt_tokens": 773,
+     "total_tokens": 928,
+     "completion_time": 0.326480101,
+     "completion_tokens_details": {
+      "reasoning_tokens": 12
+     },
+     "prompt_time": 0.122165931,
+     "prompt_tokens_details": null,
+     "queue_time": 0.092421569,
+     "total_time": 0.448646032,
+     "retries": 0,
+     "tokens_left_this_minute": "6984",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 0
+   },
+   {
+    "question": "Barolo or Brunello for a gift around $60?",
+    "turn": 1,
+    "status": 200,
+    "ms": 2442.4,
+    "stages": {
+     "embedding": 427.9,
+     "search": 1650.0,
+     "llm": 788.4
+    },
+    "usage": {
+     "completion_tokens": 177,
+     "prompt_tokens": 1172,
+     "total_tokens": 1349,
+     "completion_time": 0.368010966,
+     "completion_tokens_details": {
+      "reasoning_tokens": 92
+     },
+     "prompt_time": 0.111177001,
+     "prompt_tokens_details": null,
+     "queue_time": 0.138483948,
+     "total_time": 0.479187967,
+     "retries": 0,
+     "tokens_left_this_minute": "6541",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 1
+   },
+   {
+    "question": "Show me something cheaper",
+    "turn": 2,
+    "status": 200,
+    "ms": 2008.7,
+    "stages": {
+     "shown_wines": 204.0,
+     "embedding": 497.0,
+     "search": 771.5,
+     "llm": 1029.5
+    },
+    "usage": {
+     "completion_tokens": 349,
+     "prompt_tokens": 1217,
+     "total_tokens": 1566,
+     "completion_time": 0.726583931,
+     "completion_tokens_details": {
+      "reasoning_tokens": 34
+     },
+     "prompt_time": 0.061213144,
+     "prompt_tokens_details": null,
+     "queue_time": 0.077848221,
+     "total_time": 0.787797075,
+     "retries": 0,
+     "tokens_left_this_minute": "6547",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 4
+   },
+   {
+    "question": "Why is Barolo aged so long?",
+    "turn": 3,
+    "status": 200,
+    "ms": 819.8,
+    "stages": {
+     "llm": 817.5
+    },
+    "usage": {
+     "completion_tokens": 222,
+     "prompt_tokens": 702,
+     "total_tokens": 924,
+     "completion_time": 0.466218611,
+     "completion_tokens_details": {
+      "reasoning_tokens": 12
+     },
+     "prompt_time": 0.030767179,
+     "prompt_tokens_details": null,
+     "queue_time": 0.138641387,
+     "total_time": 0.49698579,
+     "retries": 0,
+     "tokens_left_this_minute": "7101",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 0
+   },
+   {
+    "question": "Something bubbly for a celebration",
+    "turn": 1,
+    "status": 200,
+    "ms": 2027.4,
+    "stages": {
+     "embedding": 209.2,
+     "search": 820.0,
+     "llm": 1203.7
+    },
+    "usage": {
+     "completion_tokens": 259,
+     "prompt_tokens": 1105,
+     "total_tokens": 1364,
+     "completion_time": 0.533077957,
+     "completion_tokens_details": {
+      "reasoning_tokens": 65
+     },
+     "prompt_time": 0.265467851,
+     "prompt_tokens_details": null,
+     "queue_time": 0.228407321,
+     "total_time": 0.798545808,
+     "retries": 0,
+     "tokens_left_this_minute": "6740",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 4
+   },
+   {
+    "question": "Is there a cheaper one?",
+    "turn": 2,
+    "status": 200,
+    "ms": 1587.5,
+    "stages": {
+     "shown_wines": 236.2,
+     "embedding": 297.1,
+     "search": 654.3,
+     "llm": 692.9
+    },
+    "usage": {
+     "completion_tokens": 115,
+     "prompt_tokens": 1201,
+     "total_tokens": 1316,
+     "completion_time": 0.239233132,
+     "completion_tokens_details": {
+      "reasoning_tokens": 12
+     },
+     "prompt_time": 0.052664373,
+     "prompt_tokens_details": null,
+     "queue_time": 0.221882923,
+     "total_time": 0.291897505,
+     "retries": 0,
+     "tokens_left_this_minute": "6450",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 2
+   },
+   {
+    "question": "What does brut mean?",
+    "turn": 3,
+    "status": 200,
+    "ms": 611.4,
+    "stages": {
+     "llm": 608.4
+    },
+    "usage": {
+     "completion_tokens": 153,
+     "prompt_tokens": 591,
+     "total_tokens": 744,
+     "completion_time": 0.318845412,
+     "completion_tokens_details": {
+      "reasoning_tokens": 5
+     },
+     "prompt_time": 0.051441243,
+     "prompt_tokens_details": null,
+     "queue_time": 0.076904589,
+     "total_time": 0.370286655,
+     "retries": 0,
+     "tokens_left_this_minute": "7060",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 0
+   },
+   {
+    "question": "Wine for spicy Thai curry",
+    "turn": 1,
+    "status": 200,
+    "ms": 1983.4,
+    "stages": {
+     "embedding": 285.0,
+     "search": 1028.2,
+     "llm": 952.1
+    },
+    "usage": {
+     "completion_tokens": 247,
+     "prompt_tokens": 934,
+     "total_tokens": 1181,
+     "completion_time": 0.5141686,
+     "completion_tokens_details": {
+      "reasoning_tokens": 41
+     },
+     "prompt_time": 0.099870708,
+     "prompt_tokens_details": null,
+     "queue_time": 0.172273825,
+     "total_time": 0.614039308,
+     "retries": 0,
+     "tokens_left_this_minute": "6779",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 4
+   },
+   {
+    "question": "Something sweeter",
+    "turn": 2,
+    "status": 200,
+    "ms": 1425.3,
+    "stages": {
+     "shown_wines": 181.6,
+     "embedding": 188.8,
+     "search": 594.8,
+     "llm": 645.2
+    },
+    "usage": {
+     "completion_tokens": 161,
+     "prompt_tokens": 1184,
+     "total_tokens": 1345,
+     "completion_time": 0.333909739,
+     "completion_tokens_details": {
+      "reasoning_tokens": 56
+     },
+     "prompt_time": 0.060069963,
+     "prompt_tokens_details": null,
+     "queue_time": 0.077000038,
+     "total_time": 0.393979702,
+     "retries": 0,
+     "tokens_left_this_minute": "6529",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 2
+   },
+   {
+    "question": "Anything from Germany?",
+    "turn": 3,
+    "status": 200,
+    "ms": 2302.4,
+    "stages": {
+     "embedding": 192.0,
+     "search": 1458.8,
+     "llm": 839.8
+    },
+    "usage": {
+     "completion_tokens": 200,
+     "prompt_tokens": 1416,
+     "total_tokens": 1616,
+     "completion_time": 0.41386406,
+     "completion_tokens_details": {
+      "reasoning_tokens": 34
+     },
+     "prompt_time": 0.082323223,
+     "prompt_tokens_details": null,
+     "queue_time": 0.177209515,
+     "total_time": 0.496187283,
+     "retries": 0,
+     "tokens_left_this_minute": "6235",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 3
+   },
+   {
+    "question": "Compare Oregon and Burgundy Pinot Noir",
+    "turn": 1,
+    "status": 200,
+    "ms": 3798.0,
+    "stages": {
+     "embedding": 303.4,
+     "search": 3031.1,
+     "llm": 763.3
+    },
+    "usage": {
+     "completion_tokens": 196,
+     "prompt_tokens": 1070,
+     "total_tokens": 1266,
+     "completion_time": 0.405603183,
+     "completion_tokens_details": {
+      "reasoning_tokens": 57
+     },
+     "prompt_time": 0.042410391,
+     "prompt_tokens_details": null,
+     "queue_time": 0.147436933,
+     "total_time": 0.448013574,
+     "retries": 0,
+     "tokens_left_this_minute": "6760",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 2
+   },
+   {
+    "question": "Pick one under $30",
+    "turn": 2,
+    "status": 200,
+    "ms": 1442.7,
+    "stages": {
+     "embedding": 465.7,
+     "search": 791.4,
+     "llm": 647.8
+    },
+    "usage": {
+     "completion_tokens": 167,
+     "prompt_tokens": 1179,
+     "total_tokens": 1346,
+     "completion_time": 0.346286809,
+     "completion_tokens_details": {
+      "reasoning_tokens": 98
+     },
+     "prompt_time": 0.046836789,
+     "prompt_tokens_details": null,
+     "queue_time": 0.077565047,
+     "total_time": 0.393123598,
+     "retries": 0,
+     "tokens_left_this_minute": "6534",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 1
+   },
+   {
+    "question": "How should I serve it?",
+    "turn": 3,
+    "status": 200,
+    "ms": 1336.7,
+    "stages": {
+     "embedding": 549.6,
+     "search": 817.4,
+     "llm": 515.9
+    },
+    "usage": {
+     "completion_tokens": 96,
+     "prompt_tokens": 1420,
+     "total_tokens": 1516,
+     "completion_time": 0.206253345,
+     "completion_tokens_details": {
+      "reasoning_tokens": 30
+     },
+     "prompt_time": 0.073798907,
+     "prompt_tokens_details": null,
+     "queue_time": 0.076880522,
+     "total_time": 0.280052252,
+     "retries": 0,
+     "tokens_left_this_minute": "6293",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 6
+   },
+   {
+    "question": "An earthy red for mushroom risotto",
+    "turn": 1,
+    "status": 200,
+    "ms": 1950.1,
+    "stages": {
+     "embedding": 211.3,
+     "search": 1087.6,
+     "llm": 859.5
+    },
+    "usage": {
+     "completion_tokens": 232,
+     "prompt_tokens": 974,
+     "total_tokens": 1206,
+     "completion_time": 0.483348302,
+     "completion_tokens_details": {
+      "reasoning_tokens": 94
+     },
+     "prompt_time": 0.041611893,
+     "prompt_tokens_details": null,
+     "queue_time": 0.169882864,
+     "total_time": 0.524960195,
+     "retries": 0,
+     "tokens_left_this_minute": "6804",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 3
+   },
+   {
+    "question": "Show me something cheaper",
+    "turn": 2,
+    "status": 200,
+    "ms": 1840.5,
+    "stages": {
+     "shown_wines": 198.9,
+     "embedding": 182.3,
+     "search": 1050.8,
+     "llm": 586.9
+    },
+    "usage": {
+     "completion_tokens": 125,
+     "prompt_tokens": 1135,
+     "total_tokens": 1260,
+     "completion_time": 0.261877409,
+     "completion_tokens_details": {
+      "reasoning_tokens": 30
+     },
+     "prompt_time": 0.060104855,
+     "prompt_tokens_details": null,
+     "queue_time": 0.085874608,
+     "total_time": 0.321982264,
+     "retries": 0,
+     "tokens_left_this_minute": "6652",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 2
+   },
+   {
+    "question": "Something from Spain",
+    "turn": 3,
+    "status": 200,
+    "ms": 1862.6,
+    "stages": {
+     "embedding": 289.9,
+     "search": 886.3,
+     "llm": 973.5
+    },
+    "usage": {
+     "completion_tokens": 252,
+     "prompt_tokens": 1439,
+     "total_tokens": 1691,
+     "completion_time": 0.526101006,
+     "completion_tokens_details": {
+      "reasoning_tokens": 59
+     },
+     "prompt_time": 0.062485329,
+     "prompt_tokens_details": null,
+     "queue_time": 0.224025012,
+     "total_time": 0.588586335,
+     "retries": 0,
+     "tokens_left_this_minute": "6284",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 3
+   },
+   {
+    "question": "A crisp white for a summer afternoon",
+    "turn": 1,
+    "status": 200,
+    "ms": 1605.9,
+    "stages": {
+     "embedding": 207.7,
+     "search": 849.2,
+     "llm": 753.0
+    },
+    "usage": {
+     "completion_tokens": 193,
+     "prompt_tokens": 944,
+     "total_tokens": 1137,
+     "completion_time": 0.401697933,
+     "completion_tokens_details": {
+      "reasoning_tokens": 63
+     },
+     "prompt_time": 0.040553149,
+     "prompt_tokens_details": null,
+     "queue_time": 0.085614124,
+     "total_time": 0.442251082,
+     "retries": 0,
+     "tokens_left_this_minute": "6704",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 3
+   },
+   {
+    "question": "Which is best with oysters?",
+    "turn": 2,
+    "status": 200,
+    "ms": 1561.2,
+    "stages": {
+     "embedding": 538.4,
+     "search": 818.3,
+     "llm": 739.4
+    },
+    "usage": {
+     "completion_tokens": 217,
+     "prompt_tokens": 1152,
+     "total_tokens": 1369,
+     "completion_time": 0.451532332,
+     "completion_tokens_details": {
+      "reasoning_tokens": 77
+     },
+     "prompt_time": 0.054373758,
+     "prompt_tokens_details": null,
+     "queue_time": 0.0765585,
+     "total_time": 0.50590609,
+     "retries": 0,
+     "tokens_left_this_minute": "6616",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 3
+   },
+   {
+    "question": "What is minerality?",
+    "turn": 3,
+    "status": 200,
+    "ms": 717.9,
+    "stages": {
+     "llm": 714.6
+    },
+    "usage": {
+     "completion_tokens": 192,
+     "prompt_tokens": 566,
+     "total_tokens": 758,
+     "completion_time": 0.420086694,
+     "completion_tokens_details": {
+      "reasoning_tokens": 5
+     },
+     "prompt_time": 0.052213779,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "queue_time": 0.076692591,
+     "total_time": 0.472300473,
+     "retries": 0,
+     "tokens_left_this_minute": "7147",
+     "tokens_per_minute": "8000"
+    },
+    "wines": 0
+   }
+  ]
+ }
+}

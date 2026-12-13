@@ -1,0 +1,264 @@
+{
+ "started": "2026-12-13T18:43:24+00:00",
+ "results": {
+  "explore_one_country_price": {
+   "n": 50,
+   "errors": 2,
+   "p50": 157,
+   "p95": 1000,
+   "max": 3076,
+   "runs": [
+    {
+     "path": "/api/wines?country=US&price_min=10&price_max=30",
+     "status": 500,
+     "ms": 3136.1
+    },
+    {
+     "path": "/api/wines?country=France&price_min=10&price_max=30",
+     "status": 500,
+     "ms": 3176.6
+    },
+    {
+     "path": "/api/wines?country=Italy&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 2774.4
+    },
+    {
+     "path": "/api/wines?country=Spain&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 999.5
+    },
+    {
+     "path": "/api/wines?country=Portugal&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 799.3
+    },
+    {
+     "path": "/api/wines?country=Chile&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 351.4
+    },
+    {
+     "path": "/api/wines?country=Argentina&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 678.3
+    },
+    {
+     "path": "/api/wines?country=Austria&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 492.2
+    },
+    {
+     "path": "/api/wines?country=Australia&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 422.2
+    },
+    {
+     "path": "/api/wines?country=Germany&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 318.1
+    },
+    {
+     "path": "/api/wines?country=US&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 3075.7
+    },
+    {
+     "path": "/api/wines?country=France&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 402.9
+    },
+    {
+     "path": "/api/wines?country=Italy&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 261.4
+    },
+    {
+     "path": "/api/wines?country=Spain&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 150.1
+    },
+    {
+     "path": "/api/wines?country=Portugal&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 177.8
+    },
+    {
+     "path": "/api/wines?country=Chile&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 111.1
+    },
+    {
+     "path": "/api/wines?country=Argentina&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 140.8
+    },
+    {
+     "path": "/api/wines?country=Austria&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 257.0
+    },
+    {
+     "path": "/api/wines?country=Australia&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 184.7
+    },
+    {
+     "path": "/api/wines?country=Germany&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 154.3
+    },
+    {
+     "path": "/api/wines?country=US&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 885.3
+    },
+    {
+     "path": "/api/wines?country=France&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 241.8
+    },
+    {
+     "path": "/api/wines?country=Italy&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 217.7
+    },
+    {
+     "path": "/api/wines?country=Spain&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 178.0
+    },
+    {
+     "path": "/api/wines?country=Portugal&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 136.3
+    },
+    {
+     "path": "/api/wines?country=Chile&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 104.8
+    },
+    {
+     "path": "/api/wines?country=Argentina&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 139.5
+    },
+    {
+     "path": "/api/wines?country=Austria&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 119.6
+    },
+    {
+     "path": "/api/wines?country=Australia&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 126.4
+    },
+    {
+     "path": "/api/wines?country=Germany&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 120.7
+    },
+    {
+     "path": "/api/wines?country=US&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 382.9
+    },
+    {
+     "path": "/api/wines?country=France&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 175.8
+    },
+    {
+     "path": "/api/wines?country=Italy&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 182.2
+    },
+    {
+     "path": "/api/wines?country=Spain&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 157.1
+    },
+    {
+     "path": "/api/wines?country=Portugal&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 117.0
+    },
+    {
+     "path": "/api/wines?country=Chile&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 115.9
+    },
+    {
+     "path": "/api/wines?country=Argentina&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 106.6
+    },
+    {
+     "path": "/api/wines?country=Austria&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 115.5
+    },
+    {
+     "path": "/api/wines?country=Australia&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 128.7
+    },
+    {
+     "path": "/api/wines?country=Germany&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 121.3
+    },
+    {
+     "path": "/api/wines?country=US&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 324.3
+    },
+    {
+     "path": "/api/wines?country=France&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 177.9
+    },
+    {
+     "path": "/api/wines?country=Italy&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 141.9
+    },
+    {
+     "path": "/api/wines?country=Spain&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 109.7
+    },
+    {
+     "path": "/api/wines?country=Portugal&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 103.6
+    },
+    {
+     "path": "/api/wines?country=Chile&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 101.2
+    },
+    {
+     "path": "/api/wines?country=Argentina&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 115.8
+    },
+    {
+     "path": "/api/wines?country=Austria&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 111.5
+    },
+    {
+     "path": "/api/wines?country=Australia&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 93.9
+    },
+    {
+     "path": "/api/wines?country=Germany&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 193.9
+    }
+   ]
+  }
+ }
+}
