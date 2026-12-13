@@ -119,3 +119,17 @@ Each one has its own title, description, address tag and structured data, and is
 **TODO for Bertan:** live link, screenshot, new demo video, interviews, results and decisions from feedback.
 
 **Not checked.** How GitHub draws the two diagrams. Look at them after pushing.
+
+# Phase 9: ready to deploy
+
+**Built.** [DEPLOY.md](DEPLOY.md), and fixes for what would have gone wrong in public:
+
+- **The website's server counted as one visitor.** Above 120 wine pages a minute, visitors would have seen errors. The two servers now share a secret, and the website gets 1,200.
+- **A wrong proxy setting was invisible.** `/api/health` now shows visitors the address the API sees, so it can be checked in a browser.
+- **A few slow map searches could block the whole API.** At most 3 run at once, and address searches stop queueing after 3 seconds.
+- **A stuck chat answer could hold a thread for minutes.** It now gives up after 30 seconds, with one more try.
+- **The server's package list had open version numbers** and lacked the production server. Both fixed, and tested on Python 3.12.
+
+**Left out.** A shared Redis store for limits. One process is enough for a launch, and it would be one more service to run.
+
+**Not deployed.** What was not tested is listed at the end of DEPLOY.md.

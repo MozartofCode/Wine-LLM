@@ -1,12 +1,12 @@
 import { ImageResponse } from "next/og"
-import { API_URL } from "@/lib/api"
+import { siteFetch } from "@/lib/site-fetch"
 
 export const alt = "Wine recommendation"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
 async function fetchWine(id: string) {
-  const res = await fetch(`${API_URL}/api/wines/${id}`, { cache: "no-store" })
+  const res = await siteFetch(`/api/wines/${id}`, { cache: "no-store" })
   if (!res.ok) return null
   const data = await res.json()
   return data.wine

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { Nav } from "@/components/nav"
 import { WineDetailContent } from "./wine-detail-content"
-import { API_URL } from "@/lib/api"
+import { siteFetch } from "@/lib/site-fetch"
 
 interface WineDetailPageProps {
   params: Promise<{ id: string }>
@@ -12,7 +12,7 @@ interface WineDetailPageProps {
 // cache() shares one request between the metadata and the page.
 const fetchWine = cache(async (id: string) => {
   if (!/^\d{1,9}$/.test(id)) return null
-  const res = await fetch(`${API_URL}/api/wines/${id}`, { cache: "no-store" })
+  const res = await siteFetch(`/api/wines/${id}`, { cache: "no-store" })
   if (res.status === 404) return null
   if (!res.ok) throw new Error("Failed to load wine")
   return res.json()

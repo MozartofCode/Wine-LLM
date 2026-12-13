@@ -1,12 +1,12 @@
 import Link from "next/link"
 import { Nav } from "@/components/nav"
 import { WorldMap } from "@/components/world-map"
-import { API_URL } from "@/lib/api"
+import { siteFetch } from "@/lib/site-fetch"
 import { getCountryFlag } from "@/lib/country-flags"
 
 async function getCountries(): Promise<string[]> {
   try {
-    const res = await fetch(`${API_URL}/api/wines/filters`, { next: { revalidate: 3600 } })
+    const res = await siteFetch(`/api/wines/filters`, { next: { revalidate: 3600 } })
     if (!res.ok) return []
     const data = await res.json()
     return data.countries || []

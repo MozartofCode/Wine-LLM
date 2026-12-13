@@ -62,7 +62,7 @@ Measured on a laptop against the live cloud database, with simulated visitors. T
 **2. API.**
 
 ```bash
-cd API && python3 -m venv venv && venv/bin/pip install -r requirements.txt && cp .env.example .env
+cd API && python3 -m venv venv && venv/bin/pip install -r requirements-dev.txt && cp .env.example .env
 ```
 
 Fill in `API/.env`. Then load the wines. This empties the wine table first, and OpenAI charges for it:
@@ -92,7 +92,7 @@ All settings are explained in [`API/.env.example`](API/.env.example) and [`front
 **Checks:**
 
 ```bash
-cd API && venv/bin/pip install -r requirements-dev.txt && venv/bin/pytest -q && venv/bin/ruff check .
+cd API && venv/bin/pytest -q && venv/bin/ruff check .
 ```
 
 ```bash
@@ -103,6 +103,7 @@ cd frontend && npm test && npm run typecheck && npm run lint
 
 - [System design](docs/SYSTEM_DESIGN.md): how it works and why
 - [Baseline](docs/BASELINE.md), [performance fixes](docs/PERFORMANCE.md) and [load test](docs/LOAD_TEST.md): what was measured
+- [Deployment guide](docs/DEPLOY.md): how to put it online, what it costs, and what is left to decide
 - [Metrics](docs/METRICS.md): how we will know whether it helps people
 - [Product audit](docs/PRODUCT_AUDIT.md) and [build log](docs/BUILD_LOG.md): what was built, left out, and why
 

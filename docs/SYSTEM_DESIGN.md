@@ -138,7 +138,7 @@ The catalogue is small and read-only, which makes this easier than it sounds.
 - **The dataset's licence is unresolved.** Copies of it are listed as CC BY-NC-SA 4.0, which means non-commercial use, with credit. This needs a decision before any ads, affiliate links or paid features.
 - **Nobody qualified in wine has reviewed the lessons.**
 - **One region, one database, no backup service.** If Supabase stops, lessons still work, but search, wine pages and wine recommendations don't. Free projects also pause when unused, which has already happened once.
-- **Limits are per internet address.** People behind one network share a limit. The website's own server also has one address, so on a busy day it could be limited when it loads wine pages. This must be solved before launch.
+- **Limits are per internet address.** People behind one network share a limit. They also live in memory, so the daily AI limit starts again after a restart.
 - **A model can still be wrong.** It is told to use only the wines it is given, and the page shows those wines from the database. Nothing checks its sentences.
 - **Community submissions can include an email address.** It is hidden from the public, but there is no rule yet for deleting it, and no privacy page.
 

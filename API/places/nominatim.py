@@ -28,7 +28,10 @@ def geocode(query: str) -> list[dict]:
     if key in _cache:
         return _cache[key]
 
-    with _lock:
+    # One search a second is the service's rule. A long queue would tie up the API.
+    if not _lock.acquire(timeout=3):
+        raise RuntimeError("too many address searches at once")
+    try:
         wait = 1.0 - (time.time() - _last_call)
         if wait > 0:
             time.sleep(wait)
@@ -39,6 +42,8 @@ def geocode(query: str) -> list[dict]:
             timeout=15,
         )
         _last_call = time.time()
+    finally:
+        _lock.release()
     resp.raise_for_status()
     results = [
         {"name": r.get("display_name"), "lat": float(r["lat"]), "lng": float(r["lon"])}

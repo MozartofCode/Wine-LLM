@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+import hmac  # noqa: E402
 import logging  # noqa: E402
 import os  # noqa: E402
 
@@ -55,15 +56,28 @@ CORS_ORIGINS = [
 CORS(app, origins=CORS_ORIGINS)
 log = logging.getLogger(__name__)
 
-# Behind a hosting proxy (Render/Fly/Vercel rewrites) the client IP arrives in
-# X-Forwarded-For; only trust it when told to, otherwise anyone could spoof it.
-if os.getenv("TRUST_PROXY") == "1":
-    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
+# Behind a hosting proxy the visitor's address arrives in X-Forwarded-For.
+# TRUST_PROXY is how many proxies stand in front: too low and visitors share one
+# limit, too high and anyone can fake an address. /api/health shows the result.
+PROXIES = int(os.getenv("TRUST_PROXY") or 0)
+if PROXIES:
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=PROXIES)
+
+
+def default_limit() -> str:
+    """The website's server loads pages for many visitors from one address, so it
+    gets more room. SITE_KEY is a secret only the two servers know."""
+    key = os.getenv("SITE_KEY") or ""
+    sent = request.headers.get("X-Site-Key", "")
+    if key and hmac.compare_digest(sent.encode(), key.encode()):
+        return "1200 per minute"
+    return "120 per minute"
+
 
 limiter = Limiter(
     get_remote_address,
     app=app,
-    default_limits=["120 per minute"],
+    default_limits=[default_limit],
     storage_uri=os.getenv("RATELIMIT_STORAGE_URI", "memory://"),
 )
 
@@ -89,6 +103,14 @@ def rate_limited(e):
 @app.errorhandler(500)
 def server_error(_e):
     return jsonify({"error": GENERIC_ERROR}), 500
+
+
+@app.route("/api/health", methods=["GET"])
+@limiter.exempt
+def health():
+    """For the host's health check. Leaves the database out: restarting the API
+    would not repair it. Visitors see their own address, to check TRUST_PROXY."""
+    return jsonify({"ok": True, "your_address": request.remote_addr})
 
 
 @app.route("/api/chat", methods=["POST"])

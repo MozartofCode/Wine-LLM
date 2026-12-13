@@ -6,7 +6,8 @@ import groq
 
 from rag.prompt import build_conversation_messages, build_system_prompt
 
-_client = groq.Client(api_key=os.getenv("GROQ_API_KEY"))
+# A visitor is waiting, and a stuck call keeps one of the server's few threads busy.
+_client = groq.Client(api_key=os.getenv("GROQ_API_KEY"), timeout=30, max_retries=1)
 # Groq retires models from time to time; override with GROQ_MODEL without a code change.
 MODEL = os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b"
 

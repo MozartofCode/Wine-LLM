@@ -1,5 +1,5 @@
 -r requirements.txt
+# scripts/ingest.py reads the wine file with it
+pandas==2.3.3
 pytest>=8
 ruff>=0.6
-# The server used in load tests; Flask's own is for development only
-gunicorn==23.0.0

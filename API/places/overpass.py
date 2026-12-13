@@ -10,6 +10,7 @@ import json
 import logging
 import math
 import os
+import threading
 import time
 
 import requests
@@ -34,6 +35,10 @@ TYPE_FILTERS: dict[str, list[str]] = {
     "restaurant": ['["amenity"="restaurant"]["drink:wine"~"yes|served"]', '["amenity"="restaurant"]["cuisine"~"wine"]'],
 }
 ALL_TYPES = list(TYPE_FILTERS.keys())
+
+# The map servers can take 30 seconds each. Without a ceiling, a handful of
+# searches could occupy every thread and stop the rest of the API.
+_slots = threading.BoundedSemaphore(3)
 
 _memory_cache: dict[str, tuple[float, list[dict]]] = {}
 
@@ -156,9 +161,14 @@ def _cache_set(key: str, places: list[dict]) -> None:
 def find_places(lat: float, lng: float, radius: int = 3000, types: list[str] | None = None) -> dict:
     radius = max(500, min(int(radius), MAX_RADIUS_M))
     key = _tile_key(lat, lng, radius)
-    cached = _cache_get(key)
-    places = cached if cached is not None else _fetch(round(lat, 2), round(lng, 2), _tile_key_radius(radius))
-    if cached is None:
+    cached = places = _cache_get(key)
+    if places is None:
+        if not _slots.acquire(blocking=False):
+            raise RuntimeError("too many map searches at once")
+        try:
+            places = _fetch(round(lat, 2), round(lng, 2), _tile_key_radius(radius))
+        finally:
+            _slots.release()
         _cache_set(key, places)
 
     wanted = set(types or ALL_TYPES)
