@@ -66,3 +66,15 @@ Phase 2. Each entry says what was built, why, and what was left out. Times are s
 `cd frontend && npm test && npm run typecheck && npm run lint && npm run build`
 
 **Not tested.** Saving places and community submissions: the Supabase secret key in `API/.env` is rejected, so testing used the public read-only key. Real phones and screen readers: only a 375 px browser window was used.
+
+# Phase 3: analytics
+
+**Built.** 13 cookieless Plausible events, defined in [METRICS.md](METRICS.md), and off until a domain is set. The plain script tag was replaced by Plausible's official npm package.
+
+**Why the package.** The script tag would have sent full page addresses, including chat questions, searches and the passport transfer code. The package lets the app clean each address first.
+
+**Why extra events.** Plausible cannot recognise a person across days, so the app itself works out new, activated and returning users and sends only a count.
+
+**Left out.** Events for the other games, food pairing and Near me (page views cover them for now), a consent banner, and a privacy page.
+
+**Checked.** A local recorder showed what the browser sent while using each feature. 12 of 13 events arrived in the first run and `age_confirmed` in the second. Not tested: a real Plausible account.

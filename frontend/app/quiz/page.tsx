@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Nav } from "@/components/nav"
+import { track } from "@/lib/analytics"
 import { cn } from "@/lib/utils"
 
 interface QuizAnswers {
@@ -88,6 +89,7 @@ export default function QuizPage() {
     if (step < STEPS.length - 1) {
       setStep(step + 1)
     } else {
+      track("quiz_completed")
       router.push(`/chat?prompt=${encodeURIComponent(buildPrompt(next))}`)
     }
   }

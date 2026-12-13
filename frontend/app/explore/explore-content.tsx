@@ -22,7 +22,8 @@ import { WineCard } from "@/components/wine-card"
 import { Nav } from "@/components/nav"
 import type { Wine } from "@/lib/types"
 import { API_URL } from "@/lib/api"
-import { MAX_PAGE, SORTS, readFilters, writeFilters, type ExploreFilters, type Sort } from "@/lib/explore-params"
+import { track } from "@/lib/analytics"
+import { MAX_PAGE, SORTS, filterAdded, readFilters, writeFilters, type ExploreFilters, type Sort } from "@/lib/explore-params"
 import { ChevronLeft, ChevronRight, Search, X } from "lucide-react"
 
 const PAGE_SIZE = 24
@@ -126,6 +127,8 @@ export function ExploreContent() {
     const current = readFilters(new URLSearchParams(window.location.search))
     const next = writeFilters({ ...current, page: 1, ...change }).toString()
     window.history.pushState(null, "", next ? `/explore?${next}` : "/explore")
+    const filter = filterAdded(current, change)
+    if (filter) track("explore_filter_used", { filter })
   }, [])
 
   const [q, setQ] = usePausedInput(filters.q, useCallback((v: string) => update({ q: v }), [update]))

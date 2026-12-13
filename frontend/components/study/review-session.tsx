@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Check, X } from "lucide-react"
+import { track } from "@/lib/analytics"
 import { loadProgress, localDayKey, markDailyActivity, reviewCard } from "@/lib/progress"
 import { shuffleOptions } from "@/lib/shuffle"
 import { CARDS, DECKS, type StudyCard } from "@/lib/study/cards"
@@ -51,10 +52,14 @@ export function ReviewSession() {
       const rest = session.queue.slice(1)
       // A missed card comes round again before the session ends.
       const queue = wrong ? [...rest, card] : rest
-      if (queue.length === 0) markDailyActivity()
+      const missed = wrong && !session.missed.includes(card) ? [...session.missed, card] : session.missed
+      if (queue.length === 0) {
+        markDailyActivity()
+        track("review_completed", { cards: session.total, missed: missed.length })
+      }
       setSession({
         queue,
-        missed: wrong && !session.missed.includes(card) ? [...session.missed, card] : session.missed,
+        missed,
         done: session.done + (wrong ? 0 : 1),
         total: session.total,
       })

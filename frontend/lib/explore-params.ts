@@ -44,3 +44,13 @@ export function writeFilters(f: ExploreFilters): URLSearchParams {
   if (f.page > 1) params.set("page", String(f.page))
   return params
 }
+
+/** Which filter a change adds, for counting. Removing one or turning the page is not counted. */
+export function filterAdded(before: ExploreFilters, change: Partial<ExploreFilters>) {
+  if (change.q) return "name"
+  if (change.varieties && change.varieties.length > before.varieties.length) return "grape"
+  if (change.countries && change.countries.length > before.countries.length) return "country"
+  if (change.priceMin || change.priceMax) return "price"
+  if (change.sort) return "sort"
+  return null
+}

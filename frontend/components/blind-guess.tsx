@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useMemo, useState } from "react"
 import { Check, Copy, EyeOff, Lightbulb } from "lucide-react"
 import type { BlindPuzzle } from "@/lib/types"
+import { track } from "@/lib/analytics"
 import { markDailyActivity, updateProgress, type BlindResult } from "@/lib/progress"
 import { useProgress } from "@/lib/use-progress"
 import { getCountryFlag } from "@/lib/country-flags"
@@ -47,7 +48,10 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
     const solved = option === puzzle.answer
     const done = solved || guesses.length >= MAX_GUESSES
     updateProgress((p) => ({ ...p, blind: { ...p.blind, [key]: { guesses, solved, done } } }))
-    if (done) markDailyActivity()
+    if (done) {
+      markDailyActivity()
+      track("blind_guess_played", { solved, guesses: guesses.length })
+    }
   }
 
   async function copyShare() {
@@ -56,9 +60,11 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
     try {
       if (navigator.share && /Mobi/i.test(navigator.userAgent)) {
         await navigator.share({ text })
+        track("blind_guess_shared")
         return
       }
       await navigator.clipboard.writeText(text)
+      track("blind_guess_shared")
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {

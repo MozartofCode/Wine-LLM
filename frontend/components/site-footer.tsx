@@ -23,6 +23,11 @@ export function SiteFooter() {
             No account needed. Your progress stays in this browser. For people of legal drinking age; please drink responsibly and never
             drink and drive.
           </p>
+          {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
+            <p className="mt-2 text-sm leading-6">
+              We count visits and which features get used, without cookies. What you type is never part of it.
+            </p>
+          )}
         </div>
         {LINKS.map((group) => (
           <nav key={group.title} aria-label={group.title}>

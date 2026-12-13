@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { ChatMessage } from "@/components/chat-message"
 import { Send, AlertCircle } from "lucide-react"
 import type { Wine, ChatApiResponse } from "@/lib/types"
+import { track, type AnalyticsEvents } from "@/lib/analytics"
 import { API_URL } from "@/lib/api"
 
 const WELCOME_MESSAGE = {
@@ -63,7 +64,7 @@ export function Chat() {
         hasAutoSentRef.current = true
         // Drop the prompt from the address so a refresh doesn't ask (and pay) again.
         window.history.replaceState(null, "", "/chat")
-        sendMessage(prompt)
+        sendMessage(prompt, "link")
       }
     } else {
       inputRef.current?.focus()
@@ -81,8 +82,9 @@ export function Chat() {
     setInput(e.target.value)
   }
 
-  const sendMessage = async (content: string) => {
+  const sendMessage = async (content: string, from: AnalyticsEvents["chat_message_sent"]["from"]) => {
     if (!content.trim() || isLoading) return
+    track("chat_message_sent", { from })
 
     const lastWines = messages.filter((m) => m.wines?.length).at(-1)?.wines ?? []
     const userMessage = {
@@ -134,10 +136,10 @@ export function Chat() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    sendMessage(input)
+    sendMessage(input, "typed")
   }
 
-  const refine = (instruction: string) => sendMessage(instruction)
+  const refine = (instruction: string) => sendMessage(instruction, "refine")
 
   if (!isMounted) {
     return null
@@ -166,7 +168,7 @@ export function Chat() {
                 <button
                   key={suggestion}
                   type="button"
-                  onClick={() => sendMessage(suggestion)}
+                  onClick={() => sendMessage(suggestion, "suggestion")}
                   className="px-3 py-1.5 rounded-full text-sm border border-rose-200 text-rose-700 bg-white hover:bg-rose-50 hover:border-rose-300 transition-colors"
                 >
                   {suggestion}

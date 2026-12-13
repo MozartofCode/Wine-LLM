@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Wine } from "lucide-react"
+import { track } from "@/lib/analytics"
 
 const KEY = "pour-decisions:age-ok"
 
@@ -26,6 +27,7 @@ export function AgeGate() {
       // can't remember the answer; the gate will show again next visit
     }
     setShow(false)
+    track("age_confirmed")
   }
 
   return (

@@ -133,7 +133,7 @@ npm run dev
 
 The app runs on `http://localhost:3000`.
 
-Optional frontend settings (see `frontend/.env.example`): `NEXT_PUBLIC_SITE_URL` (sitemap/OG), `NEXT_PUBLIC_MAP_TILE_URL` and `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` (the default OpenStreetMap tiles are for light use only, so use a keyed provider in production), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (cookieless analytics).
+Optional frontend settings (see `frontend/.env.example`): `NEXT_PUBLIC_SITE_URL` (sitemap/OG), `NEXT_PUBLIC_MAP_TILE_URL` and `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` (the default OpenStreetMap tiles are for light use only, so use a keyed provider in production), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (cookieless analytics, see [docs/METRICS.md](docs/METRICS.md)).
 
 ## 🎯 Usage
 

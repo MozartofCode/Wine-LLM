@@ -1,7 +1,8 @@
 "use client"
 
-import { Fragment, useEffect, useState } from "react"
+import { Fragment, useEffect, useRef, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
+import { track } from "@/lib/analytics"
 import { Nav } from "@/components/nav"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ShareButton } from "@/components/share-button"
@@ -53,6 +54,14 @@ export function CompareContent() {
       .finally(() => setIsLoading(false))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams.get("ids")])
+
+  // Once per visit to the page, whether the wines were picked or came from a link.
+  const counted = useRef(false)
+  useEffect(() => {
+    if (selected.length < 2 || counted.current) return
+    counted.current = true
+    track("compare_used")
+  }, [selected.length])
 
   function syncUrl(wines: Wine[]) {
     const ids = wines.map((w) => w.id).join(",")

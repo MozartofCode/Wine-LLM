@@ -1,5 +1,6 @@
 "use client"
 
+import { track } from "@/lib/analytics"
 import { cleanCards, review, type CardState, type Grade } from "@/lib/study/srs"
 
 // Everything a visitor "owns" lives in their browser — there are no accounts.
@@ -100,8 +101,23 @@ export function updateProgress(mutate: (p: Progress) => Progress) {
   save(mutate(structuredClone(loadProgress())))
 }
 
+function mondayOf(key: string): string {
+  const [y, m, d] = key.split("-").map(Number)
+  const weekday = (new Date(y, m - 1, d).getDay() + 6) % 7
+  return localDayKey(new Date(y, m - 1, d - weekday))
+}
+
+/** Is today the first active day of its week (Monday to Sunday), and was there an earlier active week? */
+export function weekStatus(daysPlayed: string[], today: string): { firstThisWeek: boolean; returning: boolean } {
+  const monday = mondayOf(today)
+  return { firstThisWeek: !daysPlayed.some((d) => d >= monday), returning: daysPlayed.some((d) => d < monday) }
+}
+
 /** Call when the visitor finishes any daily activity. Counts once per local day. */
 export function markDailyActivity() {
+  // Worked out here from the days already kept for the streak: without cookies
+  // or accounts, the analytics service can't tell who came back.
+  const week = weekStatus(loadProgress().daysPlayed, localDayKey())
   updateProgress((p) => {
     const today = localDayKey()
     if (p.streak.lastDay === today) return p
@@ -113,6 +129,10 @@ export function markDailyActivity() {
       daysPlayed: [...p.daysPlayed, today].slice(-400),
     }
   })
+  if (week.firstThisWeek) {
+    track("weekly_active")
+    if (week.returning) track("weekly_returning")
+  }
 }
 
 /** A streak is still "alive" if the visitor played today or yesterday. */
@@ -123,7 +143,11 @@ export function currentStreak(p: Progress): number {
 }
 
 export function addStamp(id: string) {
-  updateProgress((p) => (p.stamps.includes(id) ? p : { ...p, stamps: [...p.stamps, id] }))
+  const { stamps } = loadProgress()
+  if (stamps.includes(id)) return
+  updateProgress((p) => ({ ...p, stamps: [...p.stamps, id] }))
+  track("lesson_completed", { lesson: id })
+  if (stamps.length === 0) track("activated")
 }
 
 /** Record one answer to a study card, from a review or a lesson quiz. */

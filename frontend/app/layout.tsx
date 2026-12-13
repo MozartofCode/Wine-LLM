@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Hanken_Grotesk, Young_Serif } from 'next/font/google'
-import Script from 'next/script'
 import './globals.css'
+import { Analytics } from '@/components/analytics'
 import { AgeGate } from '@/components/age-gate'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -25,15 +25,7 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <AgeGate />
-        {/* Optional cookieless analytics: set NEXT_PUBLIC_PLAUSIBLE_DOMAIN to enable. */}
-        {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
-          <Script
-            defer
-            data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN}
-            src="https://plausible.io/js/script.js"
-            strategy="afterInteractive"
-          />
-        )}
+        <Analytics />
       </body>
     </html>
   )
