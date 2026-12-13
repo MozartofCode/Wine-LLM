@@ -40,7 +40,7 @@ export const TASTE_LESSONS: Lesson[] = [
       {
         heading: "4. Sip",
         body: [
-          "Take a slightly larger sip than usual and let it coat your whole mouth. Notice sweetness on the tip of your tongue, acidity making your mouth water, and tannin drying your gums.",
+          "Take a slightly larger sip than usual and let it coat your whole mouth. Notice any sweetness, acidity making your mouth water, and tannin drying your gums.",
         ],
       },
       {
@@ -189,9 +189,9 @@ export const TASTE_LESSONS: Lesson[] = [
     summary: "Producer, place, vintage. Decode Old World and New World labels in a few seconds.",
     sections: [
       {
-        heading: "The three things every label tells you",
+        heading: "The three things to look for first",
         body: [
-          "Who made it (the producer), where the grapes grew (the place) and when they were picked (the vintage). Everything else is extra detail or marketing.",
+          "Who made it (the producer), where the grapes grew (the place) and when they were picked (the vintage). Wines blended from several years, like most Champagne, show no vintage. Everything else is extra detail or marketing.",
         ],
       },
       {
@@ -423,7 +423,7 @@ export const TASTE_LESSONS: Lesson[] = [
         body: [
           "High alcohol makes chili burn hotter. An off-dry, lower-alcohol white like Riesling cools things down.",
         ],
-        tip: "When in doubt: what grows together goes together. Pasta with tomato sauce and Chianti, goat cheese and Sancerre, paella and Rioja.",
+        tip: "When in doubt: what grows together goes together. Pasta with tomato sauce and Chianti, or goat cheese and Sancerre.",
       },
     ],
     quiz: [

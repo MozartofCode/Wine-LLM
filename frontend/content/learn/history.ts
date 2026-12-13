@@ -36,7 +36,7 @@ export const ERAS: Era[] = [
     label: "c. 3000 BC",
     title: "Wine for the pharaohs",
     emoji: "🏛️",
-    story: "Egyptian wine was a drink for the elite and for the gods. Jars were labeled with the vineyard, the year and the winemaker, much like a modern label, and Tutankhamun was buried with jars of wine.",
+    story: "Egyptian wine was a drink for the elite and for the gods. More than 1,500 years later, in Tutankhamun's time, jars were labeled with the vineyard, the year and the winemaker, much like a modern label. He was buried with jars of wine.",
     drink: { label: "Wines from the eastern Mediterranean", country: "Lebanon" },
   },
   {
