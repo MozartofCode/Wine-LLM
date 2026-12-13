@@ -1,3 +1,5 @@
 -r requirements.txt
 pytest>=8
 ruff>=0.6
+# The server used in load tests; Flask's own is for development only
+gunicorn==23.0.0

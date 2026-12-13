@@ -1,0 +1,552 @@
+{
+ "started": "2026-12-13T22:31:26+00:00",
+ "workers": 2,
+ "threads": 8,
+ "seconds_per_step": 90,
+ "steps": [
+  {
+   "visitors": 5,
+   "requests_per_second": 1.0,
+   "all": {
+    "requests": 87,
+    "failed": 2,
+    "p50": 120,
+    "p95": 2100,
+    "p99": 4000,
+    "max": 4048
+   },
+   "by_request": {
+    "daily blind guess": {
+     "requests": 1,
+     "failed": 0,
+     "p50": 240,
+     "p95": 240,
+     "p99": 240,
+     "max": 240
+    },
+    "explorer: country": {
+     "requests": 11,
+     "failed": 0,
+     "p50": 94,
+     "p95": 170,
+     "p99": 170,
+     "max": 174
+    },
+    "explorer: country + grape": {
+     "requests": 8,
+     "failed": 0,
+     "p50": 110,
+     "p95": 410,
+     "p99": 410,
+     "max": 414
+    },
+    "explorer: country + price": {
+     "requests": 21,
+     "failed": 2,
+     "p50": 180,
+     "p95": 3200,
+     "p99": 3200,
+     "max": 3215
+    },
+    "explorer: name": {
+     "requests": 6,
+     "failed": 0,
+     "p50": 140,
+     "p95": 1100,
+     "p99": 1100,
+     "max": 1085
+    },
+    "explorer: no filter": {
+     "requests": 11,
+     "failed": 0,
+     "p50": 95,
+     "p95": 280,
+     "p99": 280,
+     "max": 278
+    },
+    "filter options": {
+     "requests": 11,
+     "failed": 0,
+     "p50": 5,
+     "p95": 6,
+     "p99": 6,
+     "max": 6
+    },
+    "grape match": {
+     "requests": 1,
+     "failed": 0,
+     "p50": 2100,
+     "p95": 2100,
+     "p99": 2100,
+     "max": 2118
+    },
+    "higher or lower": {
+     "requests": 5,
+     "failed": 0,
+     "p50": 1400,
+     "p95": 4000,
+     "p99": 4000,
+     "max": 4048
+    },
+    "practice note": {
+     "requests": 4,
+     "failed": 0,
+     "p50": 430,
+     "p95": 450,
+     "p99": 450,
+     "max": 453
+    },
+    "wine of the day": {
+     "requests": 1,
+     "failed": 0,
+     "p50": 230,
+     "p95": 230,
+     "p99": 230,
+     "max": 234
+    },
+    "wine page": {
+     "requests": 7,
+     "failed": 0,
+     "p50": 520,
+     "p95": 960,
+     "p99": 960,
+     "max": 963
+    }
+   },
+   "failures": [
+    {
+     "request": "explorer: country + price",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: explorer: country + price",
+     "times": 2
+    }
+   ],
+   "causes_in_api_log": {
+    "postgrest.exceptions.APIError: {'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}": 2
+   }
+  },
+  {
+   "visitors": 10,
+   "requests_per_second": 2.1,
+   "all": {
+    "requests": 179,
+    "failed": 3,
+    "p50": 110,
+    "p95": 1300,
+    "p99": 3200,
+    "max": 3854
+   },
+   "by_request": {
+    "daily blind guess": {
+     "requests": 4,
+     "failed": 0,
+     "p50": 6,
+     "p95": 6,
+     "p99": 6,
+     "max": 6
+    },
+    "explorer: country": {
+     "requests": 24,
+     "failed": 0,
+     "p50": 92,
+     "p95": 350,
+     "p99": 1700,
+     "max": 1712
+    },
+    "explorer: country + grape": {
+     "requests": 21,
+     "failed": 0,
+     "p50": 100,
+     "p95": 420,
+     "p99": 550,
+     "max": 553
+    },
+    "explorer: country + price": {
+     "requests": 43,
+     "failed": 3,
+     "p50": 110,
+     "p95": 3100,
+     "p99": 3200,
+     "max": 3202
+    },
+    "explorer: name": {
+     "requests": 10,
+     "failed": 0,
+     "p50": 170,
+     "p95": 930,
+     "p99": 930,
+     "max": 932
+    },
+    "explorer: no filter": {
+     "requests": 23,
+     "failed": 0,
+     "p50": 100,
+     "p95": 250,
+     "p99": 610,
+     "max": 607
+    },
+    "filter options": {
+     "requests": 23,
+     "failed": 0,
+     "p50": 5,
+     "p95": 6,
+     "p99": 6,
+     "max": 6
+    },
+    "grape match": {
+     "requests": 5,
+     "failed": 0,
+     "p50": 910,
+     "p95": 3900,
+     "p99": 3900,
+     "max": 3854
+    },
+    "higher or lower": {
+     "requests": 3,
+     "failed": 0,
+     "p50": 1500,
+     "p95": 2900,
+     "p99": 2900,
+     "max": 2883
+    },
+    "practice note": {
+     "requests": 8,
+     "failed": 0,
+     "p50": 280,
+     "p95": 3000,
+     "p99": 3000,
+     "max": 3004
+    },
+    "wine of the day": {
+     "requests": 4,
+     "failed": 0,
+     "p50": 470,
+     "p95": 570,
+     "p99": 570,
+     "max": 572
+    },
+    "wine page": {
+     "requests": 11,
+     "failed": 0,
+     "p50": 720,
+     "p95": 850,
+     "p99": 850,
+     "max": 847
+    }
+   },
+   "failures": [
+    {
+     "request": "explorer: country + price",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: explorer: country + price",
+     "times": 3
+    }
+   ],
+   "causes_in_api_log": {
+    "postgrest.exceptions.APIError: {'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}": 3
+   }
+  },
+  {
+   "visitors": 25,
+   "requests_per_second": 5.2,
+   "all": {
+    "requests": 427,
+    "failed": 12,
+    "p50": 120,
+    "p95": 1100,
+    "p99": 1900,
+    "max": 3140
+   },
+   "by_request": {
+    "daily blind guess": {
+     "requests": 5,
+     "failed": 0,
+     "p50": 4,
+     "p95": 5,
+     "p99": 5,
+     "max": 5
+    },
+    "explorer: country": {
+     "requests": 53,
+     "failed": 1,
+     "p50": 94,
+     "p95": 390,
+     "p99": 1500,
+     "max": 1530
+    },
+    "explorer: country + grape": {
+     "requests": 53,
+     "failed": 0,
+     "p50": 98,
+     "p95": 390,
+     "p99": 700,
+     "max": 703
+    },
+    "explorer: country + price": {
+     "requests": 106,
+     "failed": 2,
+     "p50": 110,
+     "p95": 1000,
+     "p99": 2200,
+     "max": 3140
+    },
+    "explorer: name": {
+     "requests": 19,
+     "failed": 0,
+     "p50": 140,
+     "p95": 1100,
+     "p99": 1100,
+     "max": 1091
+    },
+    "explorer: no filter": {
+     "requests": 46,
+     "failed": 1,
+     "p50": 96,
+     "p95": 270,
+     "p99": 520,
+     "max": 519
+    },
+    "filter options": {
+     "requests": 47,
+     "failed": 0,
+     "p50": 5,
+     "p95": 6,
+     "p99": 6,
+     "max": 6
+    },
+    "grape match": {
+     "requests": 11,
+     "failed": 1,
+     "p50": 1000,
+     "p95": 1800,
+     "p99": 1800,
+     "max": 1786
+    },
+    "higher or lower": {
+     "requests": 10,
+     "failed": 2,
+     "p50": 1700,
+     "p95": 2600,
+     "p99": 2600,
+     "max": 2555
+    },
+    "practice note": {
+     "requests": 28,
+     "failed": 5,
+     "p50": 290,
+     "p95": 1000,
+     "p99": 1200,
+     "max": 1207
+    },
+    "wine of the day": {
+     "requests": 5,
+     "failed": 0,
+     "p50": 440,
+     "p95": 730,
+     "p99": 730,
+     "max": 735
+    },
+    "wine page": {
+     "requests": 44,
+     "failed": 0,
+     "p50": 460,
+     "p95": 1000,
+     "p99": 1100,
+     "max": 1140
+    }
+   },
+   "failures": [
+    {
+     "request": "explorer: country + price",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: explorer: country + price",
+     "times": 2
+    },
+    {
+     "request": "explorer: no filter",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: explorer: no filter",
+     "times": 1
+    },
+    {
+     "request": "practice note",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: practice note",
+     "times": 5
+    },
+    {
+     "request": "explorer: country",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: explorer: country",
+     "times": 1
+    },
+    {
+     "request": "higher or lower",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: higher or lower",
+     "times": 2
+    },
+    {
+     "request": "grape match",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: grape match",
+     "times": 1
+    }
+   ],
+   "causes_in_api_log": {
+    "httpcore.ReadError: [Errno 35] Resource temporarily unavailable": 14,
+    "httpx.ReadError: [Errno 35] Resource temporarily unavailable": 14,
+    "postgrest.exceptions.APIError: {'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}": 1
+   }
+  },
+  {
+   "visitors": 50,
+   "requests_per_second": 9.1,
+   "all": {
+    "requests": 740,
+    "failed": 41,
+    "p50": 350,
+    "p95": 4600,
+    "p99": 7000,
+    "max": 9788
+   },
+   "by_request": {
+    "daily blind guess": {
+     "requests": 11,
+     "failed": 0,
+     "p50": 5,
+     "p95": 1100,
+     "p99": 1100,
+     "max": 1127
+    },
+    "explorer: country": {
+     "requests": 97,
+     "failed": 4,
+     "p50": 170,
+     "p95": 3800,
+     "p99": 4600,
+     "max": 4566
+    },
+    "explorer: country + grape": {
+     "requests": 94,
+     "failed": 8,
+     "p50": 250,
+     "p95": 3700,
+     "p99": 5200,
+     "max": 5229
+    },
+    "explorer: country + price": {
+     "requests": 199,
+     "failed": 18,
+     "p50": 340,
+     "p95": 4100,
+     "p99": 5600,
+     "max": 5803
+    },
+    "explorer: name": {
+     "requests": 27,
+     "failed": 4,
+     "p50": 730,
+     "p95": 4900,
+     "p99": 5000,
+     "max": 5032
+    },
+    "explorer: no filter": {
+     "requests": 92,
+     "failed": 1,
+     "p50": 260,
+     "p95": 1900,
+     "p99": 4300,
+     "max": 4305
+    },
+    "filter options": {
+     "requests": 95,
+     "failed": 0,
+     "p50": 5,
+     "p95": 1400,
+     "p99": 3600,
+     "max": 3585
+    },
+    "grape match": {
+     "requests": 13,
+     "failed": 1,
+     "p50": 1700,
+     "p95": 9800,
+     "p99": 9800,
+     "max": 9788
+    },
+    "higher or lower": {
+     "requests": 17,
+     "failed": 0,
+     "p50": 4800,
+     "p95": 9700,
+     "p99": 9700,
+     "max": 9693
+    },
+    "practice note": {
+     "requests": 34,
+     "failed": 4,
+     "p50": 1000,
+     "p95": 4800,
+     "p99": 5400,
+     "max": 5392
+    },
+    "wine of the day": {
+     "requests": 11,
+     "failed": 1,
+     "p50": 890,
+     "p95": 4600,
+     "p99": 4600,
+     "max": 4553
+    },
+    "wine page": {
+     "requests": 50,
+     "failed": 0,
+     "p50": 1000,
+     "p95": 5500,
+     "p99": 7600,
+     "max": 7640
+    }
+   },
+   "failures": [
+    {
+     "request": "explorer: country + price",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: explorer: country + price",
+     "times": 18
+    },
+    {
+     "request": "explorer: name",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: explorer: name",
+     "times": 4
+    },
+    {
+     "request": "practice note",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: practice note",
+     "times": 4
+    },
+    {
+     "request": "grape match",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: grape match",
+     "times": 1
+    },
+    {
+     "request": "explorer: country",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: explorer: country",
+     "times": 4
+    },
+    {
+     "request": "explorer: no filter",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: explorer: no filter",
+     "times": 1
+    },
+    {
+     "request": "explorer: country + grape",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: explorer: country + grape",
+     "times": 8
+    },
+    {
+     "request": "wine of the day",
+     "error": "500 Server Error: INTERNAL SERVER ERROR for url: wine of the day",
+     "times": 1
+    }
+   ],
+   "causes_in_api_log": {
+    "httpcore.ReadError: [Errno 35] Resource temporarily unavailable": 28,
+    "httpx.ReadError: [Errno 35] Resource temporarily unavailable": 28,
+    "postgrest.exceptions.APIError: {'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}": 22
+   }
+  }
+ ]
+}

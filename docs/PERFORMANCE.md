@@ -6,7 +6,7 @@ Measured on 13 December 2026 with `API/scripts/benchmark.py`, the same way as th
 
 | Fix | Before | After | Kept? |
 |---|---|---|---|
-| 1. Explorer, one country and a price range | 2 of 50 failed, p95 2,056 ms | 0 of 50 failed, p95 134 ms | Yes |
+| 1. Explorer, one country and a price range | 2 of 50 failed, p95 2,056 ms | 0 of 50 failed, p95 134 ms, **but see the correction below** | Yes |
 | 2. Smarter search, question unrelated to the filter | 19 of 100 failed | 17 of 300 failed | Yes |
 | 3a. Chat lookups: stop asking a service that refuses | p50 331 ms | p50 222 ms | Yes |
 | 3b. Chat lookups: run them at the same time | p50 233 ms | p50 148 ms | Yes |
@@ -26,6 +26,8 @@ Measured on 13 December 2026 with `API/scripts/benchmark.py`, the same way as th
 | One grape | 83 / 810 / 997 ms | 92 / 139 / 264 ms |
 
 Counting US wines from $10 to $30 read 14,828 blocks before and 251 after. That number doesn't depend on how busy the database is.
+
+**Correction, found in the load test:** this fix is only partial. Requests with a country, a lowest and a highest price can still time out, because the database sometimes reuses a general plan that ignores the new index. In a later sweep of 160 combinations, 5 failed. The cause and a proposed fix are in [LOAD_TEST.md](LOAD_TEST.md).
 
 Cost: the database was 345 MB before and 352 MB after, on a 500 MB plan.
 
@@ -67,7 +69,7 @@ Measured with the 30 baseline chat questions, without the AI writing step. 25 of
 | 3a. Skip the refused call (75 questions each) | p50 331, p95 1,369 ms | p50 222, p95 448 ms |
 | 3b. Lookups at the same time (150 each, alternating runs) | p50 233, p95 488 ms | p50 148, p95 333 ms |
 
-Both versions in 3b returned the same wines for every question. 120 searches with 5 running at once gave no errors.
+Both versions in 3b returned the same wines for every question. 120 searches with 5 running at once gave no errors. The load test later found that sharing one connection between threads does fail now and then; that is fixed.
 
 **Limits**
 - The 3a saving only exists while OpenAI refuses. After credits are added, smarter search can take up to 10 minutes to return, or comes back at once if the API is restarted.
