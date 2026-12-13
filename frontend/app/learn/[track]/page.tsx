@@ -32,6 +32,15 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
           {t.title}
         </h1>
         <p className="mt-1 text-ink/70">{t.tagline}</p>
+        {t.id === "regions" && (
+          <p className="mt-2 text-ink/70">
+            Looking for one place, like Barolo or Burgundy?{" "}
+            <Link href="/learn/places" className="font-medium text-rose-700 underline underline-offset-4 hover:text-rose-900">
+              See the places to know
+            </Link>
+            .
+          </p>
+        )}
         <div className="mt-4 max-w-sm">
           <TrackProgressBar stampIds={trackStampIds(t.id)} />
         </div>

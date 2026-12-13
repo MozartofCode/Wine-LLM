@@ -78,3 +78,34 @@ Phase 2. Each entry says what was built, why, and what was left out. Times are s
 **Left out.** Events for the other games, food pairing and Near me (page views cover them for now), a consent banner, and a privacy page.
 
 **Checked.** A local recorder showed what the browser sent while using each feature. 12 of 13 events arrived in the first run and `age_confirmed` in the second. Not tested: a real Plausible account.
+
+# Phase 7: grape, region and glossary pages
+
+**Built.** Pages people can find through a search engine, made only from text already in `frontend/content`.
+
+| Page | Count | What changed |
+|---|---|---|
+| Grapes | 15 of 15 | The lesson is the page. It gained what other lessons say about the grape and links to places and words. |
+| Countries | 8 lessons, 11 countries | The lesson is the page. It gained links to its grapes, places and words. |
+| Places, like Barolo | 6 of 30 | New, under `/learn/places`, plus one list of all 30. |
+| Glossary terms | 6 of 41 | New, under `/learn/glossary`. The full glossary still has all 41. |
+
+Each one has its own title, description, address tag and structured data, and is in the sitemap.
+
+**Why grapes and countries got no second page.** Two pages about Merlot would compete with each other in search, and the second would have nothing new to say.
+
+**The rule for a page.** The course must say at least 3 separate things about it, 75 words or more, beyond its one-line definition. Retellings of the same point count once, and fragments under five words do not count. The code finds these sentences (`frontend/lib/learn/library.ts`) and shows each with its source, so when a lesson changes, the pages follow. A name that gains enough text gets a page by itself.
+
+**Skipped for too little content.**
+- 24 places. No text beyond one line: Tokaj, Kakheti, Stellenbosch, Santorini, Bekaa Valley, Canelones, Niagara Peninsula, Sussex. Too little: Rioja, Marlborough, Mosel, Chianti, Barossa Valley, Napa Valley, Willamette Valley, Maipo Valley, Montalcino, Wachau, Hunter Valley, Alsace, Ribera del Duero, Vinho Verde, Sonoma, Priorat.
+- 35 terms. Closest to having enough: vintage, finish, lees, malolactic fermentation, phylloxera.
+
+**Site address.** `npm run build` now stops if `NEXT_PUBLIC_SITE_URL` is missing or local, so the sitemap can't point to localhost. To try a production build on your own computer, set `ALLOW_LOCAL_SITE_URL=1`.
+
+**Left out.** New wine facts, and bottles on the place pages: a name nobody has searched for lately can be slow or time out ([load test](LOAD_TEST.md)), so those pages link to the Explorer instead. The first Bordeaux search of the day timed out once in testing; the next ones took about 0.1 s.
+
+**Not tested.** How search engines treat the pages. That needs the live site and Search Console. **TODO** after launch.
+
+**To check by someone with a source.**
+- The glossary says "Sec" on sparkling wine means "fairly sweet". It is usually described as only slightly sweet.
+- The Cabernet Sauvignon lesson dates the crossing to the 17th century. The exact date isn't known.

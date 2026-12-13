@@ -112,7 +112,7 @@ cp .env.example .env  # fill in GROQ_API_KEY, OPENAI_API_KEY, SUPABASE_KEY (serv
 python scripts/ingest.py
 ```
 
-Then start the API:
+The API keeps answers in memory for up to a day, so restart it after a new import. Then start the API:
 
 ```bash
 python app.py
@@ -133,7 +133,9 @@ npm run dev
 
 The app runs on `http://localhost:3000`.
 
-Optional frontend settings (see `frontend/.env.example`): `NEXT_PUBLIC_SITE_URL` (sitemap/OG), `NEXT_PUBLIC_MAP_TILE_URL` and `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` (the default OpenStreetMap tiles are for light use only, so use a keyed provider in production), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (cookieless analytics, see [docs/METRICS.md](docs/METRICS.md)).
+A production build (`npm run build`) needs `NEXT_PUBLIC_SITE_URL` set to the site's public https address, for the sitemap and search tags. To try one on your own computer, use `ALLOW_LOCAL_SITE_URL=1 npm run build`.
+
+Optional frontend settings (see `frontend/.env.example`): `NEXT_PUBLIC_MAP_TILE_URL` and `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` (the default OpenStreetMap tiles are for light use only, so use a keyed provider in production), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (cookieless analytics, see [docs/METRICS.md](docs/METRICS.md)).
 
 ## 🎯 Usage
 

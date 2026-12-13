@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { LESSONS } from "@/content/learn"
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+import { PLACE_PAGES, TERM_PAGES, lessonHref } from "@/lib/learn/library"
+import { absolute } from "@/lib/site"
 
 const ROUTES = [
   "",
@@ -26,15 +26,18 @@ const ROUTES = [
   "/learn/winemaking",
   "/learn/history",
   "/learn/glossary",
+  "/learn/places",
   "/near",
   "/near/communities",
-  ...LESSONS.map((l) => `/learn/${l.track}/${l.slug}`),
+  ...LESSONS.map(lessonHref),
+  ...TERM_PAGES.map((t) => `/learn/glossary/${t.slug}`),
+  ...PLACE_PAGES.map((p) => `/learn/places/${p.slug}`),
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const daily = new Set(["", "/today", "/play/blind"])
   return ROUTES.map((path) => ({
-    url: `${SITE}${path}`,
+    url: absolute(path),
     changeFrequency: daily.has(path) ? "daily" : "weekly",
     priority: path === "" ? 1 : 0.7,
   }))

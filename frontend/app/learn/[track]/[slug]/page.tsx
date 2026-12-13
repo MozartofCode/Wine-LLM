@@ -2,22 +2,40 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Clock, Lightbulb } from "lucide-react"
 import { Glass, grapeColor } from "@/components/glass"
+import { JsonLd } from "@/components/json-ld"
 import { Nav } from "@/components/nav"
 import { FlavorRadar } from "@/components/learn/flavor-radar"
 import { LessonActions } from "@/components/learn/lesson-actions"
 import { LessonQuiz } from "@/components/learn/lesson-quiz"
+import { Breadcrumb, LinkRows, Passages } from "@/components/learn/reference"
 import { RegionMap } from "@/components/learn/region-map"
 import { TasteIt } from "@/components/learn/taste-it"
-import { LESSONS, getLesson, getTrack, lessonStamp, lessonsFor } from "@/content/learn"
+import { LESSONS, getLesson, getTrack, lessonStamp, lessonsFor, type Lesson } from "@/content/learn"
+import { elsewhere, lessonHref, relatedTo, shortName } from "@/lib/learn/library"
+import { absolute, breadcrumbs, describe, pageMeta } from "@/lib/site"
 
 export function generateStaticParams() {
   return LESSONS.map((l) => ({ track: l.track, slug: l.slug }))
 }
 
+/** Titles say what people look for: a grape's taste, a country's regions. */
+function searchTitle(l: Lesson): string {
+  if (l.track === "grapes") return `${l.title}: taste, regions and food`
+  if (l.track === "regions") return `${l.title} wine guide: regions and grapes`
+  return l.title
+}
+
+function searchDescription(l: Lesson): string {
+  if (l.track !== "grapes") return l.summary
+  const [taste, , food] = l.sections[0].points!
+  return describe(l.summary, `Tastes like ${taste.text}.`, `Eat it with ${food.text.charAt(0).toLowerCase() + food.text.slice(1)}.`)
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ track: string; slug: string }> }) {
   const { track, slug } = await params
   const lesson = getLesson(track, slug)
-  return lesson ? { title: `${lesson.title} | Wine Academy`, description: lesson.summary } : {}
+  if (!lesson) return {}
+  return pageMeta({ title: `${searchTitle(lesson)} | Wine Academy`, description: searchDescription(lesson), path: lessonHref(lesson) })
 }
 
 export default async function LessonPage({ params }: { params: Promise<{ track: string; slug: string }> }) {
@@ -29,20 +47,30 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
   const siblings = lessonsFor(lesson.track)
   const index = siblings.findIndex((l) => l.slug === lesson.slug)
   const next = siblings[index + 1]
+  const related = relatedTo(lesson)
 
   return (
     <div className="min-h-screen">
+      <JsonLd
+        graph={[
+          {
+            "@type": "LearningResource",
+            name: lesson.title,
+            description: lesson.summary,
+            url: absolute(lessonHref(lesson)),
+            learningResourceType: "Lesson",
+            educationalLevel: lesson.level,
+            timeRequired: `PT${lesson.minutes}M`,
+            inLanguage: "en",
+            isAccessibleForFree: true,
+            provider: { "@type": "Organization", name: "Pour Decisions", url: absolute("/") },
+          },
+          breadcrumbs([["The course", "/learn"], [t.title, `/learn/${t.id}`], [lesson.title, lessonHref(lesson)]]),
+        ]}
+      />
       <Nav />
       <main className="container mx-auto max-w-3xl px-4 py-10">
-        <nav aria-label="Breadcrumb" className="text-sm font-medium text-rose-600">
-          <Link href="/learn" className="hover:text-rose-800">
-            The course
-          </Link>{" "}
-          /{" "}
-          <Link href={`/learn/${t.id}`} className="hover:text-rose-800">
-            {t.title}
-          </Link>
-        </nav>
+        <Breadcrumb items={[["The course", "/learn"], [t.title, `/learn/${t.id}`]]} />
 
         <header className="mt-3">
           {lesson.track === "grapes" && <Glass color={grapeColor(lesson.slug)} className="h-14 w-14" />}
@@ -96,6 +124,17 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
             </section>
           ))}
         </article>
+
+        <div className="mt-10 space-y-10 empty:hidden">
+          <Passages title={`${shortName(lesson.title)} in other lessons`} passages={elsewhere(lesson)} />
+          <LinkRows
+            rows={[
+              { label: "Grapes here", links: related.grapes.map((g) => ({ name: shortName(g.name), href: `/learn/grapes/${g.slug}` })) },
+              { label: "Places", links: related.places.map((p) => ({ name: p.name, href: `/learn/places/${p.slug}` })) },
+              { label: "Wine words", links: related.terms.map((w) => ({ name: w.term, href: `/learn/glossary/${w.slug}` })) },
+            ]}
+          />
+        </div>
 
         <div className="mt-10">
           <LessonQuiz questions={lesson.quiz} stampId={lessonStamp(lesson.track, lesson.slug)} />

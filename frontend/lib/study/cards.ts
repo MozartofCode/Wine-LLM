@@ -81,7 +81,7 @@ const regionCards: StudyCard[] = regions.map((r) => ({
   prompt: `${r.region}: which country, and what is it known for?`,
   answer: r.country,
   detail: r.fact,
-  href: "/learn/regions",
+  href: `/learn/places#${termAnchor(r.region)}`,
 }))
 
 function questionCards(questions: QuizQuestion[], stampId: string, topic: string, href: string): StudyCard[] {
