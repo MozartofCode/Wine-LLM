@@ -1,73 +1,262 @@
 from __future__ import annotations
 
 import hashlib
-import json
-import os
+import logging
 import re
-from datetime import date
+from dataclasses import replace
+from datetime import datetime, timezone
+
+from postgrest.exceptions import APIError
 
 from db.supabase_client import get_supabase_client
-from rag.embeddings import embed_query
+from rag.embeddings import EmbeddingsUnavailable, embed_for_request
+from rag.query import VOCAB, Search, is_follow_up, note_words, normalise, parse_searches, read_refinement
+
+log = logging.getLogger(__name__)
 
 TOP_K = 6
+CANDIDATES = 50  # the most match_wines returns; used when we filter further in Python
+WORD_CANDIDATES = 200
+MAX_WORD_QUERIES = 4
+MAX_QUERY_CHARS = 1000
 PUBLIC_COLUMNS = (
     "id,title,variety,country,province,region_1,region_2,winery,"
     "designation,points,price,description,taster_name"
 )
-
-_VOCAB_PATH = os.path.join(os.path.dirname(__file__), "vocab.json")
-with open(_VOCAB_PATH) as f:
-    _VOCAB = json.load(f)
-    # Longest-first so multi-word varieties/countries match before shorter substrings
-    # (e.g. "Cabernet Sauvignon" before "Cabernet Franc").
-    _VARIETIES = sorted(_VOCAB["varieties"], key=len, reverse=True)
-    _COUNTRIES = sorted(_VOCAB["countries"], key=len, reverse=True)
-
-_PRICE_UNDER_RE = re.compile(r"(?:under|below|less than)\s*\$?(\d+)", re.IGNORECASE)
-
-
 def get_filter_options() -> dict:
-    return {"varieties": _VARIETIES, "countries": _COUNTRIES}
+    return {"varieties": VOCAB["varieties"], "countries": VOCAB["countries"]}
 
 
-def extract_filters(query: str) -> dict:
-    filters = {}
+# --- Style (red/white/...) ----------------------------------------------------
+# The dataset has no colour column, so read it from the grape and title. Grapes
+# we don't recognise stay "unknown" and are never filtered out.
 
-    price_match = _PRICE_UNDER_RE.search(query)
-    if price_match:
-        filters["price_lt"] = float(price_match.group(1))
+_WHITE = {
+    "chardonnay", "riesling", "sauvignon blanc", "sauvignon", "fume blanc", "white blend", "pinot gris", "pinot grigio",
+    "gruner veltliner", "viognier", "portuguese white", "gewurztraminer", "bordeaux-style white blend", "chenin blanc",
+    "albarino", "alvarinho", "rhone-style white blend", "pinot blanc", "pinot bianco", "moscato", "muscat", "verdejo",
+    "torrontes", "melon", "garganega", "vermentino", "roussanne", "marsanne", "verdicchio", "semillon", "turbiana",
+    "fiano", "grenache blanc", "vernaccia", "friulano", "viura", "greco", "grillo", "godello", "arneis", "ribolla gialla",
+    "falanghina", "sauvignon blanc-semillon", "arinto", "cortese", "assyrtiko", "silvaner", "sylvaner", "furmint",
+}
+_RED = {
+    "pinot noir", "pinot nero", "spatburgunder", "cabernet sauvignon", "red blend", "bordeaux-style red blend", "syrah",
+    "shiraz", "merlot", "zinfandel", "primitivo", "malbec", "sangiovese", "sangiovese grosso", "nebbiolo", "portuguese red",
+    "tempranillo", "tempranillo blend", "tinto fino", "tinta de toro", "rhone-style red blend", "cabernet franc", "gamay",
+    "petite sirah", "grenache", "garnacha", "barbera", "carmenere", "corvina, rondinella, molinara", "nero d'avola",
+    "aglianico", "petit verdot", "meritage", "mourvedre", "monastrell", "blaufrankisch", "montepulciano", "g-s-m",
+    "zweigelt", "mencia", "dolcetto", "tannat", "touriga nacional", "pinotage", "cabernet sauvignon-merlot",
+    "nerello mascalese", "bonarda", "cabernet sauvignon-syrah", "sagrantino", "malbec-merlot", "cabernet blend",
+    "negroamaro", "lagrein", "carignan", "st. laurent", "agiorgitiko",
+}
+_SPARKLING_RE = re.compile(
+    r"\b(?:brut|sparkling|spumante|cava|champagne|cremant|prosecco|glera|sekt|franciacorta|blanc de (?:blancs|noirs))\b"
+)
+_SWEET_RE = re.compile(
+    r"\b(?:port|late harvest|ice ?wine|eiswein|sauternes|tokaji|passito|vin santo|auslese|beerenauslese|trockenbeerenauslese|"
+    r"moscato|pedro ximenez|recioto|dessert)\b"
+)
+_ROSE_RE = re.compile(r"\b(?:rose|rosado|rosato|blush)\b")
 
-    query_lower = query.lower()
 
-    for variety in _VARIETIES:
-        if variety.lower() in query_lower:
-            filters["variety"] = variety
-            break
+def wine_style(wine: dict) -> str:
+    variety = normalise(wine.get("variety") or "")
+    label = f"{variety} {normalise(wine.get('title') or '')}"
+    if _SPARKLING_RE.search(label):
+        return "sparkling"
+    if _ROSE_RE.search(variety):
+        return "rose"
+    if _SWEET_RE.search(label):
+        return "sweet"
+    if variety in _WHITE:
+        return "white"
+    if variety in _RED:
+        return "red"
+    return "unknown"
 
-    for country in _COUNTRIES:
-        if country.lower() in query_lower:
-            filters["country"] = country
-            break
 
-    return filters
+def _in_place(wine: dict, place: str) -> bool:
+    where = " | ".join(str(wine.get(k) or "") for k in ("province", "region_1", "region_2", "designation", "title"))
+    return re.search(rf"(?<!\w){re.escape(place)}(?!\w)", normalise(where)) is not None
+
+
+def _price_ok(wine: dict, search: Search) -> bool:
+    price = wine.get("price")
+    if search.price_min is None and search.price_max is None:
+        return True
+    if price is None:
+        return False
+    return (search.price_min is None or price >= search.price_min) and (
+        search.price_max is None or price <= search.price_max
+    )
+
+
+def rank_candidates(search: Search, candidates: list[dict], limit: int, exclude: frozenset[int] = frozenset()) -> list[dict]:
+    """Keep the closest wines that fit. Price is a hard limit; place and style
+    are only relaxed when fewer than two wines match them."""
+    unique = {w["id"]: w for w in sorted(candidates, key=lambda w: w["distance"], reverse=True)}
+    pool = sorted(
+        (w for w in unique.values() if w["id"] not in exclude and _price_ok(w, search)),
+        key=lambda w: w["distance"],
+    )
+
+    def fits(wine: dict) -> bool:
+        if search.place and not _in_place(wine, search.place):
+            return False
+        if not search.style:
+            return True
+        style = wine_style(wine)
+        # An unrecognised grape is still a still wine: red or white, we can't say which.
+        return style == search.style or (style == "unknown" and search.style in ("red", "white"))
+
+    matching = [w for w in pool if fits(w)]
+    if len(matching) >= 2:
+        return matching[:limit]
+    rest = [w for w in pool if not fits(w)]
+    return (matching + rest)[: min(limit, 3)]
+
+
+def _match(embedding: list[float], search: Search, variety: str | None, count: int) -> list[dict]:
+    response = get_supabase_client().rpc(
+        "match_wines",
+        {
+            "query_embedding": embedding,
+            "match_count": count,
+            "filter_variety": variety,
+            "filter_country": search.country,
+            # The SQL filter is "price < x"; people who say "$20" mean 20 is fine.
+            "filter_price_lt": search.price_max + 0.01 if search.price_max is not None else None,
+        },
+    ).execute()
+    return response.data or []
+
+
+def _match_by_words(search: Search) -> list[dict]:
+    """Used when embeddings are unavailable: look for the question's own words
+    in the tasting notes. Weaker than meaning-based search, better than an error."""
+    client = get_supabase_client()
+
+    def fetch(query, by_score: bool = True) -> list[dict]:
+        if search.varieties:
+            query = query.in_("variety", search.varieties)
+        if search.country:
+            query = query.eq("country", search.country)
+        if search.price_min is not None:
+            query = query.gte("price", search.price_min)
+        if search.price_max is not None:
+            query = query.lte("price", search.price_max)
+        if by_score:
+            query = query.order("points", desc=True).order("id")
+        return query.limit(WORD_CANDIDATES).execute().data or []
+
+    words = note_words(search)
+    weight = dict.fromkeys(words, 0.0)
+    rows: dict[int, dict] = {}
+    if search.place:
+        found = fetch(client.rpc("wines_named", {"q": name_query(search.place)}).select(PUBLIC_COLUMNS))
+        rows = {w["id"]: w for w in found}
+        weight = dict.fromkeys(words, 1.0)
+    else:
+        # One query per word, unsorted: sorting every "fresh" wine would time out.
+        for word in words[:MAX_WORD_QUERIES]:
+            found = fetch(client.rpc("wines_described", {"q": word}).select(PUBLIC_COLUMNS), by_score=False)
+            rows.update({w["id"]: w for w in found})
+            weight[word] = 1 / len(found) if found else 0.0  # "sushi" says more than "fresh"
+    if len(rows) < TOP_K:
+        rows.update({w["id"]: w for w in fetch(client.table("wines").select(PUBLIC_COLUMNS))})
+
+    def relevance(wine: dict) -> float:
+        note = normalise(wine["description"])
+        return sum(weight[w] for w in words if w in note)
+
+    ranked = sorted(rows.values(), key=lambda w: (-relevance(w), -(w["points"] or 0), w["id"]))
+    return [{**w, "distance": float(i)} for i, w in enumerate(ranked)]
+
+
+def name_query(text: str) -> str:
+    """"Ridge Mont" -> "ridge:* & mont:*", so half-typed names match."""
+    return " & ".join(f"{w}:*" for w in re.findall(r"[a-z0-9]+", normalise(text))[:8])
+
+
+def run_searches(searches: list[Search], top_k: int = TOP_K, exclude: frozenset[int] = frozenset()) -> list[dict]:
+    """Run every search and return one list, taking turns between searches."""
+    try:
+        embeddings = embed_for_request([s.text[:MAX_QUERY_CHARS] for s in searches])
+    except EmbeddingsUnavailable as exc:
+        log.warning("embeddings unavailable, searching by words instead: %s", exc)
+        embeddings = [None] * len(searches)
+    per_search = max(2, -(-top_k // len(searches)))
+    results = []
+    for search, embedding in zip(searches, embeddings):
+        picky = bool(search.place or search.style or search.price_min is not None or exclude)
+        count = CANDIDATES if picky else per_search
+        if embedding is None:
+            candidates = _match_by_words(search)
+        else:
+            candidates = []
+            for variety in search.varieties or [None]:
+                candidates.extend(_match(embedding, search, variety, count))
+        results.append(rank_candidates(search, candidates, per_search, exclude))
+
+    merged: dict[int, dict] = {}
+    for i in range(per_search):
+        for wines in results:
+            if i < len(wines):
+                merged.setdefault(wines[i]["id"], wines[i])
+    return list(merged.values())[:top_k]
 
 
 def search_wines(query: str, top_k: int = TOP_K) -> list[dict]:
-    query_embedding = embed_query(query)
-    filters = extract_filters(query)
+    return run_searches(parse_searches(query), top_k)
 
-    client = get_supabase_client()
-    response = client.rpc(
-        "match_wines",
-        {
-            "query_embedding": query_embedding,
-            "match_count": top_k,
-            "filter_variety": filters.get("variety"),
-            "filter_country": filters.get("country"),
-            "filter_price_lt": filters.get("price_lt"),
-        },
-    ).execute()
-    return response.data
+
+def plan_chat_searches(
+    query: str, earlier: list[str], shown: list[dict]
+) -> tuple[list[Search], frozenset[int]]:
+    """Read the latest message in the light of the conversation.
+
+    "Show me something cheaper" keeps the original request (the last message
+    that stood on its own), lowers the price below what was shown, and skips
+    wines the visitor has already seen.
+    """
+    current = parse_searches(query)
+    if not earlier or not is_follow_up(query):
+        return current, frozenset()
+
+    base_text = next((m for m in reversed(earlier) if not is_follow_up(m)), earlier[0])
+    refinement = read_refinement(query)
+    new = current[0]
+    prices = sorted(w["price"] for w in shown if w.get("price") is not None)
+
+    planned = []
+    for base in parse_searches(base_text):
+        s = replace(
+            base,
+            text=", ".join(t for t in (base.text, refinement.hint) if t),
+            varieties=new.varieties or base.varieties,
+            style=new.style or (None if new.varieties else base.style),
+            price_min=new.price_min if new.price_min is not None else base.price_min,
+            price_max=new.price_max if new.price_max is not None else base.price_max,
+        )
+        if new.country:
+            s = replace(s, country=new.country, place=new.place, text=f"{s.text}, {query}")
+        elif refinement.elsewhere:
+            s = replace(s, country=None, place=None)
+        if refinement.cheaper and prices:
+            middle = prices[len(prices) // 2]
+            below = [p for p in prices if p < middle]
+            s = replace(s, price_min=None, price_max=(below[-1] if below else middle - 1))
+        if refinement.pricier and prices:
+            s = replace(s, price_min=prices[-1], price_max=None)
+        planned.append(s)
+    return planned, frozenset(w["id"] for w in shown)
+
+
+def drop_seen_places(wines: list[dict], shown: list[dict]) -> list[dict]:
+    """For "a different region": leave out provinces the visitor just saw."""
+    seen = {w.get("province") for w in shown if w.get("province")}
+    elsewhere = [w for w in wines if w.get("province") not in seen]
+    return elsewhere or wines
 
 
 _SORTS = {
@@ -85,9 +274,16 @@ def list_wines(
     sort: str = "points_desc",
     page: int = 1,
     page_size: int = 24,
+    q: str = "",
 ) -> dict:
     client = get_supabase_client()
-    query = client.table("wines").select(PUBLIC_COLUMNS, count="exact")
+    name = name_query(q)
+    if q.strip() and not name:  # only punctuation
+        return {"wines": [], "total": 0, "page": page, "page_size": page_size}
+    if name:
+        query = client.rpc("wines_named", {"q": name}, count="exact").select(PUBLIC_COLUMNS)
+    else:
+        query = client.table("wines").select(PUBLIC_COLUMNS, count="exact")
 
     if variety:
         query = query.in_("variety", variety)
@@ -102,7 +298,13 @@ def list_wines(
 
     start = (page - 1) * page_size
     end = start + page_size - 1
-    response = query.order(column, desc=desc).range(start, end).execute()
+    # Many wines share a score or price; the id keeps pages from repeating or skipping any.
+    try:
+        response = query.order(column, desc=desc, nullsfirst=False).order("id").range(start, end).execute()
+    except APIError as exc:
+        if exc.code == "PGRST103":  # a page past the end, e.g. from an old link
+            return {"wines": [], "total": 0, "page": page, "page_size": page_size}
+        raise
 
     return {
         "wines": response.data,
@@ -126,7 +328,8 @@ def get_wine_of_the_day() -> dict | None:
     total = client.table("wines").select("id", count="exact").limit(1).execute().count or 0
     if total == 0:
         return None
-    seed = date.today().isoformat()
+    # UTC, so it changes at the same moment as the other daily content.
+    seed = datetime.now(timezone.utc).date().isoformat()
     offset = int(hashlib.sha256(seed.encode()).hexdigest(), 16) % total
     resp = client.table("wines").select(PUBLIC_COLUMNS).order("id").range(offset, offset).execute()
     return resp.data[0] if resp.data else None

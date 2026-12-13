@@ -14,7 +14,7 @@ MODEL = os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b"
 def generate_recommendation(
     user_query: str,
     previous_messages: list[dict],
-    wines: list[dict],
+    wines: list[dict] | None,
 ) -> str:
     system = build_system_prompt(wines)
     messages = [{"role": "system", "content": system}, *build_conversation_messages(user_query, previous_messages)]

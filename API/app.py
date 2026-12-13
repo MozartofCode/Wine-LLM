@@ -25,7 +25,7 @@ from places.communities import (  # noqa: E402
 from places.nominatim import geocode  # noqa: E402
 from places.overpass import ALL_TYPES, find_places  # noqa: E402
 
-from rag.generator import generate_recommendation  # noqa: E402
+from rag.chat import BadRequest, answer, clean_messages, clean_shown_ids  # noqa: E402
 from rag.retriever import (  # noqa: E402
     get_filter_options,
     get_similar_wines,
@@ -63,37 +63,48 @@ limiter = Limiter(
 
 GENERIC_ERROR = "Something went wrong on our side. Please try again in a moment."
 
+# Chat and the simulator call paid/limited AI services, so on top of the
+# per-visitor limits there is one daily budget shared by everybody.
+ai_budget = limiter.shared_limit(
+    lambda: os.getenv("AI_DAILY_LIMIT") or "1000 per day",
+    scope="ai-budget",
+    key_func=lambda: "everyone",
+    error_message="The sommelier has poured enough for today. Please come back tomorrow.",
+)
+
 
 @app.errorhandler(429)
-def rate_limited(_e):
-    return jsonify({"error": "You're going a bit fast. Take a sip and try again in a minute."}), 429
+def rate_limited(e):
+    # Our own messages end with a full stop; the default is just "10 per 1 minute".
+    custom = e.description if str(e.description).endswith(".") else None
+    return jsonify({"error": custom or "You're going a bit fast. Take a sip and try again in a minute."}), 429
+
+
+@app.errorhandler(500)
+def server_error(_e):
+    return jsonify({"error": GENERIC_ERROR}), 500
 
 
 @app.route("/api/chat", methods=["POST"])
 @limiter.limit("10 per minute;100 per day")
+@ai_budget
 def chat():
+    data = request.get_json(silent=True)
+    data = data if isinstance(data, dict) else {}
     try:
-        data = request.json or {}
-        messages = data.get("messages", [])
-
-        if not messages or not isinstance(messages, list):
-            return jsonify({"error": "messages is required and must be a non-empty list"}), 400
-
-        latest_message = messages[-1].get("content", "")
-        previous_messages = messages[:-1]
-
-        wines = search_wines(latest_message)
-        text = generate_recommendation(latest_message, previous_messages, wines)
-        return jsonify({"text": text, "wines": wines})
-
+        messages = clean_messages(data.get("messages"))
+    except BadRequest as e:
+        return jsonify({"error": str(e)}), 400
+    try:
+        return jsonify(answer(messages, clean_shown_ids(data.get("shown_ids"))))
     except Exception as e:
         log.exception("request failed: %s", e)
         return jsonify({"error": GENERIC_ERROR}), 500
 
 
-def _csv_param(name):
-    raw = request.args.get(name)
-    return [v for v in raw.split(",") if v] if raw else None
+def _list_param(name):
+    """Repeated parameters (?variety=A&variety=B): some grape names contain commas."""
+    return [v for v in request.args.getlist(name) if v][:20] or None
 
 
 @app.route("/api/wines", methods=["GET"])
@@ -105,13 +116,14 @@ def wines():
         price_max = request.args.get("price_max", type=float)
 
         result = list_wines(
-            variety=_csv_param("variety"),
-            country=_csv_param("country"),
+            variety=_list_param("variety"),
+            country=_list_param("country"),
             price_min=price_min,
             price_max=price_max,
             sort=request.args.get("sort", "points_desc"),
             page=page,
             page_size=page_size,
+            q=request.args.get("q", "")[:100],
         )
         return jsonify(result)
     except Exception as e:
@@ -185,10 +197,11 @@ def play_grape_match():
 
 
 @app.route("/api/simulate", methods=["POST"])
-@limiter.limit("20 per minute")
+@limiter.limit("20 per minute;100 per day")
+@ai_budget
 def simulate():
     """Winemaking simulator: find the real wine closest to a described style."""
-    description = str((request.json or {}).get("description", ""))[:600]
+    description = str((request.get_json(silent=True) or {}).get("description", ""))[:600]
     if len(description) < 20:
         return jsonify({"error": "description is too short"}), 400
     try:
@@ -206,7 +219,7 @@ def places():
     if lat is None or lng is None or not (-90 <= lat <= 90 and -180 <= lng <= 180):
         return jsonify({"error": "lat and lng are required"}), 400
     radius = request.args.get("radius", 3000, type=int)
-    types = [t for t in (_csv_param("types") or ALL_TYPES) if t in ALL_TYPES]
+    types = [t for t in (request.args.get("types", "").split(",") if request.args.get("types") else ALL_TYPES) if t in ALL_TYPES]
     try:
         return jsonify(find_places(lat, lng, radius, types))
     except Exception as e:
@@ -266,4 +279,5 @@ def submit_community_route():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5001)
+    # The debugger can run code from the browser, so it is opt-in and local only.
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1", port=5001)

@@ -1,0 +1,7 @@
+line-length = 130
+target-version = "py39"
+exclude = ["venv", "*.ipynb"]
+
+[lint]
+select = ["E", "F"]
+ignore = ["E501"]

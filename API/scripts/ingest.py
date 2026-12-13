@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 load_dotenv()
 
 from db.supabase_client import get_supabase_client  # noqa: E402
+from rag.build_places import PLACES_PATH, build as build_places  # noqa: E402
 from rag.embeddings import build_embedding_text, embed_texts  # noqa: E402
 
 CSV_PATH = os.path.join(os.path.dirname(__file__), "..", "wine_metadata.csv")
@@ -35,6 +36,13 @@ def write_vocab(df: pd.DataFrame) -> None:
     with open(VOCAB_PATH, "w") as f:
         json.dump({"varieties": varieties, "countries": countries}, f, indent=2)
     print(f"Wrote {len(varieties)} varieties and {len(countries)} countries to {VOCAB_PATH}")
+
+
+def write_places() -> None:
+    places = build_places()
+    with open(PLACES_PATH, "w", encoding="utf-8") as f:
+        json.dump(places, f, indent=1, ensure_ascii=False)
+    print(f"Wrote {len(places)} places to {PLACES_PATH}")
 
 
 def batched(seq, size):
@@ -65,6 +73,7 @@ def main():
     print(f"Loaded {len(df)} cleaned wine rows from {CSV_PATH}")
 
     write_vocab(df)
+    write_places()
 
     records = df.to_dict(orient="records")
     supabase = get_supabase_client()

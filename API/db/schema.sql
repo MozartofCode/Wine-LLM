@@ -38,6 +38,8 @@ create index if not exists wines_price_idx   on public.wines (price);
 create index if not exists wines_variety_points_price_id_idx on public.wines (variety, points, price, id);
 create index if not exists wines_priced_scored_id_idx on public.wines (id) where price is not null and points is not null;
 
+-- Then run db/migrations/001_text_search.sql for name and tasting-note search.
+
 -- Public site reads only. Writes happen with the service-role key (ingest),
 -- which bypasses RLS, so there are deliberately no insert/update policies.
 alter table public.wines enable row level security;

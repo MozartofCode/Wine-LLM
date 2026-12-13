@@ -14,8 +14,16 @@ If asked about non-wine topics, politely redirect the conversation back to wine.
 """
 
 GROUNDING_INSTRUCTIONS = """Recommend 2-4 wines ONLY from the list above that best match the \
-user's request. Briefly explain why each one fits. If none of the wines above are a \
-good match, say so honestly instead of inventing a recommendation not in the list."""
+user's request, using each wine's name as written. If the user asked for more than one kind of wine, \
+cover each kind. Briefly explain why each one fits. If none of the wines above are a \
+good match, say so honestly instead of inventing a recommendation not in the list.
+If the user asks about one specific wine, answer from its entry in the list, or say you don't have it.
+Prices and scores come from reviews collected in 2017, so call prices approximate \
+if you mention them, and never say a wine is ready or still improving now based on a review."""
+
+KNOWLEDGE_INSTRUCTIONS = """The user is learning about wine and asked a factual question. Explain it clearly \
+and correctly in at most 150 words, with one concrete example. Do not recommend specific bottles or producers. \
+If you are not sure about a fact, say so instead of guessing."""
 
 
 def format_context(wines: list[dict]) -> str:
@@ -34,8 +42,12 @@ def format_context(wines: list[dict]) -> str:
     return "\n\n".join(lines)
 
 
-def build_system_prompt(wines: list[dict]) -> str:
-    context_block = f"Retrieved wines:\n\n{format_context(wines)}\n\n{GROUNDING_INSTRUCTIONS}"
+def build_system_prompt(wines: list[dict] | None) -> str:
+    """`None` means a knowledge question, answered without a wine list."""
+    if wines is None:
+        return "\n\n".join([SYSTEM_PROMPT, KNOWLEDGE_INSTRUCTIONS])
+    wine_list = format_context(wines) or "(no matching wines found)"
+    context_block = f"Retrieved wines:\n\n{wine_list}\n\n{GROUNDING_INSTRUCTIONS}"
     return "\n\n".join([SYSTEM_PROMPT, context_block])
 
 
