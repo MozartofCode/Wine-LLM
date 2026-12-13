@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import datetime, timezone
 
@@ -159,8 +160,11 @@ def _match_by_words(search: Search) -> list[dict]:
         weight = dict.fromkeys(words, 1.0)
     else:
         # One query per word, unsorted: sorting every "fresh" wine would time out.
-        for word in words[:MAX_WORD_QUERIES]:
-            found = fetch(client.rpc("wines_described", {"q": word}).select(PUBLIC_COLUMNS), by_score=False)
+        asked = words[:MAX_WORD_QUERIES]
+        per_word = _at_once(
+            lambda word: fetch(client.rpc("wines_described", {"q": word}).select(PUBLIC_COLUMNS), by_score=False), asked
+        )
+        for word, found in zip(asked, per_word):
             rows.update({w["id"]: w for w in found})
             weight[word] = 1 / len(found) if found else 0.0  # "sushi" says more than "fresh"
     if len(rows) < TOP_K:
@@ -179,10 +183,19 @@ def name_query(text: str) -> str:
     return " & ".join(f"{w}:*" for w in re.findall(r"[a-z0-9]+", normalise(text))[:8])
 
 
+def _at_once(fn, *items) -> list:
+    """Like list(map(...)), but a visitor waits for the slowest lookup, not the sum."""
+    if len(items[0]) < 2:
+        return list(map(fn, *items))
+    with ThreadPoolExecutor(max_workers=len(items[0])) as pool:
+        return list(pool.map(fn, *items))
+
+
 def _find(search: Search, embedding: list[float] | None, count: int) -> list[dict]:
     if embedding is not None:
         try:
-            found = [w for variety in search.varieties or [None] for w in _match(embedding, search, variety, count)]
+            per_grape = _at_once(lambda grape: _match(embedding, search, grape, count), search.varieties or [None])
+            found = [w for wines in per_grape for w in wines]
             if found:
                 return found
         except (APIError, httpx.HTTPError) as exc:  # e.g. the first search for a big country timing out
@@ -198,12 +211,13 @@ def run_searches(searches: list[Search], top_k: int = TOP_K, exclude: frozenset[
         log.warning("embeddings unavailable, searching by words instead: %s", exc)
         embeddings = [None] * len(searches)
     per_search = max(2, -(-top_k // len(searches)))
-    results = []
-    for search, embedding in zip(searches, embeddings):
+
+    def best(search: Search, embedding: list[float] | None) -> list[dict]:
         picky = bool(search.place or search.style or search.price_min is not None or exclude)
-        count = CANDIDATES if picky else per_search
-        candidates = _find(search, embedding, count)
-        results.append(rank_candidates(search, candidates, per_search, exclude))
+        candidates = _find(search, embedding, CANDIDATES if picky else per_search)
+        return rank_candidates(search, candidates, per_search, exclude)
+
+    results = _at_once(best, searches, embeddings)
 
     merged: dict[int, dict] = {}
     for i in range(per_search):

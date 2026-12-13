@@ -1,0 +1,3108 @@
+{
+ "started": "2026-12-13T21:20:16+00:00",
+ "results": {
+  "n": 150,
+  "errors": 0,
+  "p50": 233,
+  "p95": 488,
+  "max": 1487,
+  "runs": [
+   {
+    "round": 1,
+    "question": "A bold red under $20",
+    "status": 200,
+    "ms": 1486.6,
+    "stages": {
+     "embedding": 1339.1,
+     "search": 1484.3
+    },
+    "wines": [
+     3586,
+     12458,
+     23768,
+     16800,
+     4351,
+     8565
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 209.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 132.6
+    },
+    "wines": [
+     55710,
+     9278,
+     13045,
+     21362,
+     23596,
+     36502
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "What about a different region?",
+    "status": 200,
+    "ms": 185.1,
+    "stages": {
+     "embedding": 0.0,
+     "search": 115.3
+    },
+    "wines": [
+     3586,
+     23768
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "What pairs well with grilled salmon?",
+    "status": 200,
+    "ms": 197.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 196.1
+    },
+    "wines": [
+     17183,
+     44891,
+     9618,
+     46045,
+     6152,
+     11798
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Something lighter",
+    "status": 200,
+    "ms": 457.1,
+    "stages": {
+     "embedding": 0.0,
+     "search": 366.4
+    },
+    "wines": [
+     50552,
+     1055,
+     5317,
+     6750,
+     12275,
+     20104
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "And a white instead?",
+    "status": 200,
+    "ms": 233.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 170.2
+    },
+    "wines": [
+     46045,
+     11798,
+     56155,
+     712,
+     10634,
+     31900
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Italian white, $20 to $40",
+    "status": 200,
+    "ms": 88.1,
+    "stages": {
+     "embedding": 0.0,
+     "search": 86.8
+    },
+    "wines": [
+     25228,
+     56839,
+     58204,
+     14579,
+     16566,
+     17782
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Which one has the most acidity?",
+    "status": 200,
+    "ms": 212.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 211.0
+    },
+    "wines": [
+     322,
+     326,
+     332,
+     333,
+     334,
+     506
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Something bolder",
+    "status": 200,
+    "ms": 423.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 333.2
+    },
+    "wines": [
+     1017,
+     1363,
+     1369,
+     1375,
+     513,
+     515
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "What is malolactic fermentation?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Which wines use it?",
+    "status": 200,
+    "ms": 83.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 82.7
+    },
+    "wines": [
+     9198,
+     4662,
+     11952,
+     14345,
+     18020,
+     3582
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "What are tannins?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Barolo or Brunello for a gift around $60?",
+    "status": 200,
+    "ms": 184.8,
+    "stages": {
+     "embedding": 0.0,
+     "search": 183.6
+    },
+    "wines": [
+     15449,
+     41354,
+     15450,
+     5957,
+     15236,
+     14633
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 254.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 164.3
+    },
+    "wines": [
+     103298,
+     25220,
+     103305,
+     53635,
+     336,
+     14019
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Why is Barolo aged so long?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Something bubbly for a celebration",
+    "status": 200,
+    "ms": 184.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 183.0
+    },
+    "wines": [
+     24588,
+     18016,
+     73033,
+     9963,
+     11384,
+     1763
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Is there a cheaper one?",
+    "status": 200,
+    "ms": 242.8,
+    "stages": {
+     "embedding": 0.0,
+     "search": 178.3
+    },
+    "wines": [
+     23232,
+     22904,
+     7790,
+     17312,
+     4873,
+     9620
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "What does brut mean?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Wine for spicy Thai curry",
+    "status": 200,
+    "ms": 229.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 228.4
+    },
+    "wines": [
+     102956,
+     55669,
+     97179,
+     109166,
+     30741,
+     259
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Something sweeter",
+    "status": 200,
+    "ms": 393.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 308.6
+    },
+    "wines": [
+     110086,
+     15078,
+     74068,
+     74026,
+     37348,
+     92356
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Anything from Germany?",
+    "status": 200,
+    "ms": 144.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 143.7
+    },
+    "wines": [
+     28330,
+     15235,
+     322,
+     59723,
+     89485,
+     101238
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Compare Oregon and Burgundy Pinot Noir",
+    "status": 200,
+    "ms": 195.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 193.7
+    },
+    "wines": [
+     42839,
+     44121,
+     43264,
+     44122,
+     43265,
+     44123
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Pick one under $30",
+    "status": 200,
+    "ms": 89.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 87.9
+    },
+    "wines": [
+     27353,
+     36213,
+     42923,
+     8491,
+     13526,
+     15306
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "How should I serve it?",
+    "status": 200,
+    "ms": 87.1,
+    "stages": {
+     "embedding": 0.0,
+     "search": 85.8
+    },
+    "wines": [
+     320,
+     6795,
+     33154,
+     35599,
+     38222,
+     41346
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "An earthy red for mushroom risotto",
+    "status": 200,
+    "ms": 242.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 241.0
+    },
+    "wines": [
+     95823,
+     38931,
+     48871,
+     90214,
+     78220,
+     78227
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 317.8,
+    "stages": {
+     "embedding": 0.0,
+     "search": 260.7
+    },
+    "wines": [
+     4439,
+     52540,
+     21015,
+     21126,
+     23545,
+     30929
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Something from Spain",
+    "status": 200,
+    "ms": 83.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 82.4
+    },
+    "wines": [
+     36535,
+     30460,
+     76673,
+     105159,
+     105711,
+     109698
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "A crisp white for a summer afternoon",
+    "status": 200,
+    "ms": 227.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 225.7
+    },
+    "wines": [
+     111142,
+     70978,
+     97060,
+     106623,
+     36003,
+     59207
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "Which is best with oysters?",
+    "status": 200,
+    "ms": 74.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 72.7
+    },
+    "wines": [
+     11954,
+     100401,
+     7627,
+     33267,
+     10592,
+     12830
+    ],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "What is minerality?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "A bold red under $20",
+    "status": 200,
+    "ms": 92.8,
+    "stages": {
+     "embedding": 0.0,
+     "search": 91.7
+    },
+    "wines": [
+     3586,
+     12458,
+     23768,
+     16800,
+     4351,
+     8565
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 149.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 88.5
+    },
+    "wines": [
+     55710,
+     9278,
+     13045,
+     21362,
+     23596,
+     36502
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "What about a different region?",
+    "status": 200,
+    "ms": 150.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 86.7
+    },
+    "wines": [
+     3586,
+     23768
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "What pairs well with grilled salmon?",
+    "status": 200,
+    "ms": 174.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 173.3
+    },
+    "wines": [
+     17183,
+     44891,
+     9618,
+     46045,
+     6152,
+     11798
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Something lighter",
+    "status": 200,
+    "ms": 409.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 342.8
+    },
+    "wines": [
+     50552,
+     1055,
+     5317,
+     6750,
+     12275,
+     20104
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "And a white instead?",
+    "status": 200,
+    "ms": 231.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 168.3
+    },
+    "wines": [
+     46045,
+     11798,
+     56155,
+     712,
+     10634,
+     31900
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Italian white, $20 to $40",
+    "status": 200,
+    "ms": 82.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 81.1
+    },
+    "wines": [
+     25228,
+     56839,
+     58204,
+     14579,
+     16566,
+     17782
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Which one has the most acidity?",
+    "status": 200,
+    "ms": 238.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 237.0
+    },
+    "wines": [
+     322,
+     326,
+     332,
+     333,
+     334,
+     506
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Something bolder",
+    "status": 200,
+    "ms": 366.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 300.6
+    },
+    "wines": [
+     1017,
+     1363,
+     1369,
+     1375,
+     513,
+     515
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "What is malolactic fermentation?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Which wines use it?",
+    "status": 200,
+    "ms": 87.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 86.0
+    },
+    "wines": [
+     9198,
+     4662,
+     11952,
+     14345,
+     18020,
+     3582
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "What are tannins?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Barolo or Brunello for a gift around $60?",
+    "status": 200,
+    "ms": 173.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 172.7
+    },
+    "wines": [
+     15449,
+     41354,
+     15450,
+     5957,
+     15236,
+     14633
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 236.1,
+    "stages": {
+     "embedding": 0.0,
+     "search": 174.0
+    },
+    "wines": [
+     103298,
+     25220,
+     103305,
+     53635,
+     336,
+     14019
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Why is Barolo aged so long?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Something bubbly for a celebration",
+    "status": 200,
+    "ms": 206.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 205.3
+    },
+    "wines": [
+     24588,
+     18016,
+     73033,
+     9963,
+     11384,
+     1763
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Is there a cheaper one?",
+    "status": 200,
+    "ms": 241.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 170.6
+    },
+    "wines": [
+     23232,
+     22904,
+     7790,
+     17312,
+     4873,
+     9620
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "What does brut mean?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Wine for spicy Thai curry",
+    "status": 200,
+    "ms": 230.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 229.1
+    },
+    "wines": [
+     102956,
+     55669,
+     97179,
+     109166,
+     30741,
+     259
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Something sweeter",
+    "status": 200,
+    "ms": 359.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 296.0
+    },
+    "wines": [
+     110086,
+     15078,
+     74068,
+     74026,
+     37348,
+     92356
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Anything from Germany?",
+    "status": 200,
+    "ms": 160.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 159.3
+    },
+    "wines": [
+     28330,
+     15235,
+     322,
+     59723,
+     89485,
+     101238
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Compare Oregon and Burgundy Pinot Noir",
+    "status": 200,
+    "ms": 213.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 212.3
+    },
+    "wines": [
+     42839,
+     44121,
+     43264,
+     44122,
+     43265,
+     44123
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Pick one under $30",
+    "status": 200,
+    "ms": 94.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 93.1
+    },
+    "wines": [
+     27353,
+     36213,
+     42923,
+     8491,
+     13526,
+     15306
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "How should I serve it?",
+    "status": 200,
+    "ms": 85.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 83.9
+    },
+    "wines": [
+     320,
+     6795,
+     33154,
+     35599,
+     38222,
+     41346
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "An earthy red for mushroom risotto",
+    "status": 200,
+    "ms": 263.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 262.3
+    },
+    "wines": [
+     95823,
+     38931,
+     48871,
+     90214,
+     78220,
+     78227
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 343.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 283.4
+    },
+    "wines": [
+     4439,
+     52540,
+     21015,
+     21126,
+     23545,
+     30929
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Something from Spain",
+    "status": 200,
+    "ms": 89.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 88.5
+    },
+    "wines": [
+     36535,
+     30460,
+     76673,
+     105159,
+     105711,
+     109698
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "A crisp white for a summer afternoon",
+    "status": 200,
+    "ms": 238.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 237.6
+    },
+    "wines": [
+     111142,
+     70978,
+     97060,
+     106623,
+     36003,
+     59207
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "Which is best with oysters?",
+    "status": 200,
+    "ms": 79.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 78.3
+    },
+    "wines": [
+     11954,
+     100401,
+     7627,
+     33267,
+     10592,
+     12830
+    ],
+    "run": 1
+   },
+   {
+    "round": 2,
+    "question": "What is minerality?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 1
+   },
+   {
+    "round": 1,
+    "question": "A bold red under $20",
+    "status": 200,
+    "ms": 883.2,
+    "stages": {
+     "embedding": 733.8,
+     "search": 881.2
+    },
+    "wines": [
+     3586,
+     12458,
+     23768,
+     16800,
+     4351,
+     8565
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 193.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 108.4
+    },
+    "wines": [
+     55710,
+     9278,
+     13045,
+     21362,
+     23596,
+     36502
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "What about a different region?",
+    "status": 200,
+    "ms": 239.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 98.7
+    },
+    "wines": [
+     3586,
+     23768
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "What pairs well with grilled salmon?",
+    "status": 200,
+    "ms": 215.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 213.7
+    },
+    "wines": [
+     17183,
+     44891,
+     9618,
+     46045,
+     6152,
+     11798
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Something lighter",
+    "status": 200,
+    "ms": 516.8,
+    "stages": {
+     "embedding": 0.0,
+     "search": 447.8
+    },
+    "wines": [
+     50552,
+     1055,
+     5317,
+     6750,
+     12275,
+     20104
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "And a white instead?",
+    "status": 200,
+    "ms": 339.1,
+    "stages": {
+     "embedding": 0.0,
+     "search": 225.4
+    },
+    "wines": [
+     46045,
+     11798,
+     56155,
+     712,
+     10634,
+     31900
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Italian white, $20 to $40",
+    "status": 200,
+    "ms": 125.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 123.8
+    },
+    "wines": [
+     25228,
+     56839,
+     58204,
+     14579,
+     16566,
+     17782
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Which one has the most acidity?",
+    "status": 200,
+    "ms": 260.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 259.1
+    },
+    "wines": [
+     322,
+     326,
+     332,
+     333,
+     334,
+     506
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Something bolder",
+    "status": 200,
+    "ms": 571.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 501.7
+    },
+    "wines": [
+     1017,
+     1363,
+     1369,
+     1375,
+     513,
+     515
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "What is malolactic fermentation?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Which wines use it?",
+    "status": 200,
+    "ms": 162.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 161.3
+    },
+    "wines": [
+     9198,
+     4662,
+     11952,
+     14345,
+     18020,
+     3582
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "What are tannins?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Barolo or Brunello for a gift around $60?",
+    "status": 200,
+    "ms": 241.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 239.8
+    },
+    "wines": [
+     15449,
+     41354,
+     15450,
+     5957,
+     15236,
+     14633
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 306.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 235.5
+    },
+    "wines": [
+     103298,
+     25220,
+     103305,
+     53635,
+     336,
+     14019
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Why is Barolo aged so long?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Something bubbly for a celebration",
+    "status": 200,
+    "ms": 190.1,
+    "stages": {
+     "embedding": 0.0,
+     "search": 189.0
+    },
+    "wines": [
+     24588,
+     18016,
+     73033,
+     9963,
+     11384,
+     1763
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Is there a cheaper one?",
+    "status": 200,
+    "ms": 324.1,
+    "stages": {
+     "embedding": 0.0,
+     "search": 234.4
+    },
+    "wines": [
+     23232,
+     22904,
+     7790,
+     17312,
+     4873,
+     9620
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "What does brut mean?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Wine for spicy Thai curry",
+    "status": 200,
+    "ms": 364.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 363.2
+    },
+    "wines": [
+     102956,
+     55669,
+     97179,
+     109166,
+     30741,
+     259
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Something sweeter",
+    "status": 200,
+    "ms": 488.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 414.1
+    },
+    "wines": [
+     110086,
+     15078,
+     74068,
+     74026,
+     37348,
+     92356
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Anything from Germany?",
+    "status": 200,
+    "ms": 187.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 186.0
+    },
+    "wines": [
+     28330,
+     15235,
+     322,
+     59723,
+     89485,
+     101238
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Compare Oregon and Burgundy Pinot Noir",
+    "status": 200,
+    "ms": 273.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 271.9
+    },
+    "wines": [
+     42839,
+     44121,
+     43264,
+     44122,
+     43265,
+     44123
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Pick one under $30",
+    "status": 200,
+    "ms": 114.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 112.6
+    },
+    "wines": [
+     27353,
+     36213,
+     42923,
+     8491,
+     13526,
+     15306
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "How should I serve it?",
+    "status": 200,
+    "ms": 144.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 143.1
+    },
+    "wines": [
+     320,
+     6795,
+     33154,
+     35599,
+     38222,
+     41346
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "An earthy red for mushroom risotto",
+    "status": 200,
+    "ms": 373.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 372.1
+    },
+    "wines": [
+     95823,
+     38931,
+     48871,
+     90214,
+     78220,
+     78227
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 399.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 328.1
+    },
+    "wines": [
+     4439,
+     52540,
+     21015,
+     21126,
+     23545,
+     30929
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Something from Spain",
+    "status": 200,
+    "ms": 116.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 115.4
+    },
+    "wines": [
+     36535,
+     30460,
+     76673,
+     105159,
+     105711,
+     109698
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "A crisp white for a summer afternoon",
+    "status": 200,
+    "ms": 312.8,
+    "stages": {
+     "embedding": 0.0,
+     "search": 311.5
+    },
+    "wines": [
+     111142,
+     70978,
+     97060,
+     106623,
+     36003,
+     59207
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "Which is best with oysters?",
+    "status": 200,
+    "ms": 106.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 104.6
+    },
+    "wines": [
+     11954,
+     100401,
+     7627,
+     33267,
+     10592,
+     12830
+    ],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "What is minerality?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "A bold red under $20",
+    "status": 200,
+    "ms": 114.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 113.3
+    },
+    "wines": [
+     3586,
+     12458,
+     23768,
+     16800,
+     4351,
+     8565
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 219.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 144.8
+    },
+    "wines": [
+     55710,
+     9278,
+     13045,
+     21362,
+     23596,
+     36502
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "What about a different region?",
+    "status": 200,
+    "ms": 219.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 149.4
+    },
+    "wines": [
+     3586,
+     23768
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "What pairs well with grilled salmon?",
+    "status": 200,
+    "ms": 221.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 219.9
+    },
+    "wines": [
+     17183,
+     44891,
+     9618,
+     46045,
+     6152,
+     11798
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Something lighter",
+    "status": 200,
+    "ms": 486.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 405.9
+    },
+    "wines": [
+     50552,
+     1055,
+     5317,
+     6750,
+     12275,
+     20104
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "And a white instead?",
+    "status": 200,
+    "ms": 272.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 202.5
+    },
+    "wines": [
+     46045,
+     11798,
+     56155,
+     712,
+     10634,
+     31900
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Italian white, $20 to $40",
+    "status": 200,
+    "ms": 122.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 121.3
+    },
+    "wines": [
+     25228,
+     56839,
+     58204,
+     14579,
+     16566,
+     17782
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Which one has the most acidity?",
+    "status": 200,
+    "ms": 271.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 270.3
+    },
+    "wines": [
+     322,
+     326,
+     332,
+     333,
+     334,
+     506
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Something bolder",
+    "status": 200,
+    "ms": 456.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 378.4
+    },
+    "wines": [
+     1017,
+     1363,
+     1369,
+     1375,
+     513,
+     515
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "What is malolactic fermentation?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Which wines use it?",
+    "status": 200,
+    "ms": 133.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 132.3
+    },
+    "wines": [
+     9198,
+     4662,
+     11952,
+     14345,
+     18020,
+     3582
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "What are tannins?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Barolo or Brunello for a gift around $60?",
+    "status": 200,
+    "ms": 259.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 258.3
+    },
+    "wines": [
+     15449,
+     41354,
+     15450,
+     5957,
+     15236,
+     14633
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 282.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 209.5
+    },
+    "wines": [
+     103298,
+     25220,
+     103305,
+     53635,
+     336,
+     14019
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Why is Barolo aged so long?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Something bubbly for a celebration",
+    "status": 200,
+    "ms": 240.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 238.9
+    },
+    "wines": [
+     24588,
+     18016,
+     73033,
+     9963,
+     11384,
+     1763
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Is there a cheaper one?",
+    "status": 200,
+    "ms": 330.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 251.9
+    },
+    "wines": [
+     23232,
+     22904,
+     7790,
+     17312,
+     4873,
+     9620
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "What does brut mean?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Wine for spicy Thai curry",
+    "status": 200,
+    "ms": 298.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 297.3
+    },
+    "wines": [
+     102956,
+     55669,
+     97179,
+     109166,
+     30741,
+     259
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Something sweeter",
+    "status": 200,
+    "ms": 469.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 387.8
+    },
+    "wines": [
+     110086,
+     15078,
+     74068,
+     74026,
+     37348,
+     92356
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Anything from Germany?",
+    "status": 200,
+    "ms": 166.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 164.6
+    },
+    "wines": [
+     28330,
+     15235,
+     322,
+     59723,
+     89485,
+     101238
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Compare Oregon and Burgundy Pinot Noir",
+    "status": 200,
+    "ms": 267.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 265.9
+    },
+    "wines": [
+     42839,
+     44121,
+     43264,
+     44122,
+     43265,
+     44123
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Pick one under $30",
+    "status": 200,
+    "ms": 135.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 134.1
+    },
+    "wines": [
+     27353,
+     36213,
+     42923,
+     8491,
+     13526,
+     15306
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "How should I serve it?",
+    "status": 200,
+    "ms": 120.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 119.3
+    },
+    "wines": [
+     320,
+     6795,
+     33154,
+     35599,
+     38222,
+     41346
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "An earthy red for mushroom risotto",
+    "status": 200,
+    "ms": 321.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 320.4
+    },
+    "wines": [
+     95823,
+     38931,
+     48871,
+     90214,
+     78220,
+     78227
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 415.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 337.1
+    },
+    "wines": [
+     4439,
+     52540,
+     21015,
+     21126,
+     23545,
+     30929
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Something from Spain",
+    "status": 200,
+    "ms": 102.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 101.5
+    },
+    "wines": [
+     36535,
+     30460,
+     76673,
+     105159,
+     105711,
+     109698
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "A crisp white for a summer afternoon",
+    "status": 200,
+    "ms": 317.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 316.1
+    },
+    "wines": [
+     111142,
+     70978,
+     97060,
+     106623,
+     36003,
+     59207
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "Which is best with oysters?",
+    "status": 200,
+    "ms": 86.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 85.3
+    },
+    "wines": [
+     11954,
+     100401,
+     7627,
+     33267,
+     10592,
+     12830
+    ],
+    "run": 2
+   },
+   {
+    "round": 2,
+    "question": "What is minerality?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 2
+   },
+   {
+    "round": 1,
+    "question": "A bold red under $20",
+    "status": 200,
+    "ms": 675.2,
+    "stages": {
+     "embedding": 495.0,
+     "search": 673.2
+    },
+    "wines": [
+     3586,
+     12458,
+     23768,
+     16800,
+     4351,
+     8565
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 270.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 139.2
+    },
+    "wines": [
+     55710,
+     9278,
+     13045,
+     21362,
+     23596,
+     36502
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "What about a different region?",
+    "status": 200,
+    "ms": 259.1,
+    "stages": {
+     "embedding": 0.0,
+     "search": 111.5
+    },
+    "wines": [
+     3586,
+     23768
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "What pairs well with grilled salmon?",
+    "status": 200,
+    "ms": 208.8,
+    "stages": {
+     "embedding": 0.0,
+     "search": 207.4
+    },
+    "wines": [
+     17183,
+     44891,
+     9618,
+     46045,
+     6152,
+     11798
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Something lighter",
+    "status": 200,
+    "ms": 586.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 503.7
+    },
+    "wines": [
+     50552,
+     1055,
+     5317,
+     6750,
+     12275,
+     20104
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "And a white instead?",
+    "status": 200,
+    "ms": 298.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 213.7
+    },
+    "wines": [
+     46045,
+     11798,
+     56155,
+     712,
+     10634,
+     31900
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Italian white, $20 to $40",
+    "status": 200,
+    "ms": 91.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 90.0
+    },
+    "wines": [
+     25228,
+     56839,
+     58204,
+     14579,
+     16566,
+     17782
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Which one has the most acidity?",
+    "status": 200,
+    "ms": 322.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 321.3
+    },
+    "wines": [
+     322,
+     326,
+     332,
+     333,
+     334,
+     506
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Something bolder",
+    "status": 200,
+    "ms": 568.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 474.4
+    },
+    "wines": [
+     1017,
+     1363,
+     1369,
+     1375,
+     513,
+     515
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "What is malolactic fermentation?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Which wines use it?",
+    "status": 200,
+    "ms": 87.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 86.6
+    },
+    "wines": [
+     9198,
+     4662,
+     11952,
+     14345,
+     18020,
+     3582
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "What are tannins?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Barolo or Brunello for a gift around $60?",
+    "status": 200,
+    "ms": 239.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 237.8
+    },
+    "wines": [
+     15449,
+     41354,
+     15450,
+     5957,
+     15236,
+     14633
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 289.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 217.2
+    },
+    "wines": [
+     103298,
+     25220,
+     103305,
+     53635,
+     336,
+     14019
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Why is Barolo aged so long?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Something bubbly for a celebration",
+    "status": 200,
+    "ms": 242.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 241.5
+    },
+    "wines": [
+     24588,
+     18016,
+     73033,
+     9963,
+     11384,
+     1763
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Is there a cheaper one?",
+    "status": 200,
+    "ms": 305.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 219.7
+    },
+    "wines": [
+     23232,
+     22904,
+     7790,
+     17312,
+     4873,
+     9620
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "What does brut mean?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Wine for spicy Thai curry",
+    "status": 200,
+    "ms": 270.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 269.5
+    },
+    "wines": [
+     102956,
+     55669,
+     97179,
+     109166,
+     30741,
+     259
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Something sweeter",
+    "status": 200,
+    "ms": 466.1,
+    "stages": {
+     "embedding": 0.0,
+     "search": 387.5
+    },
+    "wines": [
+     110086,
+     15078,
+     74068,
+     74026,
+     37348,
+     92356
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Anything from Germany?",
+    "status": 200,
+    "ms": 172.0,
+    "stages": {
+     "embedding": 0.0,
+     "search": 170.7
+    },
+    "wines": [
+     28330,
+     15235,
+     322,
+     59723,
+     89485,
+     101238
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Compare Oregon and Burgundy Pinot Noir",
+    "status": 200,
+    "ms": 225.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 224.2
+    },
+    "wines": [
+     42839,
+     44121,
+     43264,
+     44122,
+     43265,
+     44123
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Pick one under $30",
+    "status": 200,
+    "ms": 127.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 125.8
+    },
+    "wines": [
+     27353,
+     36213,
+     42923,
+     8491,
+     13526,
+     15306
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "How should I serve it?",
+    "status": 200,
+    "ms": 92.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 91.4
+    },
+    "wines": [
+     320,
+     6795,
+     33154,
+     35599,
+     38222,
+     41346
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "An earthy red for mushroom risotto",
+    "status": 200,
+    "ms": 293.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 292.2
+    },
+    "wines": [
+     95823,
+     38931,
+     48871,
+     90214,
+     78220,
+     78227
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 353.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 280.9
+    },
+    "wines": [
+     4439,
+     52540,
+     21015,
+     21126,
+     23545,
+     30929
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Something from Spain",
+    "status": 200,
+    "ms": 108.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 107.6
+    },
+    "wines": [
+     36535,
+     30460,
+     76673,
+     105159,
+     105711,
+     109698
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "A crisp white for a summer afternoon",
+    "status": 200,
+    "ms": 298.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 297.3
+    },
+    "wines": [
+     111142,
+     70978,
+     97060,
+     106623,
+     36003,
+     59207
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "Which is best with oysters?",
+    "status": 200,
+    "ms": 100.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 99.3
+    },
+    "wines": [
+     11954,
+     100401,
+     7627,
+     33267,
+     10592,
+     12830
+    ],
+    "run": 3
+   },
+   {
+    "round": 1,
+    "question": "What is minerality?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "A bold red under $20",
+    "status": 200,
+    "ms": 96.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 95.6
+    },
+    "wines": [
+     3586,
+     12458,
+     23768,
+     16800,
+     4351,
+     8565
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 166.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 99.0
+    },
+    "wines": [
+     55710,
+     9278,
+     13045,
+     21362,
+     23596,
+     36502
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "What about a different region?",
+    "status": 200,
+    "ms": 191.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 109.1
+    },
+    "wines": [
+     3586,
+     23768
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "What pairs well with grilled salmon?",
+    "status": 200,
+    "ms": 198.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 197.2
+    },
+    "wines": [
+     17183,
+     44891,
+     9618,
+     46045,
+     6152,
+     11798
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Something lighter",
+    "status": 200,
+    "ms": 465.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 382.4
+    },
+    "wines": [
+     50552,
+     1055,
+     5317,
+     6750,
+     12275,
+     20104
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "And a white instead?",
+    "status": 200,
+    "ms": 270.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 202.5
+    },
+    "wines": [
+     46045,
+     11798,
+     56155,
+     712,
+     10634,
+     31900
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Italian white, $20 to $40",
+    "status": 200,
+    "ms": 108.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 107.0
+    },
+    "wines": [
+     25228,
+     56839,
+     58204,
+     14579,
+     16566,
+     17782
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Which one has the most acidity?",
+    "status": 200,
+    "ms": 286.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 284.8
+    },
+    "wines": [
+     322,
+     326,
+     332,
+     333,
+     334,
+     506
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Something bolder",
+    "status": 200,
+    "ms": 465.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 398.7
+    },
+    "wines": [
+     1017,
+     1363,
+     1369,
+     1375,
+     513,
+     515
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "What is malolactic fermentation?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Which wines use it?",
+    "status": 200,
+    "ms": 118.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 117.2
+    },
+    "wines": [
+     9198,
+     4662,
+     11952,
+     14345,
+     18020,
+     3582
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "What are tannins?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Barolo or Brunello for a gift around $60?",
+    "status": 200,
+    "ms": 237.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 236.2
+    },
+    "wines": [
+     15449,
+     41354,
+     15450,
+     5957,
+     15236,
+     14633
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 459.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 387.2
+    },
+    "wines": [
+     103298,
+     25220,
+     103305,
+     53635,
+     336,
+     14019
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Why is Barolo aged so long?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Something bubbly for a celebration",
+    "status": 200,
+    "ms": 255.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 254.0
+    },
+    "wines": [
+     24588,
+     18016,
+     73033,
+     9963,
+     11384,
+     1763
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Is there a cheaper one?",
+    "status": 200,
+    "ms": 324.5,
+    "stages": {
+     "embedding": 0.0,
+     "search": 231.6
+    },
+    "wines": [
+     23232,
+     22904,
+     7790,
+     17312,
+     4873,
+     9620
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "What does brut mean?",
+    "status": 200,
+    "ms": 1.0,
+    "stages": {},
+    "wines": [],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Wine for spicy Thai curry",
+    "status": 200,
+    "ms": 274.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 273.6
+    },
+    "wines": [
+     102956,
+     55669,
+     97179,
+     109166,
+     30741,
+     259
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Something sweeter",
+    "status": 200,
+    "ms": 448.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 354.5
+    },
+    "wines": [
+     110086,
+     15078,
+     74068,
+     74026,
+     37348,
+     92356
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Anything from Germany?",
+    "status": 200,
+    "ms": 192.6,
+    "stages": {
+     "embedding": 0.0,
+     "search": 191.2
+    },
+    "wines": [
+     28330,
+     15235,
+     322,
+     59723,
+     89485,
+     101238
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Compare Oregon and Burgundy Pinot Noir",
+    "status": 200,
+    "ms": 222.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 220.9
+    },
+    "wines": [
+     42839,
+     44121,
+     43264,
+     44122,
+     43265,
+     44123
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Pick one under $30",
+    "status": 200,
+    "ms": 96.7,
+    "stages": {
+     "embedding": 0.0,
+     "search": 95.4
+    },
+    "wines": [
+     27353,
+     36213,
+     42923,
+     8491,
+     13526,
+     15306
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "How should I serve it?",
+    "status": 200,
+    "ms": 124.4,
+    "stages": {
+     "embedding": 0.0,
+     "search": 123.1
+    },
+    "wines": [
+     320,
+     6795,
+     33154,
+     35599,
+     38222,
+     41346
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "An earthy red for mushroom risotto",
+    "status": 200,
+    "ms": 290.1,
+    "stages": {
+     "embedding": 0.0,
+     "search": 288.8
+    },
+    "wines": [
+     95823,
+     38931,
+     48871,
+     90214,
+     78220,
+     78227
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Show me something cheaper",
+    "status": 200,
+    "ms": 372.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 302.5
+    },
+    "wines": [
+     4439,
+     52540,
+     21015,
+     21126,
+     23545,
+     30929
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Something from Spain",
+    "status": 200,
+    "ms": 105.2,
+    "stages": {
+     "embedding": 0.0,
+     "search": 103.9
+    },
+    "wines": [
+     36535,
+     30460,
+     76673,
+     105159,
+     105711,
+     109698
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "A crisp white for a summer afternoon",
+    "status": 200,
+    "ms": 271.9,
+    "stages": {
+     "embedding": 0.0,
+     "search": 270.6
+    },
+    "wines": [
+     111142,
+     70978,
+     97060,
+     106623,
+     36003,
+     59207
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "Which is best with oysters?",
+    "status": 200,
+    "ms": 95.3,
+    "stages": {
+     "embedding": 0.0,
+     "search": 94.0
+    },
+    "wines": [
+     11954,
+     100401,
+     7627,
+     33267,
+     10592,
+     12830
+    ],
+    "run": 3
+   },
+   {
+    "round": 2,
+    "question": "What is minerality?",
+    "status": 200,
+    "ms": 0.9,
+    "stages": {},
+    "wines": [],
+    "run": 3
+   }
+  ]
+ }
+}

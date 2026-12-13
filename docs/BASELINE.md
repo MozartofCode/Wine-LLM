@@ -78,7 +78,7 @@ The stand-in vectors are random wines, so they often come from a different count
 
 ## Top 3 bottlenecks and proposed fixes
 
-Nothing below has been changed yet. Each fix would be made alone, measured with the same script, and undone if it doesn't help.
+This is the plan as it was proposed. What was done, and what it changed, is in [PERFORMANCE.md](PERFORMANCE.md).
 
 ### 1. Explorer fails when filtering by country and price
 

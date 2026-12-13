@@ -1,0 +1,3716 @@
+{
+ "results": {
+  "country, question about it": {
+   "n": 50,
+   "old": {
+    "errors": 0,
+    "under_6_wines": 0,
+    "p50": 174,
+    "p95": 356,
+    "max": 834,
+    "share_of_true_top_6": 1.0
+   },
+   "exact": {
+    "errors": 0,
+    "under_6_wines": 0,
+    "p50": 157,
+    "p95": 1007,
+    "max": 2008
+   },
+   "hybrid": {
+    "errors": 0,
+    "under_6_wines": 0,
+    "p50": 185,
+    "p95": 436,
+    "max": 602,
+    "share_of_true_top_6": 1.0
+   },
+   "runs": [
+    {
+     "filter": "US",
+     "old": {
+      "ms": 833.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 179.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 186.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "France",
+     "exact": {
+      "ms": 486.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 249.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 206.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Italy",
+     "hybrid": {
+      "ms": 602.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 149.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 157.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Spain",
+     "old": {
+      "ms": 282.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 2007.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 222.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Portugal",
+     "exact": {
+      "ms": 1283.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 241.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 225.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chile",
+     "hybrid": {
+      "ms": 244.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 155.4,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 1006.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Argentina",
+     "old": {
+      "ms": 499.7,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 707.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 198.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Austria",
+     "exact": {
+      "ms": 642.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 252.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 199.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Australia",
+     "hybrid": {
+      "ms": 435.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 355.7,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 105.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Germany",
+     "old": {
+      "ms": 308.3,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 102.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 371.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "US",
+     "hybrid": {
+      "ms": 252.7,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 206.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 388.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "France",
+     "old": {
+      "ms": 200.5,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 186.9,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 211.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Italy",
+     "exact": {
+      "ms": 246.8,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 167.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 152.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Spain",
+     "hybrid": {
+      "ms": 188.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 201.7,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 281.0,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Portugal",
+     "old": {
+      "ms": 184.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 102.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 167.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chile",
+     "exact": {
+      "ms": 87.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 165.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 183.0,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Argentina",
+     "hybrid": {
+      "ms": 188.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 168.0,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 88.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Austria",
+     "old": {
+      "ms": 173.1,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 106.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 183.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Australia",
+     "exact": {
+      "ms": 88.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 167.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 80.0,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Germany",
+     "hybrid": {
+      "ms": 199.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 149.0,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 83.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "US",
+     "exact": {
+      "ms": 490.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 539.7,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 269.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "France",
+     "hybrid": {
+      "ms": 388.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 174.1,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 385.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Italy",
+     "old": {
+      "ms": 267.6,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 107.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 114.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Spain",
+     "exact": {
+      "ms": 972.8,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 197.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 183.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Portugal",
+     "hybrid": {
+      "ms": 199.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 180.3,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 209.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chile",
+     "old": {
+      "ms": 267.3,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 184.9,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 114.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Argentina",
+     "exact": {
+      "ms": 301.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 263.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 96.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Austria",
+     "hybrid": {
+      "ms": 178.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 175.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 146.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Australia",
+     "old": {
+      "ms": 173.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 84.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 166.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Germany",
+     "exact": {
+      "ms": 303.8,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 184.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 118.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "US",
+     "old": {
+      "ms": 203.2,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 189.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 188.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "France",
+     "exact": {
+      "ms": 277.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 170.7,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 151.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Italy",
+     "hybrid": {
+      "ms": 211.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 141.6,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 125.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Spain",
+     "old": {
+      "ms": 186.6,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 131.9,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 89.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Portugal",
+     "exact": {
+      "ms": 108.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 147.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 91.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chile",
+     "hybrid": {
+      "ms": 152.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 144.6,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 105.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Argentina",
+     "old": {
+      "ms": 151.6,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 89.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 138.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Austria",
+     "exact": {
+      "ms": 94.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 141.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 144.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Australia",
+     "hybrid": {
+      "ms": 132.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 88.6,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 95.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Germany",
+     "old": {
+      "ms": 102.3,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 90.8,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 188.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "US",
+     "hybrid": {
+      "ms": 233.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 200.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 226.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "France",
+     "old": {
+      "ms": 185.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 193.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 215.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Italy",
+     "exact": {
+      "ms": 163.9,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 132.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 114.0,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Spain",
+     "hybrid": {
+      "ms": 118.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 138.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 89.0,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Portugal",
+     "old": {
+      "ms": 136.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 97.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 148.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chile",
+     "exact": {
+      "ms": 164.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 163.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 149.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Argentina",
+     "hybrid": {
+      "ms": 153.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 138.2,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 159.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Austria",
+     "old": {
+      "ms": 176.1,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 82.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 120.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Australia",
+     "exact": {
+      "ms": 112.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 143.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 82.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Germany",
+     "hybrid": {
+      "ms": 158.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 81.5,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 77.9,
+      "error": null,
+      "found": 50
+     }
+    }
+   ]
+  },
+  "grape, question about it": {
+   "n": 50,
+   "old": {
+    "errors": 0,
+    "under_6_wines": 0,
+    "p50": 177,
+    "p95": 465,
+    "max": 618,
+    "share_of_true_top_6": 1.0
+   },
+   "exact": {
+    "errors": 0,
+    "under_6_wines": 0,
+    "p50": 113,
+    "p95": 1072,
+    "max": 1568
+   },
+   "hybrid": {
+    "errors": 0,
+    "under_6_wines": 0,
+    "p50": 203,
+    "p95": 358,
+    "max": 419,
+    "share_of_true_top_6": 1.0
+   },
+   "runs": [
+    {
+     "filter": "Pinot Noir",
+     "old": {
+      "ms": 227.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 176.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 173.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chardonnay",
+     "exact": {
+      "ms": 177.8,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 154.7,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 130.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Malbec",
+     "hybrid": {
+      "ms": 135.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 104.5,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 419.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Riesling",
+     "old": {
+      "ms": 169.0,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 880.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 200.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Merlot",
+     "exact": {
+      "ms": 809.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 237.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 180.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Syrah",
+     "hybrid": {
+      "ms": 222.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 167.7,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 1071.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Nebbiolo",
+     "old": {
+      "ms": 578.6,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 103.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 240.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Zinfandel",
+     "exact": {
+      "ms": 708.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 225.2,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 226.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Gamay",
+     "hybrid": {
+      "ms": 294.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 241.7,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 102.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Viognier",
+     "old": {
+      "ms": 283.0,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 95.9,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 195.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Pinot Noir",
+     "hybrid": {
+      "ms": 224.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 210.3,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 390.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chardonnay",
+     "old": {
+      "ms": 212.4,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 199.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 200.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Malbec",
+     "exact": {
+      "ms": 247.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 221.7,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 155.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Riesling",
+     "hybrid": {
+      "ms": 217.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 173.7,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 701.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Merlot",
+     "old": {
+      "ms": 617.5,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 1567.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 201.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Syrah",
+     "exact": {
+      "ms": 1530.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 269.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 165.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Nebbiolo",
+     "hybrid": {
+      "ms": 352.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 464.7,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 100.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Zinfandel",
+     "old": {
+      "ms": 234.0,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 536.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 250.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Gamay",
+     "exact": {
+      "ms": 249.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 418.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 109.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Viognier",
+     "hybrid": {
+      "ms": 358.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 211.2,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 82.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Pinot Noir",
+     "exact": {
+      "ms": 292.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 220.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 218.0,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chardonnay",
+     "hybrid": {
+      "ms": 355.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 220.2,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 214.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Malbec",
+     "old": {
+      "ms": 349.2,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 650.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 170.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Riesling",
+     "exact": {
+      "ms": 623.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 251.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 198.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Merlot",
+     "hybrid": {
+      "ms": 336.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 184.4,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 109.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Syrah",
+     "old": {
+      "ms": 316.0,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 115.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 156.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Nebbiolo",
+     "exact": {
+      "ms": 112.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 198.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 87.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Zinfandel",
+     "hybrid": {
+      "ms": 211.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 153.3,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 98.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Gamay",
+     "old": {
+      "ms": 90.5,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 82.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 185.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Viognier",
+     "exact": {
+      "ms": 88.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 173.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 80.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Pinot Noir",
+     "old": {
+      "ms": 268.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 183.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 167.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chardonnay",
+     "exact": {
+      "ms": 191.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 243.7,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 177.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Malbec",
+     "hybrid": {
+      "ms": 217.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 139.3,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 86.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Riesling",
+     "old": {
+      "ms": 224.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 90.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 162.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Merlot",
+     "exact": {
+      "ms": 91.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 359.2,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 171.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Syrah",
+     "hybrid": {
+      "ms": 174.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 145.3,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 92.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Nebbiolo",
+     "old": {
+      "ms": 103.0,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 84.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 192.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Zinfandel",
+     "exact": {
+      "ms": 91.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 181.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 254.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Gamay",
+     "hybrid": {
+      "ms": 203.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 98.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 84.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Viognier",
+     "old": {
+      "ms": 89.6,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 84.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 177.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Pinot Noir",
+     "hybrid": {
+      "ms": 187.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 182.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 148.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chardonnay",
+     "old": {
+      "ms": 185.4,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 187.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 185.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Malbec",
+     "exact": {
+      "ms": 113.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 173.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 334.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Riesling",
+     "hybrid": {
+      "ms": 239.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 177.1,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 126.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Merlot",
+     "old": {
+      "ms": 174.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 97.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 152.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Syrah",
+     "exact": {
+      "ms": 94.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 153.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 114.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Nebbiolo",
+     "hybrid": {
+      "ms": 220.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 83.5,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 101.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Zinfandel",
+     "old": {
+      "ms": 184.4,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 87.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 166.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Gamay",
+     "exact": {
+      "ms": 83.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 213.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 136.0,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Viognier",
+     "hybrid": {
+      "ms": 206.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 101.1,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 96.1,
+      "error": null,
+      "found": 50
+     }
+    }
+   ]
+  },
+  "country, unrelated question": {
+   "n": 50,
+   "old": {
+    "errors": 4,
+    "under_6_wines": 10,
+    "p50": 422,
+    "p95": 2558,
+    "max": 2654,
+    "share_of_true_top_6": 0.599
+   },
+   "exact": {
+    "errors": 0,
+    "under_6_wines": 2,
+    "p50": 336,
+    "p95": 1608,
+    "max": 1808
+   },
+   "hybrid": {
+    "errors": 1,
+    "under_6_wines": 1,
+    "p50": 422,
+    "p95": 1738,
+    "max": 2111,
+    "share_of_true_top_6": 1.0
+   },
+   "runs": [
+    {
+     "filter": "US",
+     "old": {
+      "ms": 772.6,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 165.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 213.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "France",
+     "exact": {
+      "ms": 643.8,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 190.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 148.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Italy",
+     "hybrid": {
+      "ms": 3347.3,
+      "error": "57014",
+      "found": 0
+     },
+     "old": {
+      "ms": 2062.5,
+      "error": null,
+      "found": 1
+     },
+     "exact": {
+      "ms": 335.7,
+      "error": null,
+      "found": 1
+     }
+    },
+    {
+     "filter": "Spain",
+     "old": {
+      "ms": 3141.6,
+      "error": "57014",
+      "found": 0
+     },
+     "exact": {
+      "ms": 1386.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 331.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Portugal",
+     "exact": {
+      "ms": 935.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 410.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 178.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chile",
+     "hybrid": {
+      "ms": 1558.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 820.6,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 94.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Argentina",
+     "old": {
+      "ms": 2157.1,
+      "error": null,
+      "found": 1
+     },
+     "exact": {
+      "ms": 514.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 200.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Austria",
+     "exact": {
+      "ms": 516.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 394.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1651.1,
+      "error": null,
+      "found": 8
+     }
+    },
+    {
+     "filter": "Australia",
+     "hybrid": {
+      "ms": 736.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 422.5,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 115.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Germany",
+     "old": {
+      "ms": 468.1,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 127.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 758.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "US",
+     "hybrid": {
+      "ms": 340.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 163.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 190.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "France",
+     "old": {
+      "ms": 2613.0,
+      "error": null,
+      "found": 17
+     },
+     "exact": {
+      "ms": 208.0,
+      "error": null,
+      "found": 17
+     },
+     "hybrid": {
+      "ms": 342.2,
+      "error": null,
+      "found": 17
+     }
+    },
+    {
+     "filter": "Italy",
+     "exact": {
+      "ms": 1807.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 290.7,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 161.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Spain",
+     "hybrid": {
+      "ms": 1136.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 655.6,
+      "error": null,
+      "found": 0
+     },
+     "exact": {
+      "ms": 99.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Portugal",
+     "old": {
+      "ms": 1764.9,
+      "error": null,
+      "found": 0
+     },
+     "exact": {
+      "ms": 136.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 208.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chile",
+     "exact": {
+      "ms": 451.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 871.2,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 468.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Argentina",
+     "hybrid": {
+      "ms": 2047.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 2252.5,
+      "error": null,
+      "found": 24
+     },
+     "exact": {
+      "ms": 112.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Austria",
+     "old": {
+      "ms": 3142.3,
+      "error": "57014",
+      "found": 0
+     },
+     "exact": {
+      "ms": 569.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 238.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Australia",
+     "exact": {
+      "ms": 461.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 749.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 96.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Germany",
+     "hybrid": {
+      "ms": 421.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 565.7,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 98.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "US",
+     "exact": {
+      "ms": 730.9,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 326.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 209.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "France",
+     "hybrid": {
+      "ms": 2111.0,
+      "error": null,
+      "found": 48
+     },
+     "old": {
+      "ms": 150.5,
+      "error": null,
+      "found": 48
+     },
+     "exact": {
+      "ms": 148.7,
+      "error": null,
+      "found": 48
+     }
+    },
+    {
+     "filter": "Italy",
+     "old": {
+      "ms": 3152.9,
+      "error": "57014",
+      "found": 0
+     },
+     "exact": {
+      "ms": 1462.3,
+      "error": null,
+      "found": 0
+     },
+     "hybrid": {
+      "ms": 335.8,
+      "error": null,
+      "found": 0
+     }
+    },
+    {
+     "filter": "Spain",
+     "exact": {
+      "ms": 1608.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 519.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 2654.2,
+      "error": null,
+      "found": 5
+     }
+    },
+    {
+     "filter": "Portugal",
+     "hybrid": {
+      "ms": 1738.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 2365.9,
+      "error": null,
+      "found": 1
+     },
+     "exact": {
+      "ms": 137.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chile",
+     "old": {
+      "ms": 368.6,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 512.8,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 193.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Argentina",
+     "exact": {
+      "ms": 524.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 509.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1045.5,
+      "error": null,
+      "found": 17
+     }
+    },
+    {
+     "filter": "Austria",
+     "hybrid": {
+      "ms": 902.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1022.7,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 202.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Australia",
+     "old": {
+      "ms": 276.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 114.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 1046.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Germany",
+     "exact": {
+      "ms": 511.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 410.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 285.0,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "US",
+     "old": {
+      "ms": 211.5,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 215.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 201.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "France",
+     "exact": {
+      "ms": 1338.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 341.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 193.0,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Italy",
+     "hybrid": {
+      "ms": 591.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 140.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 150.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Spain",
+     "old": {
+      "ms": 1631.5,
+      "error": null,
+      "found": 0
+     },
+     "exact": {
+      "ms": 804.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 194.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Portugal",
+     "exact": {
+      "ms": 380.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 348.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1126.1,
+      "error": null,
+      "found": 1
+     }
+    },
+    {
+     "filter": "Chile",
+     "hybrid": {
+      "ms": 911.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 2093.6,
+      "error": null,
+      "found": 14
+     },
+     "exact": {
+      "ms": 172.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Argentina",
+     "old": {
+      "ms": 2186.1,
+      "error": null,
+      "found": 2
+     },
+     "exact": {
+      "ms": 405.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 203.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Austria",
+     "exact": {
+      "ms": 411.9,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 920.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1559.9,
+      "error": null,
+      "found": 41
+     }
+    },
+    {
+     "filter": "Australia",
+     "hybrid": {
+      "ms": 692.2,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 87.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 83.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Germany",
+     "old": {
+      "ms": 162.4,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 103.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 304.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "US",
+     "hybrid": {
+      "ms": 489.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 224.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 197.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "France",
+     "old": {
+      "ms": 395.0,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 169.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 184.0,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Italy",
+     "exact": {
+      "ms": 466.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 186.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 116.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Spain",
+     "hybrid": {
+      "ms": 1541.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 214.2,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 96.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Portugal",
+     "old": {
+      "ms": 3270.4,
+      "error": "57014",
+      "found": 0
+     },
+     "exact": {
+      "ms": 1657.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 904.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chile",
+     "exact": {
+      "ms": 1375.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 674.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 2557.9,
+      "error": null,
+      "found": 0
+     }
+    },
+    {
+     "filter": "Argentina",
+     "hybrid": {
+      "ms": 1331.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 411.0,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 96.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Austria",
+     "old": {
+      "ms": 516.1,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 824.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 233.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Australia",
+     "exact": {
+      "ms": 787.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 511.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 109.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Germany",
+     "hybrid": {
+      "ms": 1061.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 87.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 123.6,
+      "error": null,
+      "found": 50
+     }
+    }
+   ]
+  },
+  "grape, unrelated question": {
+   "n": 50,
+   "old": {
+    "errors": 5,
+    "under_6_wines": 13,
+    "p50": 555,
+    "p95": 2459,
+    "max": 2790,
+    "share_of_true_top_6": 0.7
+   },
+   "exact": {
+    "errors": 0,
+    "under_6_wines": 3,
+    "p50": 307,
+    "p95": 1147,
+    "max": 1334
+   },
+   "hybrid": {
+    "errors": 0,
+    "under_6_wines": 3,
+    "p50": 625,
+    "p95": 2010,
+    "max": 3085,
+    "share_of_true_top_6": 1.0
+   },
+   "runs": [
+    {
+     "filter": "Pinot Noir",
+     "old": {
+      "ms": 1480.3,
+      "error": null,
+      "found": 8
+     },
+     "exact": {
+      "ms": 157.4,
+      "error": null,
+      "found": 8
+     },
+     "hybrid": {
+      "ms": 162.0,
+      "error": null,
+      "found": 8
+     }
+    },
+    {
+     "filter": "Chardonnay",
+     "exact": {
+      "ms": 219.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 267.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 150.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Malbec",
+     "hybrid": {
+      "ms": 1126.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 790.5,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 99.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Riesling",
+     "old": {
+      "ms": 2354.3,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 1028.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 237.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Merlot",
+     "exact": {
+      "ms": 801.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 493.2,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1536.0,
+      "error": null,
+      "found": 25
+     }
+    },
+    {
+     "filter": "Syrah",
+     "hybrid": {
+      "ms": 1714.2,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 2790.2,
+      "error": null,
+      "found": 1
+     },
+     "exact": {
+      "ms": 307.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Nebbiolo",
+     "old": {
+      "ms": 511.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 105.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 666.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Zinfandel",
+     "exact": {
+      "ms": 871.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 915.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 625.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Gamay",
+     "hybrid": {
+      "ms": 809.7,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 91.0,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 147.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Viognier",
+     "old": {
+      "ms": 332.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 119.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 742.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Pinot Noir",
+     "hybrid": {
+      "ms": 1741.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 167.0,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 165.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chardonnay",
+     "old": {
+      "ms": 1917.3,
+      "error": null,
+      "found": 2
+     },
+     "exact": {
+      "ms": 213.4,
+      "error": null,
+      "found": 2
+     },
+     "hybrid": {
+      "ms": 300.1,
+      "error": null,
+      "found": 2
+     }
+    },
+    {
+     "filter": "Malbec",
+     "exact": {
+      "ms": 720.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 509.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1741.5,
+      "error": null,
+      "found": 0
+     }
+    },
+    {
+     "filter": "Riesling",
+     "hybrid": {
+      "ms": 1127.7,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1128.8,
+      "error": null,
+      "found": 5
+     },
+     "exact": {
+      "ms": 198.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Merlot",
+     "old": {
+      "ms": 2459.1,
+      "error": null,
+      "found": 12
+     },
+     "exact": {
+      "ms": 618.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 303.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Syrah",
+     "exact": {
+      "ms": 821.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 815.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 514.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Nebbiolo",
+     "hybrid": {
+      "ms": 614.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 86.4,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 92.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Zinfandel",
+     "old": {
+      "ms": 2276.8,
+      "error": null,
+      "found": 2
+     },
+     "exact": {
+      "ms": 580.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 235.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Gamay",
+     "exact": {
+      "ms": 188.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 840.7,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 407.5,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Viognier",
+     "hybrid": {
+      "ms": 513.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 116.5,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 235.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Pinot Noir",
+     "exact": {
+      "ms": 1186.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 716.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 291.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Chardonnay",
+     "hybrid": {
+      "ms": 3084.7,
+      "error": null,
+      "found": 2
+     },
+     "old": {
+      "ms": 156.0,
+      "error": null,
+      "found": 2
+     },
+     "exact": {
+      "ms": 134.3,
+      "error": null,
+      "found": 2
+     }
+    },
+    {
+     "filter": "Malbec",
+     "old": {
+      "ms": 3193.4,
+      "error": "57014",
+      "found": 0
+     },
+     "exact": {
+      "ms": 822.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 302.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Riesling",
+     "exact": {
+      "ms": 1127.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 715.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 3171.9,
+      "error": "57014",
+      "found": 0
+     }
+    },
+    {
+     "filter": "Merlot",
+     "hybrid": {
+      "ms": 2010.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 960.3,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 119.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Syrah",
+     "old": {
+      "ms": 2647.4,
+      "error": null,
+      "found": 0
+     },
+     "exact": {
+      "ms": 720.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 210.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Nebbiolo",
+     "exact": {
+      "ms": 714.0,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 613.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 109.1,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Zinfandel",
+     "hybrid": {
+      "ms": 1217.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1587.8,
+      "error": null,
+      "found": 1
+     },
+     "exact": {
+      "ms": 102.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Gamay",
+     "old": {
+      "ms": 91.7,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 151.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 625.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Viognier",
+     "exact": {
+      "ms": 154.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 459.4,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 152.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Pinot Noir",
+     "old": {
+      "ms": 1791.1,
+      "error": null,
+      "found": 1
+     },
+     "exact": {
+      "ms": 312.2,
+      "error": null,
+      "found": 1
+     },
+     "hybrid": {
+      "ms": 305.5,
+      "error": null,
+      "found": 1
+     }
+    },
+    {
+     "filter": "Chardonnay",
+     "exact": {
+      "ms": 718.2,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 407.9,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 182.8,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Malbec",
+     "hybrid": {
+      "ms": 1354.3,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 3274.9,
+      "error": "57014",
+      "found": 0
+     },
+     "exact": {
+      "ms": 616.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Riesling",
+     "old": {
+      "ms": 3172.0,
+      "error": "57014",
+      "found": 0
+     },
+     "exact": {
+      "ms": 1333.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 200.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Merlot",
+     "exact": {
+      "ms": 618.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 367.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 554.6,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Syrah",
+     "hybrid": {
+      "ms": 1169.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1999.8,
+      "error": null,
+      "found": 0
+     },
+     "exact": {
+      "ms": 309.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Nebbiolo",
+     "old": {
+      "ms": 413.7,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 102.8,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 842.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Zinfandel",
+     "exact": {
+      "ms": 628.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 473.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1739.0,
+      "error": null,
+      "found": 2
+     }
+    },
+    {
+     "filter": "Gamay",
+     "hybrid": {
+      "ms": 922.7,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 109.8,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 90.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Viognier",
+     "old": {
+      "ms": 414.4,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 89.1,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 423.0,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Pinot Noir",
+     "hybrid": {
+      "ms": 2658.8,
+      "error": null,
+      "found": 27
+     },
+     "old": {
+      "ms": 309.3,
+      "error": null,
+      "found": 27
+     },
+     "exact": {
+      "ms": 193.2,
+      "error": null,
+      "found": 27
+     }
+    },
+    {
+     "filter": "Chardonnay",
+     "old": {
+      "ms": 1304.4,
+      "error": null,
+      "found": 25
+     },
+     "exact": {
+      "ms": 237.8,
+      "error": null,
+      "found": 25
+     },
+     "hybrid": {
+      "ms": 264.6,
+      "error": null,
+      "found": 25
+     }
+    },
+    {
+     "filter": "Malbec",
+     "exact": {
+      "ms": 558.5,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 720.2,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1428.0,
+      "error": null,
+      "found": 1
+     }
+    },
+    {
+     "filter": "Riesling",
+     "hybrid": {
+      "ms": 1130.1,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 3170.4,
+      "error": "57014",
+      "found": 0
+     },
+     "exact": {
+      "ms": 1146.7,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Merlot",
+     "old": {
+      "ms": 2441.5,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 1122.7,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 311.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Syrah",
+     "exact": {
+      "ms": 1126.4,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 715.5,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 1331.4,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Nebbiolo",
+     "hybrid": {
+      "ms": 1024.6,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 94.1,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 166.3,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Zinfandel",
+     "old": {
+      "ms": 2035.6,
+      "error": null,
+      "found": 2
+     },
+     "exact": {
+      "ms": 878.3,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 235.9,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Gamay",
+     "exact": {
+      "ms": 378.6,
+      "error": null,
+      "found": 50
+     },
+     "hybrid": {
+      "ms": 299.0,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 91.2,
+      "error": null,
+      "found": 50
+     }
+    },
+    {
+     "filter": "Viognier",
+     "hybrid": {
+      "ms": 840.8,
+      "error": null,
+      "found": 50
+     },
+     "old": {
+      "ms": 83.9,
+      "error": null,
+      "found": 50
+     },
+     "exact": {
+      "ms": 125.5,
+      "error": null,
+      "found": 50
+     }
+    }
+   ]
+  }
+ }
+}
