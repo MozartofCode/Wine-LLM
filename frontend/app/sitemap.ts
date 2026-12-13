@@ -6,7 +6,9 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
 const ROUTES = [
   "",
   "/today",
-  "/play",
+  "/practice",
+  "/practice/review",
+  "/practice/notes",
   "/play/blind",
   "/play/higher-lower",
   "/play/grape-match",

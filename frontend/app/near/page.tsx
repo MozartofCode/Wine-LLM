@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function NearPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <div className="min-h-screen">
       <Nav />
       <Suspense fallback={null}>
         <NearContent />

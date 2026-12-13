@@ -15,7 +15,7 @@ const WELCOME_MESSAGE = {
   id: "welcome",
   role: "assistant" as const,
   content:
-    "Hello! I'm your personal wine sommelier. I can recommend wines based on your preferences, food pairings, or occasions. What kind of wine are you looking for today?",
+    "Tell me what you like, what you're eating or what you want to spend, and I'll suggest bottles from 111,567 reviews. You can also ask what a wine term means.",
 }
 
 const SUGGESTIONS = [
@@ -61,6 +61,8 @@ export function Chat() {
     if (prompt) {
       if (!hasAutoSentRef.current) {
         hasAutoSentRef.current = true
+        // Drop the prompt from the address so a refresh doesn't ask (and pay) again.
+        window.history.replaceState(null, "", "/chat")
         sendMessage(prompt)
       }
     } else {
@@ -71,7 +73,7 @@ export function Chat() {
 
   useEffect(() => {
     if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: "smooth" })
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth", block: "end" })
     }
   }, [messages, isLoading])
 
@@ -82,6 +84,7 @@ export function Chat() {
   const sendMessage = async (content: string) => {
     if (!content.trim() || isLoading) return
 
+    const lastWines = messages.filter((m) => m.wines?.length).at(-1)?.wines ?? []
     const userMessage = {
       id: Date.now().toString(),
       role: "user" as const,
@@ -98,15 +101,16 @@ export function Chat() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: [...messages, userMessage],
+          // The welcome text is ours, not part of the conversation.
+          messages: [...messages, userMessage].filter((m) => m.id !== "welcome").map(({ role, content }) => ({ role, content })),
+          shown_ids: lastWines.map((w) => w.id),
         }),
       })
 
-      if (!response.ok) {
-        throw new Error(`API error: ${response.statusText}`)
+      const data: ChatApiResponse & { error?: string } = await response.json().catch(() => ({ text: "" }))
+      if (!response.ok || !data.text) {
+        throw new Error(data.error || "The sommelier couldn't answer that. Try again in a minute.")
       }
-
-      const data: ChatApiResponse = await response.json()
 
       setMessages((prev) => [
         ...prev,
@@ -118,7 +122,10 @@ export function Chat() {
         },
       ])
     } catch (err) {
-      setError((err instanceof Error && err.message) || "Something went wrong. Please try again.")
+      // fetch() throws a TypeError when the server can't be reached at all.
+      setError(err instanceof Error && !(err instanceof TypeError) ? err.message : "Can't reach the sommelier. Check your connection and try again.")
+      setMessages((prev) => prev.filter((m) => m.id !== userMessage.id))
+      setInput(content)
     } finally {
       setIsLoading(false)
       inputRef.current?.focus()
@@ -140,7 +147,7 @@ export function Chat() {
   const latestWineMessageId = messages.filter((m) => m.role === "assistant" && m.wines?.length).at(-1)?.id
 
   return (
-    <div className="flex h-full flex-col bg-white">
+    <div className="flex h-full flex-col bg-white pb-14 md:pb-0">
       <div className="flex-1 overflow-y-auto">
         <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-6">
           {messages.map((message) => (
@@ -190,8 +197,10 @@ export function Chat() {
             ref={inputRef}
             value={input}
             onChange={handleInputChange}
-            placeholder="Ask about wine recommendations..."
+            placeholder="Ask about a bottle, a dish or a wine word"
             className="flex-1 border-none shadow-none rounded-full focus-visible:ring-0 focus-visible:ring-offset-0"
+            maxLength={600}
+            aria-label="Your question"
             disabled={isLoading}
           />
           <Button

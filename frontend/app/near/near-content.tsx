@@ -135,8 +135,8 @@ export function NearContent() {
     <main className="container mx-auto max-w-6xl px-4 py-8 sm:py-10">
       <div className="flex flex-col gap-1">
         <p className="text-sm font-semibold text-rose-600">Near me</p>
-        <h1 className="text-3xl font-extrabold tracking-tight text-rose-950 sm:text-4xl">Find wine around you</h1>
-        <p className="max-w-2xl text-rose-800/80">
+        <h1 className="text-4xl text-ink">Find wine around you</h1>
+        <p className="max-w-2xl text-ink/70">
           Wine bars, shops, wineries and restaurants from OpenStreetMap, plus local wine clubs, classes and tastings. Pick a few
           and turn them into a wine crawl.
         </p>
@@ -157,7 +157,7 @@ export function NearContent() {
               <span className="text-2xl" aria-hidden>
                 {s.emoji}
               </span>
-              <h2 className="mt-2 font-bold text-rose-950">{s.title}</h2>
+              <h2 className="mt-2 font-bold text-ink">{s.title}</h2>
               <p className="mt-1 text-sm text-gray-600">{s.body}</p>
             </div>
           ))}
@@ -316,7 +316,7 @@ export function NearContent() {
                           {PLACE_EMOJI[p.type]}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <h3 className="font-semibold text-rose-950">{p.name}</h3>
+                          <h3 className="font-semibold text-ink">{p.name}</h3>
                           <p className="flex flex-wrap items-center gap-x-2 text-xs text-rose-700">
                             <span className="inline-flex items-center gap-1">
                               <MapPin className="h-3 w-3" /> {formatDistance(p.distance_m)}

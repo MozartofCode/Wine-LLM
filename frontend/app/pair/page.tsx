@@ -57,12 +57,12 @@ export default function PairPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <div className="flex flex-col min-h-screen">
       <Nav />
 
       <main className="flex-1 container mx-auto px-4 py-12 max-w-3xl">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-rose-900">What’s for Dinner?</h1>
+          <h1 className="text-4xl text-ink">What’s for Dinner?</h1>
           <p className="mt-2 text-rose-700">Tell us the dish, and we’ll find wines that pair well with it.</p>
         </div>
 
@@ -127,7 +127,7 @@ export default function PairPage() {
         {result && (
           <div className="mt-2">
             <div className="rounded-2xl border border-rose-200 bg-white p-5 shadow-sm">
-              <p className="text-xs font-semibold text-rose-500 uppercase tracking-wide mb-2">Sommelier’s Note</p>
+              <p className="text-xs font-semibold text-rose-500 mb-2">Sommelier’s Note</p>
               <p className="text-gray-800 leading-relaxed whitespace-pre-wrap">{result.text}</p>
             </div>
 

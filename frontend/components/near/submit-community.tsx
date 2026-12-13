@@ -84,14 +84,14 @@ export function SubmitCommunity() {
       {TURNSTILE_SITE_KEY && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
 
       <div>
-        <label htmlFor="c-name" className="text-sm font-semibold text-rose-950">
+        <label htmlFor="c-name" className="text-sm font-semibold text-ink">
           Name
         </label>
         <input id="c-name" name="name" required maxLength={120} className={`mt-1 ${input}`} placeholder="Eastside Wine Club" />
       </div>
 
       <fieldset>
-        <legend className="text-sm font-semibold text-rose-950">What kind?</legend>
+        <legend className="text-sm font-semibold text-ink">What kind?</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {Object.entries(COMMUNITY_KINDS).map(([id, k]) => (
             <button
@@ -110,7 +110,7 @@ export function SubmitCommunity() {
       </fieldset>
 
       <div>
-        <p className="text-sm font-semibold text-rose-950">Where does it meet?</p>
+        <p className="text-sm font-semibold text-ink">Where does it meet?</p>
         <div className="mt-1">
           <LocationPicker onPick={setLoc} compact />
         </div>
@@ -119,25 +119,25 @@ export function SubmitCommunity() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="c-city" className="text-sm font-semibold text-rose-950">
+          <label htmlFor="c-city" className="text-sm font-semibold text-ink">
             City <span className="font-normal text-rose-500">(optional)</span>
           </label>
           <input id="c-city" name="city" maxLength={120} className={`mt-1 ${input}`} placeholder="Defaults to the location above" />
         </div>
         <div>
-          <label htmlFor="c-url" className="text-sm font-semibold text-rose-950">
+          <label htmlFor="c-url" className="text-sm font-semibold text-ink">
             Website or event page
           </label>
           <input id="c-url" name="url" type="url" required maxLength={300} className={`mt-1 ${input}`} placeholder="https://" />
         </div>
         <div>
-          <label htmlFor="c-schedule" className="text-sm font-semibold text-rose-950">
+          <label htmlFor="c-schedule" className="text-sm font-semibold text-ink">
             When <span className="font-normal text-rose-500">(optional)</span>
           </label>
           <input id="c-schedule" name="schedule" maxLength={160} className={`mt-1 ${input}`} placeholder="Second Thursday of each month, 7pm" />
         </div>
         <div>
-          <label htmlFor="c-next" className="text-sm font-semibold text-rose-950">
+          <label htmlFor="c-next" className="text-sm font-semibold text-ink">
             Next date <span className="font-normal text-rose-500">(optional)</span>
           </label>
           <input id="c-next" name="next_date" type="date" className={`mt-1 ${input}`} />
@@ -145,10 +145,10 @@ export function SubmitCommunity() {
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <label className="flex items-center gap-2 text-sm text-rose-950">
+        <label className="flex items-center gap-2 text-sm text-ink">
           <input type="checkbox" name="recurring" className="h-4 w-4 accent-rose-800" /> Meets regularly
         </label>
-        <label className="flex items-center gap-2 text-sm text-rose-950">
+        <label className="flex items-center gap-2 text-sm text-ink">
           Price
           <select name="price_tier" className="rounded-full border border-rose-200 bg-white px-3 py-1.5 text-sm">
             <option value="">Not sure</option>
@@ -162,7 +162,7 @@ export function SubmitCommunity() {
       </div>
 
       <fieldset>
-        <legend className="text-sm font-semibold text-rose-950">Vibe</legend>
+        <legend className="text-sm font-semibold text-ink">Vibe</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {VIBES.map((v) => {
             const on = vibes.includes(v)
@@ -182,14 +182,14 @@ export function SubmitCommunity() {
       </fieldset>
 
       <div>
-        <label htmlFor="c-desc" className="text-sm font-semibold text-rose-950">
+        <label htmlFor="c-desc" className="text-sm font-semibold text-ink">
           Short description <span className="font-normal text-rose-500">(optional)</span>
         </label>
         <textarea id="c-desc" name="description" maxLength={400} rows={3} className={`mt-1 ${input}`} />
       </div>
 
       <div>
-        <label htmlFor="c-email" className="text-sm font-semibold text-rose-950">
+        <label htmlFor="c-email" className="text-sm font-semibold text-ink">
           Your email <span className="font-normal text-rose-500">(optional, never shown, only if we have a question)</span>
         </label>
         <input id="c-email" name="submitter_email" type="email" maxLength={200} className={`mt-1 ${input}`} />

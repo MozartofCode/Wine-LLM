@@ -66,7 +66,7 @@ export function CompareContent() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <div className="flex flex-col min-h-screen">
       <Nav />
 
       <main className="flex-1 container mx-auto px-4 py-12 max-w-5xl">

@@ -9,14 +9,14 @@ export const metadata = {
 
 export default function GlossaryPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <div className="min-h-screen">
       <Nav />
       <main className="container mx-auto max-w-3xl px-4 py-10">
         <Link href="/learn" className="text-sm font-medium text-rose-600 hover:text-rose-800">
-          ← Wine Academy
+          ← The course
         </Link>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-rose-950">Glossary</h1>
-        <p className="mt-1 text-rose-800/80">Wine words, explained in plain English, with how to say them.</p>
+        <h1 className="mt-2 text-4xl text-ink">Glossary</h1>
+        <p className="mt-1 text-ink/70">Wine words, explained in plain English, with how to say them.</p>
         <div className="mt-6">
           <GlossaryList />
         </div>

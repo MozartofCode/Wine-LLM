@@ -30,12 +30,12 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
   const next = siblings[index + 1]
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <div className="min-h-screen">
       <Nav />
       <main className="container mx-auto max-w-3xl px-4 py-10">
         <nav aria-label="Breadcrumb" className="text-sm font-medium text-rose-600">
           <Link href="/learn" className="hover:text-rose-800">
-            Wine Academy
+            The course
           </Link>{" "}
           /{" "}
           <Link href={`/learn/${t.id}`} className="hover:text-rose-800">
@@ -47,7 +47,7 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
           <span className="text-4xl" aria-hidden>
             {lesson.emoji}
           </span>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-rose-950 sm:text-4xl">{lesson.title}</h1>
+          <h1 className="mt-2 text-4xl text-ink">{lesson.title}</h1>
           <p className="mt-2 text-lg text-rose-800/90">{lesson.summary}</p>
           <p className="mt-3 flex items-center gap-3 text-sm text-rose-600">
             <span className="inline-flex items-center gap-1">
@@ -72,7 +72,7 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
         <article className="mt-10 flex max-w-prose flex-col gap-10">
           {lesson.sections.map((s, i) => (
             <section key={i}>
-              {s.heading && <h2 className="text-xl font-bold text-rose-950">{s.heading}</h2>}
+              {s.heading && <h2 className="text-xl font-bold text-ink">{s.heading}</h2>}
               {s.body.map((p, j) => (
                 <p key={j} className="mt-3 text-[17px] leading-8 text-gray-700">
                   {p}
@@ -117,7 +117,7 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
             ← All {t.title} lessons
           </Link>
           {next && (
-            <Link href={`/learn/${t.id}/${next.slug}`} className="text-right text-sm font-semibold text-rose-800 hover:text-rose-950">
+            <Link href={`/learn/${t.id}/${next.slug}`} className="text-right text-sm font-semibold text-rose-800 hover:text-ink">
               Next: {next.title} →
             </Link>
           )}

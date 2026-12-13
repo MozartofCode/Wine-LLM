@@ -52,8 +52,8 @@ export function CommunitiesContent() {
       <Link href="/near" className="text-sm font-medium text-rose-600 hover:text-rose-800">
         ← Near me
       </Link>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-rose-950 sm:text-4xl">Wine communities</h1>
-      <p className="mt-1 max-w-2xl text-rose-800/80">
+      <h1 className="mt-2 text-4xl text-ink">Wine communities</h1>
+      <p className="mt-1 max-w-2xl text-ink/70">
         Clubs, classes, tastings, festivals and supper clubs. Wine is better with people. Know one we’re missing? Add it below.
       </p>
 
@@ -90,7 +90,7 @@ export function CommunitiesContent() {
               <div className="h-32 animate-pulse rounded-3xl bg-white/60" />
             ) : visible.length === 0 ? (
               <div className="rounded-3xl border border-rose-100 bg-white p-6">
-                <p className="font-semibold text-rose-950">No communities listed {label ? `near ${label}` : "here"} yet.</p>
+                <p className="font-semibold text-ink">No communities listed {label ? `near ${label}` : "here"} yet.</p>
                 <p className="mt-1 text-sm text-gray-600">While we grow the list, these searches usually turn something up:</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <a
@@ -121,11 +121,11 @@ export function CommunitiesContent() {
               <ul className="grid gap-3 sm:grid-cols-2">
                 {visible.map((c) => (
                   <li key={c.id} className="flex flex-col rounded-3xl border border-rose-100 bg-white p-5 shadow-sm">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-rose-500">
+                    <p className="text-xs font-semibold text-rose-500">
                       {COMMUNITY_KINDS[c.kind]?.emoji} {COMMUNITY_KINDS[c.kind]?.label ?? c.kind}
                       {c.price_tier && <span className="ml-2 text-amber-700">{c.price_tier}</span>}
                     </p>
-                    <h2 className="mt-1 text-lg font-bold text-rose-950">{c.name}</h2>
+                    <h2 className="mt-1 text-lg font-bold text-ink">{c.name}</h2>
                     {c.description && <p className="mt-1 text-sm text-gray-700">{c.description}</p>}
                     <div className="mt-2 flex flex-col gap-1 text-sm text-rose-800">
                       <span className="inline-flex items-center gap-1.5">
@@ -156,7 +156,7 @@ export function CommunitiesContent() {
                       href={c.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-auto inline-flex items-center gap-1 self-start pt-3 text-sm font-semibold text-rose-800 hover:text-rose-950"
+                      className="mt-auto inline-flex items-center gap-1 self-start pt-3 text-sm font-semibold text-rose-800 hover:text-ink"
                     >
                       Visit their page <ExternalLink className="h-3.5 w-3.5" />
                     </a>
@@ -169,10 +169,10 @@ export function CommunitiesContent() {
       )}
 
       <section className="mt-12" aria-labelledby="submit-title">
-        <h2 id="submit-title" className="text-xl font-bold text-rose-950">
+        <h2 id="submit-title" className="text-xl font-bold text-ink">
           Add a wine community
         </h2>
-        <p className="mt-1 text-sm text-rose-800/80">No account needed. Every submission is reviewed before it goes live.</p>
+        <p className="mt-1 text-sm text-ink/70">No account needed. Every submission is reviewed before it goes live.</p>
         {showForm ? (
           <div className="mt-4">
             <SubmitCommunity />

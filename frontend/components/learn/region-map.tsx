@@ -9,7 +9,7 @@ export function RegionMap({ countries }: { countries: string[] }) {
   const highlight = new Set(countries)
   return (
     <figure className="flex flex-col rounded-3xl border border-rose-100 bg-white p-4 shadow-sm">
-      <figcaption className="px-1 text-xs font-semibold uppercase tracking-wide text-rose-500">Where it grows</figcaption>
+      <figcaption className="px-1 text-xs font-semibold text-rose-500">Where it grows</figcaption>
       <div className="my-auto pt-2">
         <WorldMap
           countries={ALL}

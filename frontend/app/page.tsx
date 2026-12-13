@@ -1,138 +1,95 @@
 import Link from "next/link"
-import { MessageCircle, Compass, EyeOff, GraduationCap, MapPin, ArrowRight } from "lucide-react"
+import { AskForm } from "@/components/ask-form"
+import { ContinueLearning } from "@/components/learn/continue-learning"
+import { TastingMat } from "@/components/learn/tasting-mat"
+import { TrackProgressBar } from "@/components/learn/track-progress"
 import { Nav } from "@/components/nav"
-import { Button } from "@/components/ui/button"
-import { WineStrip } from "@/components/wine-strip"
-import { API_URL } from "@/lib/api"
-import type { Wine } from "@/lib/types"
+import { TRACKS, trackHref, trackStampIds } from "@/content/learn"
+import { CARDS } from "@/lib/study/cards"
 
-async function getFeaturedWines(): Promise<Wine[]> {
-  try {
-    const res = await fetch(`${API_URL}/api/wines?page=1&page_size=12`, {
-      next: { revalidate: 3600 },
-    })
-    if (!res.ok) return []
-    const data = await res.json()
-    return data.wines || []
-  } catch {
-    return []
-  }
-}
+const PROMPTS = ["What should I drink with mushroom risotto?", "A white under $20 that isn't Chardonnay", "What is tannin?"]
 
-const DOORS = [
-  {
-    href: "/play/blind",
-    icon: EyeOff,
-    kicker: "Daily puzzle",
-    title: "Play today's Blind Guess",
-    desc: "Name the grape from a real critic's note in five guesses. A new puzzle every day.",
-  },
-  {
-    href: "/learn",
-    icon: GraduationCap,
-    kicker: "Wine Academy",
-    title: "Start learning",
-    desc: "Bite-sized lessons on tasting, grapes, regions, winemaking and history, with a stamp for each one.",
-  },
-  {
-    href: "/near",
-    icon: MapPin,
-    kicker: "Near me",
-    title: "Find wine near you",
-    desc: "Wine bars, shops, wineries and local wine clubs. Plan a wine crawl and share it.",
-  },
-]
-
-export default async function Home() {
-  const featured = await getFeaturedWines()
-
+export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <>
       <Nav />
-
-      <main className="flex-1">
-        <section className="relative overflow-hidden">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-rose-300/40 blur-3xl"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-amber-300/40 blur-3xl"
-          />
-
-          <div className="relative container mx-auto px-4 pt-16 pb-10 sm:pt-24 sm:pb-12 max-w-3xl text-center">
-            <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-br from-rose-950 via-rose-800 to-rose-600 bg-clip-text text-transparent">
-              Find your next favorite bottle
-            </h1>
-
-            <p className="mt-4 text-lg text-rose-700/90 max-w-xl mx-auto text-balance">
-              Learn wine in three minutes a day, play a daily blind tasting, find wine bars and clubs near you,
-              and ask a sommelier grounded in 111,000 real reviews.
+      <main>
+        <section className="container mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:py-20">
+          <div>
+            <h1 className="text-[2.6rem] leading-[1.08] text-ink sm:text-6xl">Learn wine properly, three minutes at a time</h1>
+            <p className="mb-8 mt-5 max-w-lg text-lg leading-8 text-ink/75">
+              Short lessons on tasting, grapes and regions. Then practice that brings back what you forget, right before you forget it.
             </p>
+            <ContinueLearning />
+          </div>
+          <TastingMat />
+        </section>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                asChild
-                size="lg"
-                className="rounded-full px-7 bg-gradient-to-r from-rose-700 to-rose-600 shadow-lg shadow-rose-900/20 transition-all hover:shadow-xl hover:shadow-rose-900/25 hover:-translate-y-0.5"
-              >
-                <Link href="/chat">
-                  <MessageCircle className="h-4 w-4" />
-                  Ask About Your Pour
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="rounded-full px-7 border-rose-300 bg-white/70 text-rose-800 backdrop-blur-sm transition-all hover:bg-white hover:shadow-md hover:-translate-y-0.5"
-              >
-                <Link href="/explore">
-                  <Compass className="h-4 w-4" />
-                  Explore All Wines
-                </Link>
-              </Button>
+        <section className="border-y border-ink/10 bg-white">
+          <div className="container mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-[1fr_2fr]">
+            <div>
+              <h2 className="text-3xl text-ink">The course</h2>
+              <p className="mt-2 max-w-xs leading-7 text-ink/70">Start anywhere. Each lesson ends with a three-question check.</p>
             </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-rose-700/80">
-              <span><span className="font-semibold text-rose-900">111,567</span> wines</span>
-              <span className="text-rose-300">•</span>
-              <span>Grounded in real tasting notes</span>
-              <span className="text-rose-300">•</span>
-              <span>Free to use</span>
-            </div>
+            <ul className="divide-y divide-ink/10 border-y border-ink/10">
+              {TRACKS.map((t) => (
+                <li key={t.id}>
+                  <Link href={trackHref(t.id)} className="group grid items-center gap-x-6 gap-y-2 py-5 sm:grid-cols-[1fr_11rem]">
+                    <span>
+                      <span className="block text-lg font-semibold text-ink group-hover:text-rose-700 group-hover:underline">{t.title}</span>
+                      <span className="text-ink/70">{t.tagline}</span>
+                    </span>
+                    <TrackProgressBar stampIds={trackStampIds(t.id)} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section className="container mx-auto max-w-5xl px-4 pb-12">
-          <div className="grid gap-4 sm:grid-cols-3">
-            {DOORS.map(({ href, icon: Icon, kicker, title, desc }) => (
-              <Link
-                key={href}
-                href={href}
-                className="group flex flex-col rounded-3xl border border-rose-100 bg-white/80 p-6 shadow-sm backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-rose-300 hover:shadow-md"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-900 text-white">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-rose-500">{kicker}</p>
-                <h2 className="mt-1 text-lg font-bold text-rose-950 group-hover:text-rose-700">{title}</h2>
-                <p className="mt-1 text-sm text-gray-600">{desc}</p>
-                <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-rose-700">
-                  Go <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            ))}
+        <section className="container mx-auto grid max-w-6xl gap-12 px-4 py-14 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="text-3xl text-ink">Make it stick</h2>
+            <p className="mt-2 max-w-md leading-7 text-ink/70">
+              {CARDS.length} practice cards cover every lesson. Ones you miss come back the same day; ones you know wait longer each time.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {[
+                ["/practice/review", "Review cards", "a few minutes a day"],
+                ["/practice/notes", "Read a tasting note", "name the grape a critic is describing"],
+                ["/play/blind", "Daily blind guess", "one note, five guesses, the same for everyone"],
+              ].map(([href, label, about]) => (
+                <li key={href} className="leading-7 text-ink/70">
+                  <Link href={href} className="font-semibold text-rose-700 underline underline-offset-4 hover:text-rose-900">
+                    {label}
+                  </Link>
+                  : {about}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="space-y-10">
+            <div>
+              <h2 className="text-3xl text-ink">Ask the sommelier</h2>
+              <p className="mb-4 mt-2 leading-7 text-ink/70">Suggestions come from 111,567 real reviews, not from thin air.</p>
+              <AskForm to="/chat" param="prompt" label="Your wine question" placeholder="What goes with…" button="Ask" />
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                {PROMPTS.map((p) => (
+                  <li key={p}>
+                    <Link href={`/chat?prompt=${encodeURIComponent(p)}`} className="text-rose-700 underline underline-offset-4 hover:text-rose-900">
+                      {p}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="mb-4 text-3xl text-ink">Look up a bottle</h2>
+              <AskForm to="/explore" param="q" label="Wine, winery or place" placeholder="Winery, wine or place" button="Search" />
+            </div>
           </div>
         </section>
-
-        {featured.length > 0 && (
-          <section className="pb-12">
-            <WineStrip wines={featured} />
-          </section>
-        )}
       </main>
-    </div>
+    </>
   )
 }

@@ -66,11 +66,11 @@ export function Certificate({ stampIds, title, trackTitle }: { stampIds: string[
       </div>
       <div className="rounded-3xl border-4 border-double border-amber-400 bg-gradient-to-br from-amber-50 to-white p-8 text-center shadow-sm">
         <Award className="mx-auto h-12 w-12 text-amber-500" />
-        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-amber-700">Pour Decisions Wine Academy</p>
-        <p className="mt-4 text-3xl font-extrabold text-rose-950">{title}</p>
+        <p className="mt-3 text-xs font-semibold text-amber-700">Pour Decisions Wine Academy</p>
+        <p className="mt-4 text-3xl font-extrabold text-ink">{title}</p>
         <p className="mt-4 text-rose-800">awarded to</p>
         <p className="mt-1 min-h-[2.25rem] text-2xl font-bold italic text-rose-900">{name || " "}</p>
-        <p className="mt-4 text-sm text-rose-800/80">
+        <p className="mt-4 text-sm text-ink/70">
           for completing every lesson in <span className="font-semibold">{trackTitle}</span> · {date}
         </p>
       </div>

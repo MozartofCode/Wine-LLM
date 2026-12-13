@@ -36,7 +36,7 @@ export default async function WineDetailPage({ params }: WineDetailPageProps) {
   if (!data) notFound()
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <div className="min-h-screen">
       <Nav />
       <main className="container mx-auto px-4 py-8 max-w-3xl">
         <WineDetailContent wine={data.wine} similar={data.similar || []} />

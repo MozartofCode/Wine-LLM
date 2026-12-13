@@ -14,7 +14,7 @@ export default async function BlindPage() {
   const puzzle = await fetchBlindPuzzle()
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <div className="min-h-screen">
       <Nav />
       <main className="container mx-auto max-w-2xl px-4 py-10">
         <div className="rounded-3xl border border-rose-100 bg-white p-5 shadow-sm sm:p-8">

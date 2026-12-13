@@ -1,6 +1,7 @@
+import { shuffle } from "@/lib/shuffle"
 import type { Lesson, PlaceType, QuizQuestion } from "./types"
 
-interface Grape {
+export interface Grape {
   slug: string
   name: string
   /** Dataset variety name for the Explorer / "Taste it" strip. */
@@ -20,7 +21,7 @@ interface Grape {
   findNear: PlaceType
 }
 
-const GRAPES: Grape[] = [
+export const GRAPES: Grape[] = [
   {
     slug: "cabernet-sauvignon",
     name: "Cabernet Sauvignon",
@@ -315,35 +316,36 @@ function level(n: number): string {
   return n <= 2 ? "Low" : n === 3 ? "Medium" : "High"
 }
 
-function buildQuiz(g: Grape): QuizQuestion[] {
-  // Distractors come from grapes of the other color, so they're clearly wrong.
-  const others = GRAPES.filter((o) => o.color !== g.color)
-  const pick = (n: number, salt: number) =>
-    Array.from({ length: n }, (_, i) => others[(g.slug.length * 7 + salt + i * 3) % others.length])
+const words = (text: string) => text.toLowerCase().match(/[a-z]{4,}/g) ?? []
 
-  const aromaOptions = [g.signature, ...pick(3, 1).map((o) => o.signature)]
-  // Hand-picked wrong answers: places clearly not known for this grape.
-  const regionOptions = [g.homeRegion, ...REGION_DECOYS[g.slug]]
+/** Three other grapes' signatures that can't also describe this grape. Same color
+ * first, because telling a Merlot from a Malbec is the useful part. */
+function aromaDecoys(g: Grape): string[] {
+  const own = new Set([...g.aromas, g.signature].flatMap(words).map((w) => w.replace(/s$/, "")))
+  const distinct = GRAPES.filter((o) => o !== g && !words(o.signature).some((w) => own.has(w.replace(/s$/, ""))))
+  const order = shuffle(distinct, g.slug)
+  return [...order.filter((o) => o.color === g.color), ...order.filter((o) => o.color !== g.color)].slice(0, 3).map((o) => o.signature)
+}
+
+function buildQuiz(g: Grape): QuizQuestion[] {
   const structureKey = g.color === "red" ? "tannin" : "acidity"
   const structureValue = level(g.profile[structureKey])
 
-  const rotate = <T,>(arr: T[], by: number) => [...arr.slice(by % arr.length), ...arr.slice(0, by % arr.length)]
-  const r1 = g.slug.length % 4
-  const r2 = (g.slug.length + 1) % 4
-  const aroma = rotate(Array.from(new Set(aromaOptions)), r1)
-  const region = rotate(Array.from(new Set(regionOptions)), r2)
+  const aroma = [g.signature, ...aromaDecoys(g)]
+  // Hand-picked wrong answers: places clearly not known for this grape.
+  const region = [g.homeRegion, ...REGION_DECOYS[g.slug]]
 
   return [
     {
       q: `Which description best fits ${g.name}?`,
       options: aroma,
-      answer: aroma.indexOf(g.signature),
+      answer: 0,
       why: `${g.name} is known for ${g.aromas.slice(0, 3).join(", ")}.`,
     },
     {
       q: `Which place is especially famous for ${g.name}?`,
       options: region,
-      answer: region.indexOf(g.homeRegion),
+      answer: 0,
       why: `Classic ${g.name} comes from ${g.places}.`,
     },
     {

@@ -17,7 +17,7 @@ export function FlavorRadar({ profile, name }: { profile: NonNullable<Lesson["pr
 
   return (
     <figure className="rounded-3xl border border-rose-100 bg-white p-4 shadow-sm">
-      <figcaption className="px-1 text-xs font-semibold uppercase tracking-wide text-rose-500">Flavor profile</figcaption>
+      <figcaption className="px-1 text-xs font-semibold text-rose-500">Flavor profile</figcaption>
       <div className="h-56 w-full" role="img" aria-label={`${name} profile: ${summary}`}>
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart data={data} outerRadius="72%">

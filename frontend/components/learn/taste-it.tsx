@@ -33,8 +33,8 @@ export function TasteIt({ variety, country, label }: { variety?: string; country
     <section aria-labelledby="taste-it-title">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-rose-500">Taste it</p>
-          <h2 id="taste-it-title" className="text-lg font-bold text-rose-950">
+          <p className="text-xs font-semibold text-rose-500">Taste it</p>
+          <h2 id="taste-it-title" className="text-lg font-bold text-ink">
             {label}
           </h2>
         </div>

@@ -25,12 +25,12 @@ export default async function MapPage() {
   const sorted = [...countries].sort((a, b) => a.localeCompare(b))
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <div className="min-h-screen">
       <Nav />
 
       <main className="container mx-auto px-4 py-12 max-w-5xl">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-rose-900">Explore by Country</h1>
+          <h1 className="text-4xl text-ink">Explore by Country</h1>
           <p className="mt-2 text-rose-700">Hover a highlighted country to see its name, click to browse its wines.</p>
         </div>
 

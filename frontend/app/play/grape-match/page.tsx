@@ -111,7 +111,7 @@ export default function GrapeMatchPage() {
 
       {phase === "finished" && (
         <div className="rounded-3xl bg-white p-8 text-center shadow-sm">
-          <p className="text-2xl font-bold text-rose-950">
+          <p className="text-2xl font-bold text-ink">
             {score} / {maxScore}
           </p>
           <p className="mt-1 text-rose-800">{newBest ? "A new personal best!" : "Every round trains your palate."}</p>

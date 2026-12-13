@@ -88,7 +88,7 @@ export default function MapDropPage() {
 
       {finished ? (
         <div className="rounded-3xl bg-white p-8 text-center shadow-sm">
-          <p className="text-2xl font-bold text-rose-950">
+          <p className="text-2xl font-bold text-ink">
             {score} / {deck.length}
           </p>
           <p className="mt-1 text-rose-800">{newBest ? "A new personal best!" : "You'll be planning wine trips in no time."}</p>
@@ -107,7 +107,7 @@ export default function MapDropPage() {
       ) : (
         <>
           <div className="rounded-3xl bg-rose-900 p-5 text-center text-white">
-            <p className="text-xs font-semibold uppercase tracking-wide text-rose-300">Where is…</p>
+            <p className="text-xs font-semibold text-rose-300">Where is…</p>
             <p className="mt-1 text-3xl font-extrabold">{current?.region ?? "…"}</p>
           </div>
 

@@ -25,14 +25,14 @@ function Bottle({ wine, hidePrice }: { wine: Wine; hidePrice: boolean }) {
   return (
     <div className="flex h-full flex-col rounded-3xl border border-rose-100 bg-white p-5 shadow-sm">
       <span className={`flex h-11 w-11 items-center justify-center rounded-full text-xl ${visual.bg}`}>{visual.emoji}</span>
-      <h2 className="mt-3 line-clamp-2 font-bold leading-snug text-rose-950" title={wine.title}>
+      <h2 className="mt-3 line-clamp-2 font-bold leading-snug text-ink" title={wine.title}>
         {shortWineTitle(wine.title)}
       </h2>
       <p className="mt-1 text-xs text-rose-700">{[wine.variety, wine.country].filter(Boolean).join(" · ")}</p>
       <p className="mt-3 line-clamp-4 text-sm text-gray-600">{wine.description}</p>
       <div className="mt-auto pt-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-rose-500">Price</p>
-        <p className="text-3xl font-extrabold text-rose-950">{hidePrice ? "$ ?" : `$${Math.round(wine.price!)}`}</p>
+        <p className="text-xs font-semibold text-rose-500">Price</p>
+        <p className="text-3xl font-extrabold text-ink">{hidePrice ? "$ ?" : `$${Math.round(wine.price!)}`}</p>
       </div>
     </div>
   )
@@ -139,7 +139,7 @@ export default function HigherLowerPage() {
             )}
             {phase === "over" && (
               <div className="w-full rounded-3xl bg-white p-6 text-center shadow-sm">
-                <p className="text-lg font-bold text-rose-950">{newBest ? `New best: ${score}!` : `Streak over at ${score}.`}</p>
+                <p className="text-lg font-bold text-ink">{newBest ? `New best: ${score}!` : `Streak over at ${score}.`}</p>
                 <p className="mt-1 text-sm text-gray-600">
                   Price isn’t quality: critics’ scores and prices often disagree. That’s where bargains hide.
                 </p>

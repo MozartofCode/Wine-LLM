@@ -41,7 +41,7 @@ export function AgeGate() {
         </span>
         {declined ? (
           <>
-            <h2 id="age-gate-title" className="mt-4 text-xl font-bold text-rose-950">
+            <h2 id="age-gate-title" className="mt-4 text-xl font-bold text-ink">
               Come back a little later
             </h2>
             <p className="mt-2 text-sm text-gray-600">
@@ -50,7 +50,7 @@ export function AgeGate() {
           </>
         ) : (
           <>
-            <h2 id="age-gate-title" className="mt-4 text-xl font-bold text-rose-950">
+            <h2 id="age-gate-title" className="mt-4 text-xl font-bold text-ink">
               Are you of legal drinking age?
             </h2>
             <p className="mt-2 text-sm text-gray-600">

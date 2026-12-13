@@ -4,6 +4,7 @@ import sips from "@/content/daily/sips.json"
 import glossary from "@/content/daily/glossary.json"
 import history from "@/content/daily/history.json"
 import themes from "@/content/daily/themes.json"
+import { hash } from "@/lib/shuffle"
 
 export type Sip = (typeof sips)[number]
 export type GlossaryTerm = (typeof glossary)[number]
@@ -13,16 +14,6 @@ export interface HistoryFact {
   title: string
   body: string
   onThisDay: boolean
-}
-
-function hash(input: string): number {
-  // FNV-1a: tiny, stable across runtimes
-  let h = 0x811c9dc5
-  for (let i = 0; i < input.length; i++) {
-    h ^= input.charCodeAt(i)
-    h = Math.imul(h, 0x01000193)
-  }
-  return h >>> 0
 }
 
 function pick<T>(list: T[], salt: string, day: string): T {

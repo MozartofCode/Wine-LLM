@@ -1,51 +1,29 @@
 import Link from "next/link"
+import { Glass, STYLE_COLORS } from "@/components/glass"
 import type { Wine } from "@/lib/types"
-import { getWineVisual } from "@/lib/wine-visual"
 import { shortWineTitle } from "@/lib/wine-format"
+import { getWineCategory } from "@/lib/wine-visual"
 
-function WineChip({ wine }: { wine: Wine }) {
-  const visual = getWineVisual(wine.variety)
-
-  return (
-    <Link
-      href={`/wine/${wine.id}`}
-      className="group/card flex w-64 shrink-0 flex-col gap-2 rounded-2xl border border-rose-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-1 hover:border-rose-300 hover:shadow-md"
-    >
-      <div className="flex items-center justify-between">
-        <span className={`flex h-9 w-9 items-center justify-center rounded-full text-lg ${visual.bg}`}>
-          {visual.emoji}
-        </span>
-        {wine.price != null && (
-          <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
-            ${Math.round(wine.price)}
-          </span>
-        )}
-      </div>
-      <h3
-        title={wine.title}
-        className="line-clamp-2 text-sm font-semibold text-rose-900 group-hover/card:text-rose-700"
-      >
-        {shortWineTitle(wine.title)}
-      </h3>
-      <p className="line-clamp-1 text-xs text-rose-600">
-        {[wine.variety, wine.country].filter(Boolean).join(" · ")}
-      </p>
-    </Link>
-  )
-}
-
+/** A row of small wine links. Scrolls sideways when it doesn't fit. */
 export function WineStrip({ wines }: { wines: Wine[] }) {
   if (wines.length === 0) return null
 
-  const loop = [...wines, ...wines]
-
   return (
-    <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-      <div className="flex w-max gap-4 animate-marquee group-hover:[animation-play-state:paused]">
-        {loop.map((wine, i) => (
-          <WineChip key={`${wine.id}-${i}`} wine={wine} />
-        ))}
-      </div>
-    </div>
+    <ul className="flex snap-x gap-3 overflow-x-auto pb-2">
+      {wines.map((wine) => (
+        <li key={wine.id} className="w-60 shrink-0 snap-start">
+          <Link href={`/wine/${wine.id}`} className="group flex h-full flex-col rounded-2xl border border-ink/10 bg-white p-4 hover:border-ink/40">
+            <span className="flex items-center justify-between">
+              <Glass color={STYLE_COLORS[getWineCategory(wine.variety)]} className="h-8 w-8" />
+              {wine.price != null && <span className="text-sm font-semibold text-ink">${Math.round(wine.price)}</span>}
+            </span>
+            <span title={wine.title} className="mt-3 line-clamp-2 text-sm font-semibold text-ink group-hover:underline">
+              {shortWineTitle(wine.title)}
+            </span>
+            <span className="mt-1 line-clamp-1 text-sm text-ink/65">{[wine.variety, wine.country].filter(Boolean).join(", ")}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }

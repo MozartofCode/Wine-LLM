@@ -74,10 +74,10 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
             <EyeOff className="h-4 w-4" />
           </span>
           <div>
-            <h2 className="text-lg font-bold leading-tight text-rose-950">
+            <h2 className="text-lg font-bold leading-tight text-ink">
               Blind Guess {puzzle.number != null && <span className="text-rose-500">#{puzzle.number}</span>}
             </h2>
-            <p className="text-xs text-rose-700/80">Name the grape from a real critic’s note.</p>
+            <p className="text-xs text-ink/70">Name the grape from a real critic’s note.</p>
           </div>
         </div>
         <div className="flex gap-1" aria-label={`${result.guesses.length} of ${MAX_GUESSES} guesses used`}>
@@ -89,7 +89,7 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
         </div>
       </div>
 
-      <blockquote className="rounded-2xl border border-rose-100 bg-amber-50/60 p-4 text-[15px] italic leading-relaxed text-rose-950 sm:p-5">
+      <blockquote className="rounded-2xl border border-rose-100 bg-amber-50/60 p-4 text-[15px] italic leading-relaxed text-ink sm:p-5">
         “{puzzle.note}”
       </blockquote>
 
@@ -97,10 +97,10 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {revealed.map((c) => (
             <div key={c.label} className="rounded-xl border border-amber-200 bg-white px-3 py-2">
-              <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-amber-700">
+              <p className="flex items-center gap-1 text-[11px] font-semibold text-amber-700">
                 <Lightbulb className="h-3 w-3" /> {c.label}
               </p>
-              <p className="mt-0.5 text-sm font-medium text-rose-950">{c.value}</p>
+              <p className="mt-0.5 text-sm font-medium text-ink">{c.value}</p>
             </div>
           ))}
         </div>
@@ -110,7 +110,7 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
         <div className="h-40 animate-pulse rounded-2xl bg-rose-50" />
       ) : result.done ? (
         <div
-          className={`rounded-2xl p-5 ${result.solved ? "bg-emerald-50 text-emerald-950" : "bg-rose-50 text-rose-950"}`}
+          className={`rounded-2xl p-5 ${result.solved ? "bg-emerald-50 text-emerald-950" : "bg-rose-50 text-ink"}`}
           aria-live="polite"
         >
           <p className="text-sm font-medium">
@@ -165,7 +165,7 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
                   className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition-all ${
                     used
                       ? "cursor-not-allowed border-rose-100 bg-rose-50 text-rose-300 line-through"
-                      : "border-rose-200 bg-white text-rose-800 hover:-translate-y-0.5 hover:border-rose-400 hover:bg-rose-50 hover:shadow-sm"
+                      : "border-rose-200 bg-white text-rose-800 hover:border-rose-400 hover:bg-rose-50 hover:shadow-sm"
                   }`}
                 >
                   {option}

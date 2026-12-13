@@ -1,8 +1,9 @@
 import Link from "next/link"
-import { BookA, ArrowRight } from "lucide-react"
 import { Nav } from "@/components/nav"
+import { ContinueLearning } from "@/components/learn/continue-learning"
 import { TrackProgressBar } from "@/components/learn/track-progress"
 import { TRACKS, lessonsFor, trackHref, trackStampIds } from "@/content/learn"
+import { GLOSSARY } from "@/lib/daily"
 
 export const metadata = {
   title: "Wine Academy | Pour Decisions",
@@ -10,53 +11,43 @@ export const metadata = {
 }
 
 function lessonCount(id: (typeof TRACKS)[number]["id"]): string {
-  if (id === "winemaking") return "Story + simulator"
-  if (id === "history") return "Interactive timeline"
+  if (id === "winemaking") return "story and simulator"
+  if (id === "history") return "interactive timeline"
   return `${lessonsFor(id).length} lessons`
 }
 
 export default function LearnPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <div className="min-h-screen">
       <Nav />
       <main className="container mx-auto max-w-5xl px-4 py-10 sm:py-14">
-        <p className="text-sm font-semibold text-rose-600">Wine Academy</p>
-        <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-rose-950 sm:text-4xl">Learn it. Taste it. Find it.</h1>
-        <p className="mt-2 max-w-2xl text-rose-800/80">
-          Short lessons, a quick check at the end, and a passport stamp for each one. Every lesson links to real wines to try
-          and places near you to try them.
+        <h1 className="text-4xl text-ink">The course</h1>
+        <p className="mb-6 mt-3 max-w-2xl text-lg leading-8 text-ink/75">
+          Five tracks of short lessons, each with a quick check at the end. Start at the top, or go straight to what you want to know.
         </p>
+        <ContinueLearning />
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
           {TRACKS.map((t) => (
-            <Link
-              key={t.id}
-              href={trackHref(t.id)}
-              className="group flex flex-col rounded-3xl border border-rose-100 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-rose-300 hover:shadow-md"
-            >
-              <span className="text-3xl" aria-hidden>
-                {t.emoji}
-              </span>
-              <h2 className="mt-3 text-xl font-bold text-rose-950 group-hover:text-rose-700">{t.title}</h2>
-              <p className="mt-1 text-sm text-gray-600">{t.tagline}</p>
-              <p className="mt-3 text-xs font-medium text-rose-500">{lessonCount(t.id)}</p>
-              <div className="mt-auto pt-4">
+            <li key={t.id}>
+              <Link href={trackHref(t.id)} className="group grid items-center gap-x-8 gap-y-3 py-6 sm:grid-cols-[1fr_12rem]">
+                <span>
+                  <span className="block font-display text-2xl text-ink group-hover:text-rose-700">{t.title}</span>
+                  <span className="mt-1 block text-ink/70">
+                    {t.tagline} <span className="whitespace-nowrap text-ink/60">({lessonCount(t.id)})</span>
+                  </span>
+                </span>
                 <TrackProgressBar stampIds={trackStampIds(t.id)} />
-              </div>
-            </Link>
+              </Link>
+            </li>
           ))}
-          <Link
-            href="/learn/glossary"
-            className="group flex flex-col rounded-3xl border border-dashed border-rose-200 bg-white/60 p-6 transition-all hover:-translate-y-1 hover:border-rose-300"
-          >
-            <BookA className="h-8 w-8 text-rose-700" />
-            <h2 className="mt-3 text-xl font-bold text-rose-950 group-hover:text-rose-700">Glossary</h2>
-            <p className="mt-1 text-sm text-gray-600">40 essential wine words, with pronunciation.</p>
-            <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-rose-700">
-              Browse <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
-        </div>
+          <li>
+            <Link href="/learn/glossary" className="group block py-6">
+              <span className="block font-display text-2xl text-ink group-hover:text-rose-700">Glossary</span>
+              <span className="mt-1 block text-ink/70">{GLOSSARY.length} essential wine words, with how to say them.</span>
+            </Link>
+          </li>
+        </ul>
       </main>
     </div>
   )

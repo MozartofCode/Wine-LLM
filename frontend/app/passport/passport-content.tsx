@@ -92,7 +92,7 @@ export function PassportContent() {
         ].map(({ icon: Icon, label, value, sub }) => (
           <div key={label} className="rounded-3xl border border-rose-100 bg-white p-4 shadow-sm">
             <Icon className="h-5 w-5 text-rose-700" />
-            <p className="mt-2 text-3xl font-extrabold text-rose-950">{value}</p>
+            <p className="mt-2 text-3xl font-extrabold text-ink">{value}</p>
             <p className="text-sm font-medium text-rose-900">{label}</p>
             <p className="text-xs text-rose-600">{sub}</p>
           </div>
@@ -100,7 +100,7 @@ export function PassportContent() {
       </section>
 
       <section className="mt-10" aria-labelledby="stamps-title">
-        <h2 id="stamps-title" className="text-xl font-bold text-rose-950">
+        <h2 id="stamps-title" className="text-xl font-bold text-ink">
           Academy stamps
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -112,10 +112,10 @@ export function PassportContent() {
               <Link
                 key={t.id}
                 href={trackHref(t.id)}
-                className={`rounded-3xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 ${complete ? "border-amber-300 bg-amber-50" : "border-rose-100 bg-white"}`}
+                className={`rounded-3xl border p-5 shadow-sm transition-all ${complete ? "border-amber-300 bg-amber-50" : "border-rose-100 bg-white"}`}
               >
                 <div className="flex items-center justify-between">
-                  <p className="font-bold text-rose-950">
+                  <p className="font-bold text-ink">
                     <span aria-hidden>{t.emoji}</span> {t.title}
                   </p>
                   <span className="text-xs font-semibold text-rose-600">
@@ -142,7 +142,7 @@ export function PassportContent() {
       </section>
 
       <section className="mt-10" aria-labelledby="tried-title">
-        <h2 id="tried-title" className="text-xl font-bold text-rose-950">
+        <h2 id="tried-title" className="text-xl font-bold text-ink">
           Wines you’ve tried
         </h2>
         {progress.tried.length === 0 ? (
@@ -166,7 +166,7 @@ export function PassportContent() {
               {[...progress.tried].reverse().slice(0, 30).map((t) => (
                 <li key={t.id}>
                   <Link href={`/wine/${t.id}`} className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-sm shadow-sm hover:bg-rose-50">
-                    <span className="truncate font-medium text-rose-950">{t.title}</span>
+                    <span className="truncate font-medium text-ink">{t.title}</span>
                     <span className="shrink-0 text-xs text-rose-600">{t.at}</span>
                   </Link>
                 </li>
@@ -178,13 +178,13 @@ export function PassportContent() {
 
       {Object.keys(progress.highScores).length > 0 && (
         <section className="mt-10" aria-labelledby="scores-title">
-          <h2 id="scores-title" className="text-xl font-bold text-rose-950">
+          <h2 id="scores-title" className="text-xl font-bold text-ink">
             High scores
           </h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-3">
             {Object.entries(progress.highScores).map(([game, score]) => (
               <li key={game} className="rounded-2xl bg-white p-4 shadow-sm">
-                <p className="text-2xl font-extrabold text-rose-950">{score}</p>
+                <p className="text-2xl font-extrabold text-ink">{score}</p>
                 <p className="text-sm text-rose-800">{GAME_LABELS[game] ?? game}</p>
               </li>
             ))}
@@ -193,7 +193,7 @@ export function PassportContent() {
       )}
 
       <section className="mt-10 rounded-3xl border border-rose-100 bg-white p-5 shadow-sm" aria-labelledby="move-title">
-        <h2 id="move-title" className="flex items-center gap-2 font-bold text-rose-950">
+        <h2 id="move-title" className="flex items-center gap-2 font-bold text-ink">
           <Smartphone className="h-4 w-4" /> Switching devices?
         </h2>
         <p className="mt-1 text-sm text-gray-600">

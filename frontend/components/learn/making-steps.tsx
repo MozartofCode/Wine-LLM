@@ -34,10 +34,10 @@ export function MakingSteps() {
       </div>
 
       <div className="mt-3 rounded-3xl border border-rose-100 bg-white p-6 shadow-sm sm:p-8" role="tabpanel" aria-live="polite">
-        <p className="text-xs font-semibold uppercase tracking-wide text-rose-500">
+        <p className="text-xs font-semibold text-rose-500">
           Step {index + 1} of {MAKING_STEPS.length} · {step.season}
         </p>
-        <h2 className="mt-1 text-2xl font-bold text-rose-950">
+        <h2 className="mt-1 text-2xl font-bold text-ink">
           <span aria-hidden>{step.emoji}</span> {step.title}
         </h2>
         <p className="mt-3 max-w-prose text-[17px] leading-8 text-gray-700">{step.body}</p>

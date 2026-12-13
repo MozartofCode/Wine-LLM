@@ -17,16 +17,16 @@ export default function WinemakingPage() {
   const t = getTrack("winemaking")!
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <div className="min-h-screen">
       <Nav />
       <main className="container mx-auto max-w-4xl px-4 py-10">
         <Link href="/learn" className="text-sm font-medium text-rose-600 hover:text-rose-800">
-          ← Wine Academy
+          ← The course
         </Link>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-rose-950 sm:text-4xl">
-          <span aria-hidden>{t.emoji}</span> {t.title}
+        <h1 className="mt-2 text-4xl text-ink">
+          {t.title}
         </h1>
-        <p className="mt-1 max-w-2xl text-rose-800/80">
+        <p className="mt-1 max-w-2xl text-ink/70">
           Six steps from vine to bottle. At each one, the winemaker makes a choice that changes how the wine tastes.
         </p>
         <div className="mt-4 max-w-sm">

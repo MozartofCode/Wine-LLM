@@ -32,7 +32,7 @@ function Picker<T extends Choice>({
 }) {
   return (
     <fieldset>
-      <legend className="text-sm font-semibold text-rose-950">{label}</legend>
+      <legend className="text-sm font-semibold text-ink">{label}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {options.map((o) => (
           <button
@@ -123,10 +123,10 @@ export function WineSimulator() {
           <FlaskConical className="h-5 w-5" />
         </span>
         <div>
-          <h2 id="sim-title" className="text-xl font-bold text-rose-950">
+          <h2 id="sim-title" className="text-xl font-bold text-ink">
             Make your own wine
           </h2>
-          <p className="text-sm text-rose-800/80">Make the winemaker’s choices, then meet the real wine closest to yours.</p>
+          <p className="text-sm text-ink/70">Make the winemaker’s choices, then meet the real wine closest to yours.</p>
         </div>
       </div>
 
@@ -160,8 +160,8 @@ export function WineSimulator() {
         )}
         {match && (
           <div className="w-full rounded-2xl border border-emerald-200 bg-emerald-50 p-4" aria-live="polite">
-            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Your wine tastes like</p>
-            <Link href={`/wine/${match.id}`} className="mt-1 block text-lg font-bold text-rose-950 hover:text-rose-700">
+            <p className="text-xs font-semibold text-emerald-700">Your wine tastes like</p>
+            <Link href={`/wine/${match.id}`} className="mt-1 block text-lg font-bold text-ink hover:text-rose-700">
               {shortWineTitle(match.title)}
             </Link>
             <p className="text-sm text-rose-800">

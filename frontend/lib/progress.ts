@@ -1,5 +1,7 @@
 "use client"
 
+import { cleanCards, review, type CardState, type Grade } from "@/lib/study/srs"
+
 // Everything a visitor "owns" lives in their browser — there are no accounts.
 // Every read/write is wrapped so private windows or blocked storage just
 // fall back to a fresh, in-memory state instead of crashing the page.
@@ -20,6 +22,8 @@ export interface Progress {
   stamps: string[]
   highScores: Record<string, number>
   tried: TriedWine[]
+  /** Spaced-repetition state per study card, see lib/study. */
+  cards: Record<string, CardState>
 }
 
 export interface TriedWine {
@@ -38,6 +42,17 @@ const EMPTY: Progress = {
   stamps: [],
   highScores: {},
   tried: [],
+  cards: {},
+}
+
+/** Fills gaps from older versions. */
+function withDefaults(parsed: Partial<Progress>): Progress {
+  return {
+    ...structuredClone(EMPTY),
+    ...parsed,
+    streak: { ...EMPTY.streak, ...parsed.streak },
+    cards: cleanCards(parsed.cards),
+  }
 }
 
 let memory: Progress = structuredClone(EMPTY)
@@ -59,8 +74,7 @@ export function loadProgress(): Progress {
   try {
     const raw = window.localStorage.getItem(KEY)
     if (!raw) return memory
-    const parsed = JSON.parse(raw)
-    memory = { ...structuredClone(EMPTY), ...parsed, streak: { ...EMPTY.streak, ...parsed.streak } }
+    memory = withDefaults(JSON.parse(raw))
   } catch {
     // storage unavailable or corrupted — keep the in-memory copy
   }
@@ -112,6 +126,11 @@ export function addStamp(id: string) {
   updateProgress((p) => (p.stamps.includes(id) ? p : { ...p, stamps: [...p.stamps, id] }))
 }
 
+/** Record one answer to a study card, from a review or a lesson quiz. */
+export function reviewCard(id: string, grade: Grade) {
+  updateProgress((p) => ({ ...p, cards: { ...p.cards, [id]: review(p.cards[id], grade, localDayKey()) } }))
+}
+
 export function recordHighScore(game: string, score: number): boolean {
   let isNew = false
   updateProgress((p) => {
@@ -146,7 +165,7 @@ export function importProgressCode(code: string): boolean {
     const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0))
     const parsed = JSON.parse(new TextDecoder().decode(bytes))
     if (typeof parsed !== "object" || parsed == null || !("streak" in parsed)) return false
-    save({ ...structuredClone(EMPTY), ...parsed, streak: { ...EMPTY.streak, ...parsed.streak } })
+    save(withDefaults(parsed))
     return true
   } catch {
     return false

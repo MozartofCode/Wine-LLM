@@ -27,7 +27,7 @@ export function WineDetailContent({ wine, similar }: WineDetailContentProps) {
       <div className="rounded-lg border border-rose-200 bg-white p-6 shadow-sm">
         <div className="flex flex-col-reverse gap-6 sm:flex-row">
           <div className="flex-1">
-            <h1 className="text-2xl font-bold text-rose-900">{wine.title}</h1>
+            <h1 className="text-3xl text-ink">{wine.title}</h1>
 
             <p className="text-rose-700 mt-2">
               {wine.variety || "Wine"}

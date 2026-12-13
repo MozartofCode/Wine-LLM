@@ -138,12 +138,12 @@ export function ExploreContent() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50">
+    <div className="min-h-screen">
       <Nav />
 
       <main className="container mx-auto px-4 py-8 max-w-6xl">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-rose-900">Find Your Favorite Wine</h1>
+          <h1 className="text-3xl text-ink">Find Your Favorite Wine</h1>
           <p className="text-rose-700 mt-1">Browse and filter {total.toLocaleString()} wines</p>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-3 p-4 bg-white rounded-lg border border-rose-200 shadow-sm">
