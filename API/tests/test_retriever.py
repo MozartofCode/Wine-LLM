@@ -69,3 +69,26 @@ def test_failed_meaning_search_falls_back_to_words(monkeypatch, outcome):
     monkeypatch.setattr(retriever, "_match", match)
     monkeypatch.setattr(retriever, "_match_by_words", lambda search: [wine(7)])
     assert [w["id"] for w in retriever.run_searches([Search(text="barolo", country="Italy")])] == [7]
+
+
+def test_unwanted_wines_are_dropped():
+    wines = [wine(1, province="Champagne", variety="Champagne Blend"), wine(2, variety="Glera"), wine(3, variety="Merlot")]
+    search = Search("x", avoid=frozenset({"champagne", "style:red"}))
+    assert [w["id"] for w in rank_candidates(search, wines, 6)] == [2]
+
+
+def test_a_follow_up_can_ask_for_what_was_unwanted_before():
+    [search], _ = plan_chat_searches("What about a Chardonnay?", ["A white, but not Chardonnay or Riesling"], [])
+    assert (search.varieties, search.avoid) == (["Chardonnay"], {"Riesling"})
+
+
+def test_grapes_the_notes_connect_with_a_word_come_first(monkeypatch):
+    monkeypatch.setattr(retriever, "_GRAPE_COUNTS", {"Merlot": 5000, "Zinfandel": 1000, "Furmint": 10})
+    hits = [wine(i, variety="Merlot") for i in range(10)] + [wine(i, variety="Zinfandel") for i in range(10)] + [wine(99, variety="Furmint")]
+    suits = retriever._typical_grapes(["ribs"], {"ribs": 1.0}, [hits])
+    assert suits["Zinfandel"] == 1.0 and suits["Merlot"] < 0.6 and suits["Furmint"] < 0.6
+
+
+@pytest.mark.parametrize("note, is_fish", [("A pale salmon-colored rosé", False), ("Salmon pink, with strawberry", False), ("Pair with grilled salmon.", True)])
+def test_salmon_the_colour_is_not_the_fish(note, is_fish):
+    assert ("salmon" in retriever._note_text({"description": note})) == is_fish

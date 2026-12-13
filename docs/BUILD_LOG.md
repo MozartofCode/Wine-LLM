@@ -133,3 +133,25 @@ Each one has its own title, description, address tag and structured data, and is
 **Left out.** A shared Redis store for limits. One process is enough for a launch, and it would be one more service to run.
 
 **Not deployed.** What was not tested is listed at the end of DEPLOY.md.
+
+# Phase 6: search quality
+
+Done last, because it was planned for after OpenAI credits. It was run on the word search instead, with no AI calls.
+
+**Built.** 40 questions with expected answers, a scoring script, and [RAG_EVAL.md](RAG_EVAL.md). Wines that fit went from 73% to 95%.
+
+**Changed in the search:**
+
+- More ways to name a price. "Don't want to spend more than $50" used to mean *at least* $50.
+- "Not Chardonnay", "isn't Champagne" and "I don't like red wine" now work.
+- Asking for a red looks only among reds.
+- Grapes that reviewers connect with a food come first.
+- "Salmon" as a color no longer counts as fish.
+
+**Tried and dropped.** At most three wines of one grape per answer: it lowered the score.
+
+**Also fixed.** Malformed requests got a "server error". They now get a clear refusal.
+
+**Not done.** Anything that needs OpenAI. The list is at the end of RAG_EVAL.md.
+
+**Whole-app check, 13 December 2026.** 34 addresses opened at phone width with the live database: none scrolled sideways and no button lacked a name. Two pages had no main heading, now fixed. Chat was tested with a stand-in answer, so no AI was called. A lesson quiz was clicked through, and the review cards, Grape Match, Explorer and a wine page were looked at on screen.

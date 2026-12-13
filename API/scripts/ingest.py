@@ -33,8 +33,9 @@ def load_and_clean(csv_path: str) -> pd.DataFrame:
 def write_vocab(df: pd.DataFrame) -> None:
     varieties = sorted(v for v in df["variety"].dropna().unique())
     countries = sorted(v for v in df["country"].dropna().unique())
+    counts = {v: int(n) for v, n in df["variety"].value_counts().items()}
     with open(VOCAB_PATH, "w") as f:
-        json.dump({"varieties": varieties, "countries": countries}, f, indent=2)
+        json.dump({"varieties": varieties, "countries": countries, "grape_counts": counts}, f, indent=2)
     print(f"Wrote {len(varieties)} varieties and {len(countries)} countries to {VOCAB_PATH}")
 
 

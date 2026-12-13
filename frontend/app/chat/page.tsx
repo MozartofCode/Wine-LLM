@@ -13,6 +13,7 @@ export default function ChatPage() {
       <Nav />
 
       <main className="min-h-0 flex-1">
+        <h1 className="sr-only">Ask the sommelier</h1>
         <Suspense fallback={null}>
           <Chat />
         </Suspense>

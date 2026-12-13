@@ -34,13 +34,14 @@ Measured on a laptop against the live cloud database, with simulated visitors. T
 
 | | Before | After | Details |
 |---|---|---|---|
+| Recommended wines that fit the question | 73% | 95% | [Search quality](docs/RAG_EVAL.md) |
 | Failed requests, 25 visitors at once | 16 of 388 | 0 of 487 | [Load test](docs/LOAD_TEST.md) |
 | Failed requests, 50 visitors at once | 54 of 611 | 2 of 806 | [Load test](docs/LOAD_TEST.md) |
 | Country and price filter, one visitor, slow end (p95) | 2,056 ms | 134 ms | [Performance](docs/PERFORMANCE.md) |
 | Chat's wine lookups, run at the same time, typical (p50) | 233 ms | 148 ms | [Performance](docs/PERFORMANCE.md) |
 
 - **Still slow:** with 50 visitors at once, wine pages take about 8 seconds.
-- **Quality of the recommendations:** TODO, the evaluation has not been done yet.
+- **How quality was scored:** 40 hand-written questions, using the word search. That is a small test. Meaning-based search is not measured yet.
 
 ## What's in it
 
@@ -102,7 +103,7 @@ cd frontend && npm test && npm run typecheck && npm run lint
 ## Documents
 
 - [System design](docs/SYSTEM_DESIGN.md): how it works and why
-- [Baseline](docs/BASELINE.md), [performance fixes](docs/PERFORMANCE.md) and [load test](docs/LOAD_TEST.md): what was measured
+- [Baseline](docs/BASELINE.md), [performance fixes](docs/PERFORMANCE.md), [load test](docs/LOAD_TEST.md) and [search quality](docs/RAG_EVAL.md): what was measured
 - [Deployment guide](docs/DEPLOY.md): how to put it online, what it costs, and what is left to decide
 - [Metrics](docs/METRICS.md): how we will know whether it helps people
 - [Product audit](docs/PRODUCT_AUDIT.md) and [build log](docs/BUILD_LOG.md): what was built, left out, and why

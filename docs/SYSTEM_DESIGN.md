@@ -28,8 +28,8 @@ flowchart TB
 ### What happens when someone asks the sommelier
 
 1. **Check.** Only user and assistant text gets through. Questions stop at 600 characters and only the last 8 earlier messages are used. Each visitor gets 10 messages a minute and 100 a day, and everyone together shares 1,000 AI requests a day.
-2. **Understand.** Plain code, not a model, reads the grape, country, place, style and price. "A Rioja and a Chablis" becomes two searches. "Something cheaper" keeps the earlier request. "What is tannin?" skips the wine search.
-3. **Find.** OpenAI turns the question into 256 numbers, and the database finds wines whose notes are closest in meaning and fit the filters. If OpenAI is unavailable, the app looks for the question's own words in the notes instead.
+2. **Understand.** Plain code, not a model, reads the grape, country, place, style and price. "A Rioja and a Chablis" becomes two searches. "Something cheaper" keeps the earlier request. "Not Chardonnay" leaves it out. "What is tannin?" skips the wine search.
+3. **Find.** OpenAI turns the question into 256 numbers, and the database finds wines whose notes are closest in meaning and fit the filters. If OpenAI is unavailable, the app looks for the question's own words in the notes instead. It also prefers grapes that reviewers often mention with those words, such as Zinfandel with ribs.
 4. **Write.** Groq gets up to 6 wines and the instruction to recommend only from them, or to say that nothing fits.
 5. **Show.** The page shows cards for the wines the answer names.
 
@@ -95,6 +95,14 @@ flowchart TB
 
 **Fix:** match whole words, and rebuild the reader with tests.
 
+### 6. "Salmon" found rosé
+
+**Seen:** asking for a wine with salmon returned six rosés.
+
+**Cause:** about half of the 383 notes that say "salmon" describe a color.
+
+**Fix:** ignore the word when it means the color. The question now returns Pinot Noir.
+
 ## What was measured
 
 | Question | Result | Details |
@@ -104,7 +112,7 @@ flowchart TB
 | Country and price filter | Slow end (p95) from 2,056 to 134 ms | [Performance](PERFORMANCE.md) |
 | How long does a chat answer take? | 1.7 s typical, 3.8 s at the slow end, measured before the speed fixes and with word search | [Baseline](BASELINE.md) |
 | What does chat cost? | About $0.51 per 1,000 messages on Groq's paid prices, without embeddings | [Baseline](BASELINE.md) |
-| Are the recommended wines good? | **TODO:** not measured yet (Phase 6) | |
+| Do the recommended wines fit the question? | 95% do, up from 73%, over 40 hand-written questions with word search | [Search quality](RAG_EVAL.md) |
 
 ## Growing 10 and 100 times
 
@@ -133,7 +141,7 @@ The catalogue is small and read-only, which makes this easier than it sounds.
 ## Limitations
 
 - **No real users yet.** The load test guesses how people click. Its short lists of searches repeat more than real ones might.
-- **Recommendation quality is unmeasured**, and meaning-based search is switched off until OpenAI has credits.
+- **Recommendation quality rests on a small test** of 40 questions by one author. Meaning-based search is unmeasured, and off until OpenAI has credits.
 - **The data is from 2017.** Prices and vintages are out of date. The site says so.
 - **The dataset's licence is unresolved.** Copies of it are listed as CC BY-NC-SA 4.0, which means non-commercial use, with credit. This needs a decision before any ads, affiliate links or paid features.
 - **Nobody qualified in wine has reviewed the lessons.**

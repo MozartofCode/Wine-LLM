@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -26,6 +27,9 @@ PUBLIC_COLUMNS = (
     "id,title,variety,country,province,region_1,region_2,winery,"
     "designation,points,price,description,taster_name"
 )
+_GRAPE_COUNTS = VOCAB["grape_counts"]
+
+
 def get_filter_options() -> dict:
     return {"varieties": VOCAB["varieties"], "countries": VOCAB["countries"]}
 
@@ -78,6 +82,16 @@ def wine_style(wine: dict) -> str:
     return "unknown"
 
 
+_SPARKLING_GRAPES = {"sparkling blend", "champagne blend", "glera", "prosecco", "portuguese sparkling"}
+_SWEET_GRAPES = {"port", "tokaji", "moscato", "pedro ximenez"}
+_GRAPES_OF = {
+    style: [v for v in VOCAB["varieties"] if normalise(v) in grapes or (style == "rose" and _ROSE_RE.search(normalise(v)))]
+    for style, grapes in (
+        ("red", _RED), ("white", _WHITE), ("sparkling", _SPARKLING_GRAPES), ("sweet", _SWEET_GRAPES), ("rose", set())
+    )
+}
+
+
 def _in_place(wine: dict, place: str) -> bool:
     where = " | ".join(str(wine.get(k) or "") for k in ("province", "region_1", "region_2", "designation", "title"))
     return re.search(rf"(?<!\w){re.escape(place)}(?!\w)", normalise(where)) is not None
@@ -94,12 +108,17 @@ def _price_ok(wine: dict, search: Search) -> bool:
     )
 
 
+def _unwanted(wine: dict, search: Search) -> bool:
+    labels = (wine.get("variety"), wine.get("country"), f"style:{wine_style(wine)}")
+    return any(a in labels or _in_place(wine, a) for a in search.avoid)
+
+
 def rank_candidates(search: Search, candidates: list[dict], limit: int, exclude: frozenset[int] = frozenset()) -> list[dict]:
     """Keep the closest wines that fit. Price is a hard limit; place and style
     are only relaxed when fewer than two wines match them."""
     unique = {w["id"]: w for w in sorted(candidates, key=lambda w: w["distance"], reverse=True)}
     pool = sorted(
-        (w for w in unique.values() if w["id"] not in exclude and _price_ok(w, search)),
+        (w for w in unique.values() if w["id"] not in exclude and _price_ok(w, search) and not _unwanted(w, search)),
         key=lambda w: w["distance"],
     )
 
@@ -134,14 +153,44 @@ def _match(embedding: list[float], search: Search, variety: str | None, count: i
     return response.data or []
 
 
+# Half the notes that say "salmon" describe the colour of a rosé, not the fish.
+_SALMON_COLOUR_RE = re.compile(
+    r"\b(?:pale|light|pink|deep|pretty|attractive)[ ,-]+salmon\b|"
+    r"\bsalmon[ -](?:pink|colou?r(?:ed)?|hued?|in (?:colou?r|hue)|shade|tinge[sd]?|tint(?:ed)?|peach|orange|copper|gr[ea]y)"
+)
+
+
+def _note_text(wine: dict) -> str:
+    return _SALMON_COLOUR_RE.sub(" ", normalise(wine["description"]))
+
+
+def _typical_grapes(words: list[str], weight: dict[str, float], per_word: list[list[dict]]) -> dict[str, float]:
+    """Which grapes do reviewers connect with these words? A grape that turns up in
+    notes about steak far more often than chance is a better answer to "steak" than
+    the one odd wine that happens to mention it. Adds at most one word's weight."""
+    total = sum(_GRAPE_COUNTS.values())
+    suits: dict[str, float] = {}
+    for word, wines in zip(words, per_word):
+        seen = Counter(w["variety"] for w in wines)
+        # The + 3 keeps a rare grape with one mention from looking special.
+        lift = {v: n / (_GRAPE_COUNTS.get(v, 0) / total * len(wines) + 3) for v, n in seen.items()}
+        top = max(lift.values(), default=0)
+        for v, x in lift.items():
+            suits[v] = suits.get(v, 0.0) + weight[word] * x / top
+    return suits
+
+
 def _match_by_words(search: Search) -> list[dict]:
     """Used when embeddings are unavailable: look for the question's own words
     in the tasting notes. Weaker than meaning-based search, better than an error."""
     client = get_supabase_client()
+    # A place has few enough wines to sort out later, and grapes alone would miss
+    # some there: a sparkling Chardonnay from Champagne is labelled Chardonnay.
+    grapes = search.varieties or (_GRAPES_OF[search.style] if search.style and not search.place else [])
 
     def fetch(query, by_score: bool = True) -> list[dict]:
-        if search.varieties:
-            query = query.in_("variety", search.varieties)
+        if grapes:
+            query = query.in_("variety", grapes)
         if search.country:
             query = query.eq("country", search.country)
         if search.price_min is not None:
@@ -165,15 +214,20 @@ def _match_by_words(search: Search) -> list[dict]:
         per_word = at_once(
             lambda word: fetch(client.rpc("wines_described", {"q": word}).select(PUBLIC_COLUMNS), by_score=False), asked
         )
+        if "salmon" in asked:
+            i = asked.index("salmon")
+            per_word[i] = [w for w in per_word[i] if "salmon" in _note_text(w)]
         for word, found in zip(asked, per_word):
             rows.update({w["id"]: w for w in found})
             weight[word] = 1 / len(found) if found else 0.0  # "sushi" says more than "fresh"
     if len(rows) < TOP_K:
         rows.update({w["id"]: w for w in fetch(client.table("wines").select(PUBLIC_COLUMNS))})
 
+    suits = {} if search.place or search.varieties else _typical_grapes(words, weight, per_word)
+
     def relevance(wine: dict) -> float:
-        note = normalise(wine["description"])
-        return sum(weight[w] for w in words if w in note)
+        note = _note_text(wine)
+        return sum(weight[w] for w in words if w in note) + suits.get(wine["variety"], 0.0)
 
     ranked = sorted(rows.values(), key=lambda w: (-relevance(w), -(w["points"] or 0), w["id"]))
     return [{**w, "distance": float(i)} for i, w in enumerate(ranked)]
@@ -214,7 +268,7 @@ def run_searches(searches: list[Search], top_k: int = TOP_K, exclude: frozenset[
     per_search = max(2, -(-top_k // len(searches)))
 
     def best(search: Search, embedding: list[float] | None) -> list[dict]:
-        picky = bool(search.place or search.style or search.price_min is not None or exclude)
+        picky = bool(search.place or search.style or search.price_min is not None or search.avoid or exclude)
         candidates = _find(search, embedding, CANDIDATES if picky else per_search)
         return rank_candidates(search, candidates, per_search, exclude)
 
@@ -259,6 +313,7 @@ def plan_chat_searches(
             style=new.style or (None if new.varieties else base.style),
             price_min=new.price_min if new.price_min is not None else base.price_min,
             price_max=new.price_max if new.price_max is not None else base.price_max,
+            avoid=(base.avoid | new.avoid) - {*new.varieties, new.country, new.place, f"style:{new.style}"},
         )
         if new.country:
             s = replace(s, country=new.country, place=new.place, text=f"{s.text}, {query}")

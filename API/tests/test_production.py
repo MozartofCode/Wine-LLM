@@ -63,3 +63,14 @@ def test_address_search_gives_up_instead_of_queueing(client, monkeypatch):
 
     monkeypatch.setattr(nominatim, "_lock", Busy())
     assert client.get("/api/geocode?q=nowhere-yet").status_code == 503
+
+
+@pytest.mark.parametrize("path", ["/api/simulate", "/api/communities", "/api/chat"])
+@pytest.mark.parametrize("body", ["[1]", "not json", ""])
+def test_malformed_bodies_are_refused_politely(client, path, body):
+    assert client.post(path, data=body, content_type="application/json").status_code == 400
+
+
+def test_a_strange_page_number_shows_the_first_page(client, monkeypatch):
+    monkeypatch.setattr(api, "list_wines", lambda **asked: {"page": asked["page"]})
+    assert client.get("/api/wines?page=abc").json == {"page": 1}

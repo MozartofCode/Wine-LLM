@@ -38,7 +38,10 @@ def test_same_grape_under_two_names():
     [("red under $20", (None, 20)), ("merlot up to $30", (None, 30)), ("between $20 and $40", (20, 40)),
      ("budget around $20-50", (20, 50)), ("$50 or more", (50, None)), ("over $100", (100, None)),
      ("around $40", (30, 50)), ("aging for 5 to 10 years", (None, None)), ("a red for 6 people", (None, None)),
-     ("the 2015 vintage", (None, None)), ("a good value red", (None, 25))],
+     ("the 2015 vintage", (None, None)), ("a good value red", (None, 25)),
+     ("20 dollars or less", (None, 20)), ("$18 max", (None, 18)), ("sub-$25 Rioja", (None, 25)),
+     ("I don't want to spend more than $50", (None, 50)), ("not over 40 bucks", (None, 40)),
+     ("more than $50", (50, None)), ("I have 40 dollars", (30, 50)), ("I'm not sure, more than $50", (50, None))],
 )
 def test_price(query, expected):
     assert extract_price(query)[:2] == expected
@@ -84,3 +87,23 @@ def test_follow_ups():
 
 def test_note_words_drops_filler_and_places():
     assert note_words(one("What Italian wine pairs well with fresh sushi?")) == ["fresh", "sushi"]
+
+
+@pytest.mark.parametrize(
+    "query, avoid, varieties, style",
+    [("A white wine, but not Chardonnay", {"Chardonnay"}, [], "white"),
+     ("Something sparkling that isn't Champagne", {"champagne"}, [], "sparkling"),
+     ("A Malbec, but not from Argentina", {"Argentina"}, ["Malbec"], None),
+     ("A red but not Merlot or Malbec", {"Merlot", "Malbec"}, [], "red"),
+     ("a red that isn't from the US or France", {"US", "France"}, [], "red"),
+     ("I don't like red wine, what else goes with salmon?", {"style:red"}, [], None),
+     ("Why not a Riesling?", set(), ["Riesling"], None),
+     ("A Chardonnay with no oak", set(), ["Chardonnay"], None)],
+)
+def test_what_the_visitor_does_not_want(query, avoid, varieties, style):
+    s = one(query)
+    assert (set(s.avoid), s.varieties, s.style) == (avoid, varieties, style)
+
+
+def test_everyday_words_do_not_pick_the_wine():
+    assert note_words(one("We're having roast chicken on Sunday")) == ["roast", "chicken"]

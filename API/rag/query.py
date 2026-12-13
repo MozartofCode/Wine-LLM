@@ -32,6 +32,7 @@ class Search:
     style: Optional[str] = None  # red | white | rose | sparkling | sweet
     price_min: Optional[float] = None
     price_max: Optional[float] = None
+    avoid: frozenset[str] = frozenset()  # grapes, countries, places and "style:red" the visitor does not want
 
 
 def normalise(text: str) -> str:
@@ -140,11 +141,16 @@ _N = r"\$?\s?(\d{1,4}(?:\.\d{1,2})?)(?!\d|\s?%|\s?(?:years?|bottles?|people|gues
 _PRICE_RULES = [
     ("range", re.compile(r"\b(?:between|from)\s+" + _N + r"\s*(?:and|to|-|–)\s*" + _N + r"(?:\s*(?:dollars|bucks))?", re.I)),
     ("range", re.compile(r"(?:around\s+)?\$\s?(\d{1,4})\s*(?:to|-|–)\s*\$?\s?(\d{1,4})\b", re.I)),
+    # Before "more than", which on its own means the opposite.
+    ("max", re.compile(r"(?:\b(?:no|not|never)|n't)\b[^.,;?!$\d]{0,30}?\b(?:more than|over|above)\s+" + _N + r"(?:\s*(?:dollars|bucks))?", re.I)),
+    ("max", re.compile(r"\bsub[- ]?\$\s?(\d{1,4})\b", re.I)),
+    ("max", re.compile(r"(?:\$\s?(\d{1,4})|\b(\d{1,4})\s*(?:dollars|bucks))\s+(?:or (?:less|under|below)|and under|max(?:imum)?|tops)\b", re.I)),
     ("max", re.compile(r"\b(?:under|below|less than|up to|at most|no more than|max(?:imum)?(?: of)?|within|cheaper than)\s+" + _N + r"(?:\s*(?:dollars|bucks))?", re.I)),
     ("min", re.compile(r"\b(?:over|above|more than|at least|from)\s+\$\s?(\d{1,4})\b", re.I)),
     ("min", re.compile(r"\$\s?(\d{1,4})\s*(?:\+|or more|and up)", re.I)),
     ("about", re.compile(r"\b(?:around|about|roughly|approximately|near)\s+\$\s?(\d{1,4})\b", re.I)),
     ("about", re.compile(r"(?:^|\s)\$\s?(\d{1,4})\b(?:\s+(?:bottle|budget|wine))?", re.I)),
+    ("about", re.compile(r"\b(\d{1,4})\s*(?:dollars|bucks)\b", re.I)),
 ]
 
 
@@ -160,7 +166,7 @@ def extract_price(query: str) -> tuple[Optional[float], Optional[float], str]:
         if not m:
             continue
         rest = (query[: m.start()] + " " + query[m.end():]).strip()
-        a = float(m.group(1))
+        a = float(next(g for g in m.groups() if g))
         if kind == "range":
             b = float(m.group(2))
             return min(a, b), max(a, b), rest
@@ -179,12 +185,36 @@ def extract_price(query: str) -> tuple[Optional[float], Optional[float], str]:
 _SPLIT_RE = re.compile(r"(\s+and\s+|\s+or\s+|\s+vs\.?\s+|\s+versus\s+|[,;.?!]\s+|\s+plus\s+|\s+with\s+)", re.I)
 
 
+# "not Chardonnay", "isn't Champagne", "anything but Merlot", "I don't like Malbec"
+_AVOID_RE = re.compile(
+    r"(?:(?<!why )\bnot|(?<!why do)n't|\bexcept(?: for)?|\bother than|\banything but|\bno|\bwithout|\bavoid|\bhate)\s+"
+    r"(?:(?:a|an|any|the|from|in|like|want|really|another|more)\s+){0,3}$"
+)
+
+
+def _matchable(text: str) -> str:
+    return normalise(_US_RE.sub("united states", text))
+
+
+def _ends_unwanted(text: str) -> bool:
+    """"a red but not Merlot": a following "or Malbec" is unwanted too."""
+    clean = _matchable(text).rstrip()
+    last = max(_ENTITY_RE.finditer(clean), key=lambda m: m.end(), default=None)
+    return bool(last) and last.end() == len(clean) and bool(_AVOID_RE.search(clean[: last.start()]))
+
+
 def _read_clause(text: str) -> Search:
     s = Search(text=text.strip())
-    clean = normalise(text)
+    clean = _matchable(text)
     for m in _ENTITY_RE.finditer(clean):
         term = m.group(1)
-        if term in _VARIETY_TERMS:
+        if _AVOID_RE.search(clean[: m.start()]):
+            if term in _VARIETY_TERMS:
+                name = _VARIETY_TERMS[term]
+                s.avoid |= frozenset(_SAME_GRAPE.get(name, [name]))
+            else:
+                s.avoid |= {_PLACE_TERMS[term][0] if term in _PLACE_TERMS else _COUNTRY_TERMS[term]}
+        elif term in _VARIETY_TERMS:
             for v in _SAME_GRAPE.get(_VARIETY_TERMS[term], [_VARIETY_TERMS[term]]):
                 if v not in s.varieties:
                     s.varieties.append(v)
@@ -193,11 +223,12 @@ def _read_clause(text: str) -> Search:
                 s.place, s.country = _PLACE_TERMS[term]
         elif s.country is None:
             s.country = _COUNTRY_TERMS[term]
-    if s.country is None and _US_RE.search(text):
-        s.country = "US"
     accented = text.lower()
     for style, pattern in _STYLE_RES:
-        if pattern.search(accented) or pattern.search(clean):
+        m = pattern.search(accented) or pattern.search(clean)
+        if m and _AVOID_RE.search(normalise(m.string[: m.start()])):
+            s.avoid |= {f"style:{style}"}
+        elif m:
             s.style = style
             break
     return s
@@ -215,6 +246,7 @@ def _merge(a: Search, joiner: str, b: Search) -> Search:
         country=a.country or b.country,
         place=a.place or b.place,
         style=a.style or b.style,
+        avoid=a.avoid | b.avoid,
     )
 
 
@@ -243,8 +275,10 @@ def parse_searches(query: str) -> list[Search]:
 
     found: list[Search] = []
     joiners: list[str] = []
-    for joiner, text in clauses:
+    for i, (joiner, text) in enumerate(clauses):
         clause = _read_clause(text)
+        if joiner.strip().lower() == "or" and _ends_unwanted(clauses[i - 1][1]):
+            clause = replace(_read_clause(f"not {text}"), text=text.strip())  # "not Merlot or Malbec"
         if found and not _conflicts(found[-1], clause, joiner):
             found[-1] = _merge(found[-1], joiner, clause)
         else:
@@ -270,7 +304,9 @@ _FILLER = set(
     its just know like looking love make me meal my need nice night of on one open or our pair pairing pairs please
     recommend red reds rose serve should show so some something sparkling special suggest sweet tell than that the
     them there these they this to try two under up us value very want we well what which white whites who why will
-    wine wines with would year you your around over between budget dish dollars good value affordable cheap tend flavors less more""".split()
+    wine wines with would year you your around over between budget dish dollars good value affordable cheap tend flavors less more
+    monday tuesday wednesday thursday friday saturday sunday tonight today tomorrow weekend evening lunch having making
+    cooking eating homemade party friends family guests also ones maybe really say thanks hi hello isn don doesn""".split()
 )
 
 

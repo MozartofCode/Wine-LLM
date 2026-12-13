@@ -1,0 +1,2650 @@
+{
+ "label": "first-version",
+ "search": "words",
+ "filters": "first-version",
+ "top_k": 6,
+ "retries": 0,
+ "all": {
+  "questions": 40,
+  "fitting_share": 0.4,
+  "hit": 23,
+  "perfect": 6,
+  "wines_per_answer": 6.0
+ },
+ "tune": {
+  "questions": 20,
+  "fitting_share": 0.417,
+  "hit": 10,
+  "perfect": 4,
+  "wines_per_answer": 6.0
+ },
+ "check": {
+  "questions": 20,
+  "fitting_share": 0.383,
+  "hit": 13,
+  "perfect": 2,
+  "wines_per_answer": 6.0
+ },
+ "groups": {
+  "budget": {
+   "questions": 10,
+   "fitting_share": 0.383,
+   "hit": 5,
+   "perfect": 3,
+   "wines_per_answer": 6.0
+  },
+  "follow-up": {
+   "questions": 4,
+   "fitting_share": 0.333,
+   "hit": 2,
+   "perfect": 0,
+   "wines_per_answer": 6.0
+  },
+  "pairing": {
+   "questions": 8,
+   "fitting_share": 0.312,
+   "hit": 7,
+   "perfect": 0,
+   "wines_per_answer": 6.0
+  },
+  "region": {
+   "questions": 10,
+   "fitting_share": 0.4,
+   "hit": 3,
+   "perfect": 2,
+   "wines_per_answer": 6.0
+  },
+  "style": {
+   "questions": 8,
+   "fitting_share": 0.542,
+   "hit": 6,
+   "perfect": 1,
+   "wines_per_answer": 6.0
+  }
+ },
+ "results": [
+  {
+   "id": 1,
+   "group": "region",
+   "set": "tune",
+   "question": "I'd love to try a Sancerre",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 320,
+     "title": "Chambers Rosewood Vineyards NV Rare Muscat (Rutherglen)",
+     "variety": "Muscat",
+     "price": 350,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 6795,
+     "title": "Avignonesi 1995 Occhio di Pernice  (Vin Santo di Montepulciano)",
+     "variety": "Prugnolo Gentile",
+     "price": 210,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 33154,
+     "title": "Krug 2002 Brut  (Champagne)",
+     "variety": "Champagne Blend",
+     "price": 259,
+     "misses": [
+      "place"
+     ]
+    },
+    {
+     "id": 35599,
+     "title": "Tenuta dell'Ornellaia 2007 Masseto Merlot (Toscana)",
+     "variety": "Merlot",
+     "price": 460,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 38222,
+     "title": "Casa Ferreirinha 2008 Barca-Velha Red (Douro)",
+     "variety": "Portuguese Red",
+     "price": 450,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 41346,
+     "title": "Biondi Santi 2010 Riserva  (Brunello di Montalcino)",
+     "variety": "Sangiovese",
+     "price": 550,
+     "misses": [
+      "country",
+      "place"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "group": "region",
+   "set": "check",
+   "question": "Can you recommend a red from the Douro valley?",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 327,
+     "title": "Rochioli 2014 South River Chardonnay (Russian River Valley)",
+     "variety": "Chardonnay",
+     "price": 68,
+     "misses": [
+      "country",
+      "place",
+      "style"
+     ]
+    },
+    {
+     "id": 337,
+     "title": "J. Davies 2012 Jamie Cabernet Sauvignon (Diamond Mountain District)",
+     "variety": "Cabernet Sauvignon",
+     "price": 200,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 340,
+     "title": "Wakefield 2013 St. Andrews Single Vineyard Release Shiraz (Clare Valley)",
+     "variety": "Shiraz",
+     "price": 60,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 4201,
+     "title": "Donum 2013 Single Vineyard Pinot Noir (Russian River Valley)",
+     "variety": "Pinot Noir",
+     "price": 72,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 4206,
+     "title": "Château Pierre-Bise 2011 Grand Cru  (Quarts de Chaume)",
+     "variety": "Chenin Blanc",
+     "price": 60,
+     "misses": [
+      "country",
+      "place",
+      "style"
+     ]
+    },
+    {
+     "id": 5808,
+     "title": "Von Strasser 2010 Sori Bricco Vineyard Cabernet Sauvignon (Diamond Mountain District)",
+     "variety": "Cabernet Sauvignon",
+     "price": 80,
+     "misses": [
+      "country",
+      "place"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "group": "region",
+   "set": "tune",
+   "question": "Looking for a white Burgundy for a special evening",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 4342,
+     "title": "Hawk and Horse Vineyards 2011 Cabernet Sauvignon (Red Hills Lake County)",
+     "variety": "Cabernet Sauvignon",
+     "price": 70,
+     "misses": [
+      "country",
+      "place",
+      "style"
+     ]
+    },
+    {
+     "id": 4900,
+     "title": "Hannes Reeh 2012 Heideboden Rot Red (Burgenland)",
+     "variety": "Red Blend",
+     "price": 20,
+     "misses": [
+      "country",
+      "place",
+      "style"
+     ]
+    },
+    {
+     "id": 7273,
+     "title": "Condes de Albarei 2000 Albariño (Rías Baixas)",
+     "variety": "Albariño",
+     "price": 13,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 6893,
+     "title": "Glenora 2002 Dry Riesling (Finger Lakes)",
+     "variety": "Riesling",
+     "price": 10,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 7027,
+     "title": "Pommery NV POP Extra Dry  (Champagne)",
+     "variety": "Champagne Blend",
+     "price": 10,
+     "misses": [
+      "place",
+      "style"
+     ]
+    },
+    {
+     "id": 4190,
+     "title": "Passopisciaro 2013 Contrada R Nerello Mascalese (Terre Siciliane)",
+     "variety": "Nerello Mascalese",
+     "price": 60,
+     "misses": [
+      "country",
+      "place",
+      "style"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "group": "region",
+   "set": "check",
+   "question": "Suggest a Chianti Classico and a Brunello di Montalcino to compare",
+   "found": 6,
+   "fit": 1,
+   "share": 0.16666666666666666,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 320,
+     "title": "Chambers Rosewood Vineyards NV Rare Muscat (Rutherglen)",
+     "variety": "Muscat",
+     "price": 350,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 6795,
+     "title": "Avignonesi 1995 Occhio di Pernice  (Vin Santo di Montepulciano)",
+     "variety": "Prugnolo Gentile",
+     "price": 210,
+     "misses": [
+      "place"
+     ]
+    },
+    {
+     "id": 33154,
+     "title": "Krug 2002 Brut  (Champagne)",
+     "variety": "Champagne Blend",
+     "price": 259,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 35599,
+     "title": "Tenuta dell'Ornellaia 2007 Masseto Merlot (Toscana)",
+     "variety": "Merlot",
+     "price": 460,
+     "misses": [
+      "place"
+     ]
+    },
+    {
+     "id": 38222,
+     "title": "Casa Ferreirinha 2008 Barca-Velha Red (Douro)",
+     "variety": "Portuguese Red",
+     "price": 450,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 41346,
+     "title": "Biondi Santi 2010 Riserva  (Brunello di Montalcino)",
+     "variety": "Sangiovese",
+     "price": 550,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "group": "region",
+   "set": "tune",
+   "question": "What's a good Pinot Noir from New Zealand?",
+   "found": 6,
+   "fit": 6,
+   "share": 1.0,
+   "hit": true,
+   "perfect": true,
+   "wines": [
+    {
+     "id": 78071,
+     "title": "Escarpment 2013 Kupe Single Vineyard Pinot Noir (Martinborough)",
+     "variety": "Pinot Noir",
+     "price": 69,
+     "misses": []
+    },
+    {
+     "id": 83688,
+     "title": "Ata Rangi 2013 Pinot Noir (Martinborough)",
+     "variety": "Pinot Noir",
+     "price": 55,
+     "misses": []
+    },
+    {
+     "id": 93080,
+     "title": "Escarpment 2014 Pinot Noir (Martinborough)",
+     "variety": "Pinot Noir",
+     "price": 43,
+     "misses": []
+    },
+    {
+     "id": 7535,
+     "title": "Escarpment 2014 Pahi Single Vineyard Pinot Noir (Martinborough)",
+     "variety": "Pinot Noir",
+     "price": 59,
+     "misses": []
+    },
+    {
+     "id": 10508,
+     "title": "Craggy Range 2013 Aroha Te Muna Pinot Noir (Martinborough)",
+     "variety": "Pinot Noir",
+     "price": 105,
+     "misses": []
+    },
+    {
+     "id": 24411,
+     "title": "Felton Road 2008 Block 5 Pinot Noir (Central Otago)",
+     "variety": "Pinot Noir",
+     "price": 79,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "group": "region",
+   "set": "check",
+   "question": "Something red from South Africa please",
+   "found": 6,
+   "fit": 5,
+   "share": 0.8333333333333334,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 9196,
+     "title": "De Toren 2014 Book 17 XVII Red (Stellenbosch)",
+     "variety": "Bordeaux-style Red Blend",
+     "price": 330,
+     "misses": []
+    },
+    {
+     "id": 67688,
+     "title": "Klein Constantia 2007 Vin de Constance Muscat (Constantia)",
+     "variety": "Muscat",
+     "price": 90,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 69210,
+     "title": "Sadie Family 2011 Columella Red (Swartland)",
+     "variety": "Rhône-style Red Blend",
+     "price": 130,
+     "misses": []
+    },
+    {
+     "id": 7296,
+     "title": "Mvemve Raats 2011 MR de Compostella Red (Stellenbosch)",
+     "variety": "Red Blend",
+     "price": 65,
+     "misses": []
+    },
+    {
+     "id": 7298,
+     "title": "Mvemve Raats 2012 MR de Compostella Red (Stellenbosch)",
+     "variety": "Bordeaux-style Red Blend",
+     "price": 65,
+     "misses": []
+    },
+    {
+     "id": 12908,
+     "title": "Vilafonté 2012 Series C Red (Paarl)",
+     "variety": "Bordeaux-style Red Blend",
+     "price": 95,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "group": "region",
+   "set": "tune",
+   "question": "Recommend a Napa Cabernet",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 95647,
+     "title": "Kirkland Signature 2008 Mountain Cuvée Cabernet (Napa Valley)",
+     "variety": "Cabernet",
+     "price": 19,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 16451,
+     "title": "Falesco 2012 Vitiano Cabernet (Umbria)",
+     "variety": "Cabernet",
+     "price": 14,
+     "misses": [
+      "country",
+      "place",
+      "grape"
+     ]
+    },
+    {
+     "id": 44998,
+     "title": "Henry of Pelham 2012 Icewine Cabernet (Short Hills Bench)",
+     "variety": "Cabernet",
+     "price": 40,
+     "misses": [
+      "country",
+      "place",
+      "grape"
+     ]
+    },
+    {
+     "id": 19013,
+     "title": "Di Majo Norante 2011 Cabernet (Terra degli Osci)",
+     "variety": "Cabernet",
+     "price": 13,
+     "misses": [
+      "country",
+      "place",
+      "grape"
+     ]
+    },
+    {
+     "id": 48184,
+     "title": "DeMorgenzon 2013 DMZ Rosé Cabernet (Western Cape)",
+     "variety": "Cabernet",
+     "price": 12,
+     "misses": [
+      "country",
+      "place",
+      "grape"
+     ]
+    },
+    {
+     "id": 22639,
+     "title": "Lechthaler 2011 Torrediluna Cabernet (Venezie)",
+     "variety": "Cabernet",
+     "price": 13,
+     "misses": [
+      "country",
+      "place",
+      "grape"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "group": "region",
+   "set": "check",
+   "question": "A dry white from Rias Baixas",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 1020,
+     "title": "Trisaetum 2016 Ribbon Ridge Estate Riesling (Ribbon Ridge)",
+     "variety": "Riesling",
+     "price": 32,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 1025,
+     "title": "Tres Sabores 2014 Perspective Estate Zinfandel (Rutherford)",
+     "variety": "Zinfandel",
+     "price": 38,
+     "misses": [
+      "country",
+      "place",
+      "style"
+     ]
+    },
+    {
+     "id": 1026,
+     "title": "Trisaetum 2016 Coast Range Dry Riesling",
+     "variety": "Riesling",
+     "price": 32,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 1030,
+     "title": "Churchill's 2015 Quinta da Gricha Vintage  (Port)",
+     "variety": "Port",
+     "price": 60,
+     "misses": [
+      "country",
+      "place",
+      "style"
+     ]
+    },
+    {
+     "id": 522,
+     "title": "Terre Rouge 2014 Enigma White (Sierra Foothills)",
+     "variety": "White Blend",
+     "price": 25,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 115,
+     "title": "Mauritson 2007 Rockpile Cemetary Vineyard Zinfandel (Rockpile)",
+     "variety": "Zinfandel",
+     "price": 39,
+     "misses": [
+      "country",
+      "place",
+      "style"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "group": "region",
+   "set": "tune",
+   "question": "I want to taste Syrah from the northern Rhône and Shiraz from Australia",
+   "found": 6,
+   "fit": 6,
+   "share": 1.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 32483,
+     "title": "Brokenwood 2013 Graveyard Vineyard Shiraz (Hunter Valley)",
+     "variety": "Shiraz",
+     "price": 125,
+     "misses": []
+    },
+    {
+     "id": 2426,
+     "title": "Hope Estate 2010 The Ripper Shiraz (Geographe)",
+     "variety": "Shiraz",
+     "price": 20,
+     "misses": []
+    },
+    {
+     "id": 50272,
+     "title": "Winner's Tank 2007 Shiraz (Langhorne Creek)",
+     "variety": "Shiraz",
+     "price": 17,
+     "misses": []
+    },
+    {
+     "id": 82581,
+     "title": "Chocolate Box 2008 Strawberry Chocolate Sparkling Shiraz (Barossa Valley)",
+     "variety": "Shiraz",
+     "price": 21,
+     "misses": []
+    },
+    {
+     "id": 107059,
+     "title": "Battle of Bosworth 2005 Shiraz (McLaren Vale)",
+     "variety": "Shiraz",
+     "price": 30,
+     "misses": []
+    },
+    {
+     "id": 64719,
+     "title": "Hardys NV Sparkling Shiraz (South Australia)",
+     "variety": "Shiraz",
+     "price": 20,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "group": "region",
+   "set": "check",
+   "question": "Any interesting wines from Greece I should try?",
+   "found": 6,
+   "fit": 6,
+   "share": 1.0,
+   "hit": true,
+   "perfect": true,
+   "wines": [
+    {
+     "id": 38148,
+     "title": "Kourtaki 2007 Vin de Crete White (Crete)",
+     "variety": "White Blend",
+     "price": 10,
+     "misses": []
+    },
+    {
+     "id": 9103,
+     "title": "Dionysos 2014 Moschofilero (Mantinia)",
+     "variety": "Moschofilero",
+     "price": 16,
+     "misses": []
+    },
+    {
+     "id": 101248,
+     "title": "Domaine Sigalas 2014 Kavalieros Single Vineyard Assyrtiko (Santorini)",
+     "variety": "Assyrtiko",
+     "price": 35,
+     "misses": []
+    },
+    {
+     "id": 8847,
+     "title": "Boutari 2015 Assyrtico (Santorini)",
+     "variety": "Assyrtico",
+     "price": 21,
+     "misses": []
+    },
+    {
+     "id": 39671,
+     "title": "Domaine Sigalas 2010 Assyrtico (Santorini)",
+     "variety": "Assyrtico",
+     "price": 24,
+     "misses": []
+    },
+    {
+     "id": 43806,
+     "title": "Domaine Costa Lazaridi 2012 Amethystos Red (Drama)",
+     "variety": "Red Blend",
+     "price": 22,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "group": "budget",
+   "set": "tune",
+   "question": "A Malbec under $15",
+   "found": 6,
+   "fit": 6,
+   "share": 1.0,
+   "hit": true,
+   "perfect": true,
+   "wines": [
+    {
+     "id": 91638,
+     "title": "Jean-Luc Baldès 2009 Château Labrande Malbec (Cahors)",
+     "variety": "Malbec",
+     "price": 13,
+     "misses": []
+    },
+    {
+     "id": 19628,
+     "title": "Pascual Toso 2006 Maipu Vineyards Malbec (Mendoza)",
+     "variety": "Malbec",
+     "price": 12,
+     "misses": []
+    },
+    {
+     "id": 32336,
+     "title": "Trapiche 2010 Broquel Malbec (Mendoza)",
+     "variety": "Malbec",
+     "price": 15,
+     "misses": []
+    },
+    {
+     "id": 91221,
+     "title": "Clos la Coutale 2009 Malbec (Cahors)",
+     "variety": "Malbec",
+     "price": 15,
+     "misses": []
+    },
+    {
+     "id": 1601,
+     "title": "Finca Vides 2009 Torcidas Malbec (Mendoza)",
+     "variety": "Malbec",
+     "price": 15,
+     "misses": []
+    },
+    {
+     "id": 7346,
+     "title": "Benvenuto de la Serna 2014 Mil Piedras Malbec (Vista Flores)",
+     "variety": "Malbec",
+     "price": 13,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "group": "budget",
+   "set": "check",
+   "question": "Good Italian red for 20 dollars or less",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 320,
+     "title": "Chambers Rosewood Vineyards NV Rare Muscat (Rutherglen)",
+     "variety": "Muscat",
+     "price": 350,
+     "misses": [
+      "country",
+      "style",
+      "price"
+     ]
+    },
+    {
+     "id": 6795,
+     "title": "Avignonesi 1995 Occhio di Pernice  (Vin Santo di Montepulciano)",
+     "variety": "Prugnolo Gentile",
+     "price": 210,
+     "misses": [
+      "style",
+      "price"
+     ]
+    },
+    {
+     "id": 33154,
+     "title": "Krug 2002 Brut  (Champagne)",
+     "variety": "Champagne Blend",
+     "price": 259,
+     "misses": [
+      "country",
+      "style",
+      "price"
+     ]
+    },
+    {
+     "id": 35599,
+     "title": "Tenuta dell'Ornellaia 2007 Masseto Merlot (Toscana)",
+     "variety": "Merlot",
+     "price": 460,
+     "misses": [
+      "price"
+     ]
+    },
+    {
+     "id": 38222,
+     "title": "Casa Ferreirinha 2008 Barca-Velha Red (Douro)",
+     "variety": "Portuguese Red",
+     "price": 450,
+     "misses": [
+      "country",
+      "price"
+     ]
+    },
+    {
+     "id": 41346,
+     "title": "Biondi Santi 2010 Riserva  (Brunello di Montalcino)",
+     "variety": "Sangiovese",
+     "price": 550,
+     "misses": [
+      "price"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "group": "budget",
+   "set": "tune",
+   "question": "Champagne between $40 and $60",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 320,
+     "title": "Chambers Rosewood Vineyards NV Rare Muscat (Rutherglen)",
+     "variety": "Muscat",
+     "price": 350,
+     "misses": [
+      "country",
+      "place",
+      "price"
+     ]
+    },
+    {
+     "id": 6795,
+     "title": "Avignonesi 1995 Occhio di Pernice  (Vin Santo di Montepulciano)",
+     "variety": "Prugnolo Gentile",
+     "price": 210,
+     "misses": [
+      "country",
+      "place",
+      "price"
+     ]
+    },
+    {
+     "id": 33154,
+     "title": "Krug 2002 Brut  (Champagne)",
+     "variety": "Champagne Blend",
+     "price": 259,
+     "misses": [
+      "price"
+     ]
+    },
+    {
+     "id": 35599,
+     "title": "Tenuta dell'Ornellaia 2007 Masseto Merlot (Toscana)",
+     "variety": "Merlot",
+     "price": 460,
+     "misses": [
+      "country",
+      "place",
+      "price"
+     ]
+    },
+    {
+     "id": 38222,
+     "title": "Casa Ferreirinha 2008 Barca-Velha Red (Douro)",
+     "variety": "Portuguese Red",
+     "price": 450,
+     "misses": [
+      "country",
+      "place",
+      "price"
+     ]
+    },
+    {
+     "id": 41346,
+     "title": "Biondi Santi 2010 Riserva  (Brunello di Montalcino)",
+     "variety": "Sangiovese",
+     "price": 550,
+     "misses": [
+      "country",
+      "place",
+      "price"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "group": "budget",
+   "set": "check",
+   "question": "I have 30 bucks, find me a nice Chardonnay",
+   "found": 6,
+   "fit": 6,
+   "share": 1.0,
+   "hit": true,
+   "perfect": true,
+   "wines": [
+    {
+     "id": 87331,
+     "title": "Navarro 2006 Chardonnay (Mendocino)",
+     "variety": "Chardonnay",
+     "price": 17,
+     "misses": []
+    },
+    {
+     "id": 30045,
+     "title": "Pine & Post 2006 Chardonnay (Washington)",
+     "variety": "Chardonnay",
+     "price": 6,
+     "misses": []
+    },
+    {
+     "id": 25306,
+     "title": "Sarah's Vineyard 2010 Chardonnay (Central Coast)",
+     "variety": "Chardonnay",
+     "price": 20,
+     "misses": []
+    },
+    {
+     "id": 55074,
+     "title": "Leaping Horse 2008 Chardonnay (California)",
+     "variety": "Chardonnay",
+     "price": 6,
+     "misses": []
+    },
+    {
+     "id": 60567,
+     "title": "Discoveries 2009 Chardonnay (California)",
+     "variety": "Chardonnay",
+     "price": 10,
+     "misses": []
+    },
+    {
+     "id": 68668,
+     "title": "Angel Juice 2006 Chardonnay (Central Coast)",
+     "variety": "Chardonnay",
+     "price": 20,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "group": "budget",
+   "set": "tune",
+   "question": "Sub-$25 Rioja for a party",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 21308,
+     "title": "Domäne Wachau 2014 Terrassen Gelber Muskateller (Wachau)",
+     "variety": "Gelber Muskateller",
+     "price": 18,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 51498,
+     "title": "Lucas & Lewellen 2016 Sauvignon Blanc (Santa Barbara County)",
+     "variety": "Sauvignon Blanc",
+     "price": 18,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 40226,
+     "title": "Zantho 2015 Welschriesling (Burgenland)",
+     "variety": "Welschriesling",
+     "price": 13,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 68572,
+     "title": "Weixelbaum 2015 Strassertaler Rosé (Niederösterreich)",
+     "variety": "Rosé",
+     "price": 15,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 10307,
+     "title": "Borrellie 2014 Proprietor's Reserve Chardonnay (California)",
+     "variety": "Chardonnay",
+     "price": 15,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 39657,
+     "title": "Rotari NV Blanc de Noir Brut  (Trentino)",
+     "variety": "Champagne Blend",
+     "price": 11,
+     "misses": [
+      "country",
+      "place"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "group": "budget",
+   "set": "check",
+   "question": "A gift bottle of red, at least $80",
+   "found": 6,
+   "fit": 3,
+   "share": 0.5,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 320,
+     "title": "Chambers Rosewood Vineyards NV Rare Muscat (Rutherglen)",
+     "variety": "Muscat",
+     "price": 350,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 6795,
+     "title": "Avignonesi 1995 Occhio di Pernice  (Vin Santo di Montepulciano)",
+     "variety": "Prugnolo Gentile",
+     "price": 210,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 33154,
+     "title": "Krug 2002 Brut  (Champagne)",
+     "variety": "Champagne Blend",
+     "price": 259,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 35599,
+     "title": "Tenuta dell'Ornellaia 2007 Masseto Merlot (Toscana)",
+     "variety": "Merlot",
+     "price": 460,
+     "misses": []
+    },
+    {
+     "id": 38222,
+     "title": "Casa Ferreirinha 2008 Barca-Velha Red (Douro)",
+     "variety": "Portuguese Red",
+     "price": 450,
+     "misses": []
+    },
+    {
+     "id": 41346,
+     "title": "Biondi Santi 2010 Riserva  (Brunello di Montalcino)",
+     "variety": "Sangiovese",
+     "price": 550,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "group": "budget",
+   "set": "tune",
+   "question": "Spanish sparkling wine, max 20 dollars",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 320,
+     "title": "Chambers Rosewood Vineyards NV Rare Muscat (Rutherglen)",
+     "variety": "Muscat",
+     "price": 350,
+     "misses": [
+      "country",
+      "style",
+      "price"
+     ]
+    },
+    {
+     "id": 6795,
+     "title": "Avignonesi 1995 Occhio di Pernice  (Vin Santo di Montepulciano)",
+     "variety": "Prugnolo Gentile",
+     "price": 210,
+     "misses": [
+      "country",
+      "style",
+      "price"
+     ]
+    },
+    {
+     "id": 33154,
+     "title": "Krug 2002 Brut  (Champagne)",
+     "variety": "Champagne Blend",
+     "price": 259,
+     "misses": [
+      "country",
+      "price"
+     ]
+    },
+    {
+     "id": 35599,
+     "title": "Tenuta dell'Ornellaia 2007 Masseto Merlot (Toscana)",
+     "variety": "Merlot",
+     "price": 460,
+     "misses": [
+      "country",
+      "style",
+      "price"
+     ]
+    },
+    {
+     "id": 38222,
+     "title": "Casa Ferreirinha 2008 Barca-Velha Red (Douro)",
+     "variety": "Portuguese Red",
+     "price": 450,
+     "misses": [
+      "country",
+      "style",
+      "price"
+     ]
+    },
+    {
+     "id": 41346,
+     "title": "Biondi Santi 2010 Riserva  (Brunello di Montalcino)",
+     "variety": "Sangiovese",
+     "price": 550,
+     "misses": [
+      "country",
+      "style",
+      "price"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "group": "budget",
+   "set": "check",
+   "question": "Barolo, I don't want to spend more than $50",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 73025,
+     "title": "Vietti 2006 Rocche  (Barolo)",
+     "variety": "Nebbiolo",
+     "price": 130,
+     "misses": [
+      "price"
+     ]
+    },
+    {
+     "id": 86235,
+     "title": "Cayuse 2010 Flying Pig Red (Walla Walla Valley (WA))",
+     "variety": "Bordeaux-style Red Blend",
+     "price": 85,
+     "misses": [
+      "country",
+      "place",
+      "price"
+     ]
+    },
+    {
+     "id": 104434,
+     "title": "Heitz 2010 Martha's Vineyard Cabernet Sauvignon (Oakville)",
+     "variety": "Cabernet Sauvignon",
+     "price": 225,
+     "misses": [
+      "country",
+      "place",
+      "price"
+     ]
+    },
+    {
+     "id": 32132,
+     "title": "John's Blend 2003 Individual Selection Cabernet Sauvignon (Langhorne Creek)",
+     "variety": "Cabernet Sauvignon",
+     "price": 50,
+     "misses": [
+      "country",
+      "place"
+     ]
+    },
+    {
+     "id": 49445,
+     "title": "Les Vins de Vienne 2012 La Chambée  (Condrieu)",
+     "variety": "Viognier",
+     "price": 85,
+     "misses": [
+      "country",
+      "place",
+      "price"
+     ]
+    },
+    {
+     "id": 62799,
+     "title": "Lone Madrone 2008 Bollo Nebbiolo (Paso Robles)",
+     "variety": "Nebbiolo",
+     "price": 60,
+     "misses": [
+      "country",
+      "place",
+      "price"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "group": "budget",
+   "set": "tune",
+   "question": "cheap and cheerful rosé for a picnic",
+   "found": 6,
+   "fit": 6,
+   "share": 1.0,
+   "hit": true,
+   "perfect": true,
+   "wines": [
+    {
+     "id": 92997,
+     "title": "Corey Creek 1998 Rosé (North Fork of Long Island)",
+     "variety": "Rosé",
+     "price": 11,
+     "misses": []
+    },
+    {
+     "id": 9742,
+     "title": "Goats do Roam Wine Co. 2008 Rosé (Coastal Region)",
+     "variety": "Rosé",
+     "price": 10,
+     "misses": []
+    },
+    {
+     "id": 80004,
+     "title": "Blason 2007 Rosato Rosé (Venezia Giulia)",
+     "variety": "Rosé",
+     "price": 8,
+     "misses": []
+    },
+    {
+     "id": 100044,
+     "title": "Capçanes 2010 Mas Donis Rosat Rosé (Montsant)",
+     "variety": "Rosé",
+     "price": 15,
+     "misses": []
+    },
+    {
+     "id": 11344,
+     "title": "Tasca d'Almerita 2001 Rose di Regaleali Rosé (Sicilia)",
+     "variety": "Rosé",
+     "price": 11,
+     "misses": []
+    },
+    {
+     "id": 48414,
+     "title": "Draxton 2016 Pinot Meunier Rosé (Napa Valley)",
+     "variety": "Rosé",
+     "price": 18,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "group": "budget",
+   "set": "check",
+   "question": "Riesling in the $15-25 range from Germany",
+   "found": 6,
+   "fit": 2,
+   "share": 0.3333333333333333,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 9074,
+     "title": "Dr. H. Thanisch (Erben Müller-Burggraef) 2006 Bernkasteler Graben Spätlese Riesling (Mosel-Saar-Ruwer)",
+     "variety": "Riesling",
+     "price": 29,
+     "misses": [
+      "price"
+     ]
+    },
+    {
+     "id": 7866,
+     "title": "Fitz-Ritter 2009 Dürkheimer Rittergarten Kabinett Trocken Riesling (Pfalz)",
+     "variety": "Riesling",
+     "price": 22,
+     "misses": []
+    },
+    {
+     "id": 23036,
+     "title": "Dr. Pauly Bergweiler 2012 Wehlener Klosterberg Riesling (Mosel)",
+     "variety": "Riesling",
+     "price": 17,
+     "misses": []
+    },
+    {
+     "id": 42930,
+     "title": "Dr. Loosen 2009 Wehlener Sonnenuhr Auslese Riesling (Mosel)",
+     "variety": "Riesling",
+     "price": 64,
+     "misses": [
+      "price"
+     ]
+    },
+    {
+     "id": 57254,
+     "title": "Bollig-Lehnert 2006 Piesporter Goldtröpfchen Auslese *** Goldkap Riesling (Mosel-Saar-Ruwer)",
+     "variety": "Riesling",
+     "price": 27,
+     "misses": [
+      "price"
+     ]
+    },
+    {
+     "id": 25283,
+     "title": "Schäfer-Fröhlich 2005 Bockenauer Felseneck Spätlese Riesling (Nahe)",
+     "variety": "Riesling",
+     "price": 33,
+     "misses": [
+      "price"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "group": "style",
+   "set": "tune",
+   "question": "I like big, bold, tannic reds. What should I get?",
+   "found": 6,
+   "fit": 5,
+   "share": 0.8333333333333334,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 3151,
+     "title": "Meyer Family Cellars 2012 Petite Sirah (Yorkville Highlands)",
+     "variety": "Petite Sirah",
+     "price": 42,
+     "misses": []
+    },
+    {
+     "id": 6421,
+     "title": "Herdade das Servas 2011 Reserva Alicante Bouschet (Alentejano)",
+     "variety": "Alicante Bouschet",
+     "price": 40,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 4342,
+     "title": "Hawk and Horse Vineyards 2011 Cabernet Sauvignon (Red Hills Lake County)",
+     "variety": "Cabernet Sauvignon",
+     "price": 70,
+     "misses": []
+    },
+    {
+     "id": 3789,
+     "title": "Miraflores 2012 Clone 877.4.369.362 Red (El Dorado)",
+     "variety": "Rhône-style Red Blend",
+     "price": 29,
+     "misses": []
+    },
+    {
+     "id": 2124,
+     "title": "Adobe Road 2006 Zinfandel (Dry Creek Valley)",
+     "variety": "Zinfandel",
+     "price": 35,
+     "misses": []
+    },
+    {
+     "id": 5805,
+     "title": "Leonetti Cellar 2010 Reserve Red (Walla Walla Valley (WA))",
+     "variety": "Bordeaux-style Red Blend",
+     "price": 140,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "group": "style",
+   "set": "check",
+   "question": "A crisp white with lots of citrus",
+   "found": 6,
+   "fit": 4,
+   "share": 0.6666666666666666,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 7480,
+     "title": "Murphy-Goode 2013 The Fumé Sauvignon Blanc (North Coast)",
+     "variety": "Sauvignon Blanc",
+     "price": 14,
+     "misses": []
+    },
+    {
+     "id": 543,
+     "title": "Cupcake 2016 Rosé (California)",
+     "variety": "Rosé",
+     "price": 13,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 8404,
+     "title": "Sobon Estate 2016 Rosé (Amador County)",
+     "variety": "Rosé",
+     "price": 13,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 4481,
+     "title": "Pietra Santa 2007 Amore Pinot Grigio (Cienega Valley)",
+     "variety": "Pinot Grigio",
+     "price": 24,
+     "misses": []
+    },
+    {
+     "id": 327,
+     "title": "Rochioli 2014 South River Chardonnay (Russian River Valley)",
+     "variety": "Chardonnay",
+     "price": 68,
+     "misses": []
+    },
+    {
+     "id": 4203,
+     "title": "Patz & Hall 2014 Dutton Ranch Chardonnay (Russian River Valley)",
+     "variety": "Chardonnay",
+     "price": 44,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "group": "style",
+   "set": "tune",
+   "question": "Something sparkling that isn't Champagne",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 1488,
+     "title": "Groth 2008 Reserve Cabernet Sauvignon (Oakville)",
+     "variety": "Cabernet Sauvignon",
+     "price": 125,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 32856,
+     "title": "Robert Mondavi 2011 Fumé Blanc (Oakville)",
+     "variety": "Fumé Blanc",
+     "price": 32,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 37926,
+     "title": "Zotovich Cellars 2007 Estate Pinot Noir (Sta. Rita Hills)",
+     "variety": "Pinot Noir",
+     "price": 40,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 10508,
+     "title": "Craggy Range 2013 Aroha Te Muna Pinot Noir (Martinborough)",
+     "variety": "Pinot Noir",
+     "price": 105,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 21245,
+     "title": "Bodega Catena Zapata 2010 Nicasia Vineyard Malbec (Mendoza)",
+     "variety": "Malbec",
+     "price": 120,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 26096,
+     "title": "Pessagno 2005 Intrinity Chardonnay (Santa Lucia Highlands)",
+     "variety": "Chardonnay",
+     "price": 45,
+     "misses": [
+      "style"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "group": "style",
+   "set": "check",
+   "question": "A sweet dessert wine to finish a meal",
+   "found": 6,
+   "fit": 3,
+   "share": 0.5,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 14414,
+     "title": "Livio Felluga 2004 Picolit Picolit (Colli Orientali del Friuli)",
+     "variety": "Picolit",
+     "price": 100,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 18254,
+     "title": "Feudo Disisa 2006 Krysos Grillo (Sicilia)",
+     "variety": "Grillo",
+     "price": 30,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 19822,
+     "title": "Stephan Ehlen 2005 Erdener Treppchen Trockenbeerenauslese Riesling (Mosel-Saar-Ruwer)",
+     "variety": "Riesling",
+     "price": 144,
+     "misses": []
+    },
+    {
+     "id": 3880,
+     "title": "Domdechant Werner 2015 Hochheimer Domdechaney Beerenauslese Riesling (Rheingau)",
+     "variety": "Riesling",
+     "price": 210,
+     "misses": []
+    },
+    {
+     "id": 6837,
+     "title": "Ken Forrester 2009 T Noble Late Harvest Chenin Blanc (Stellenbosch)",
+     "variety": "Chenin Blanc",
+     "price": 55,
+     "misses": []
+    },
+    {
+     "id": 21423,
+     "title": "Jacùss 2007 Picolit (Colli Orientali del Friuli)",
+     "variety": "Picolit",
+     "price": 55,
+     "misses": [
+      "style"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "group": "style",
+   "set": "tune",
+   "question": "A smoky, peppery Syrah",
+   "found": 6,
+   "fit": 6,
+   "share": 1.0,
+   "hit": true,
+   "perfect": true,
+   "wines": [
+    {
+     "id": 94249,
+     "title": "Donkey & Goat 2011 The Recluse Broken Leg Vineyard Syrah (Anderson Valley)",
+     "variety": "Syrah",
+     "price": 40,
+     "misses": []
+    },
+    {
+     "id": 68336,
+     "title": "Saxon Brown 2010 Parmelee-Hill Vineyard Owl Ridge Block Syrah (Sonoma Coast)",
+     "variety": "Syrah",
+     "price": 38,
+     "misses": []
+    },
+    {
+     "id": 78499,
+     "title": "Bugay 2007 Estate Syrah (Sonoma County)",
+     "variety": "Syrah",
+     "price": 45,
+     "misses": []
+    },
+    {
+     "id": 97011,
+     "title": "Wilde Farm Wines 2014 Halcon Vineyard Syrah (Yorkville Highlands)",
+     "variety": "Syrah",
+     "price": 40,
+     "misses": []
+    },
+    {
+     "id": 103123,
+     "title": "Klinker Brick 2014 Farráh Syrah (Lodi)",
+     "variety": "Syrah",
+     "price": 20,
+     "misses": []
+    },
+    {
+     "id": 26728,
+     "title": "City Winery of New York 2012 Reserve Alder Springs Vineyard Syrah (Mendocino)",
+     "variety": "Syrah",
+     "price": 36,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "group": "style",
+   "set": "check",
+   "question": "A white wine, but not Chardonnay",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 78931,
+     "title": "Salon 2006 Le Mesnil Blanc de Blancs Brut Chardonnay (Champagne)",
+     "variety": "Chardonnay",
+     "price": 617,
+     "misses": [
+      "not_grape",
+      "style"
+     ]
+    },
+    {
+     "id": 33155,
+     "title": "Krug 2002 Clos du Mesnil Brut Blanc de Blancs Chardonnay (Champagne)",
+     "variety": "Chardonnay",
+     "price": 800,
+     "misses": [
+      "not_grape",
+      "style"
+     ]
+    },
+    {
+     "id": 86086,
+     "title": "Domaine Leflaive 2010  Bâtard-Montrachet",
+     "variety": "Chardonnay",
+     "price": 560,
+     "misses": [
+      "not_grape"
+     ]
+    },
+    {
+     "id": 102058,
+     "title": "Failla 2010 Estate Vineyard Chardonnay (Sonoma Coast)",
+     "variety": "Chardonnay",
+     "price": 44,
+     "misses": [
+      "not_grape"
+     ]
+    },
+    {
+     "id": 25211,
+     "title": "Louis Jadot 2014  Bâtard-Montrachet",
+     "variety": "Chardonnay",
+     "price": 367,
+     "misses": [
+      "not_grape"
+     ]
+    },
+    {
+     "id": 33156,
+     "title": "Salon 2004 Le Mesnil Blanc de Blancs Brut Chardonnay (Champagne)",
+     "variety": "Chardonnay",
+     "price": 520,
+     "misses": [
+      "not_grape",
+      "style"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "group": "style",
+   "set": "tune",
+   "question": "A light red I can serve slightly chilled",
+   "found": 6,
+   "fit": 3,
+   "share": 0.5,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 7486,
+     "title": "Woodward Canyon 2013 Estate Sauvignon Blanc (Walla Walla Valley (WA))",
+     "variety": "Sauvignon Blanc",
+     "price": 26,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 5559,
+     "title": "Le Fraghe 2016  Bardolino",
+     "variety": "Red Blend",
+     "price": 17,
+     "misses": []
+    },
+    {
+     "id": 11672,
+     "title": "Johanneshof Reinisch 2015 Zweigelt (Thermenregion)",
+     "variety": "Zweigelt",
+     "price": 19,
+     "misses": []
+    },
+    {
+     "id": 14930,
+     "title": "Two Vintners 2012 O.G. Gewurztraminer (Yakima Valley)",
+     "variety": "Gewürztraminer",
+     "price": 28,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 33871,
+     "title": "Happy Canyon Vineyard 2012 Chukker Cabernet Franc (Happy Canyon of Santa Barbara)",
+     "variety": "Cabernet Franc",
+     "price": 21,
+     "misses": []
+    },
+    {
+     "id": 69711,
+     "title": "Foris 2016 Riesling (Rogue Valley)",
+     "variety": "Riesling",
+     "price": 15,
+     "misses": [
+      "style"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "group": "style",
+   "set": "check",
+   "question": "A buttery, oaky Chardonnay from California",
+   "found": 6,
+   "fit": 5,
+   "share": 0.8333333333333334,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 22105,
+     "title": "Bratcher 2009 Mary Ellis Sierra Madre Vineyard Chardonnay (Santa Maria Valley)",
+     "variety": "Chardonnay",
+     "price": 25,
+     "misses": []
+    },
+    {
+     "id": 27177,
+     "title": "Beringer 2012 Private Reserve Chardonnay (Napa Valley)",
+     "variety": "Chardonnay",
+     "price": 44,
+     "misses": []
+    },
+    {
+     "id": 57152,
+     "title": "Ruby Hill Winery 2013 Jewel Collection Series Estate Reserve Chardonnay (Livermore Valley)",
+     "variety": "Chardonnay",
+     "price": 40,
+     "misses": []
+    },
+    {
+     "id": 19962,
+     "title": "Lava Cap 2012 Battonage Chardonnay (El Dorado)",
+     "variety": "Chardonnay",
+     "price": 18,
+     "misses": []
+    },
+    {
+     "id": 53173,
+     "title": "Shannon Ridge 2015 Red Hills Ranch Reserve Chardonnay (Lake County)",
+     "variety": "Chardonnay",
+     "price": 32,
+     "misses": []
+    },
+    {
+     "id": 29875,
+     "title": "Knudsen 2013 Chardonnay (Dundee Hills)",
+     "variety": "Chardonnay",
+     "price": 45,
+     "misses": [
+      "place"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "group": "pairing",
+   "set": "tune",
+   "question": "What wine goes with a grilled steak?",
+   "found": 6,
+   "fit": 2,
+   "share": 0.3333333333333333,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 5961,
+     "title": "B Cellars 2009 Beckstoffer Dr. Crane Vineyard Cabernet Sauvignon (St. Helena)",
+     "variety": "Cabernet Sauvignon",
+     "price": 145,
+     "misses": []
+    },
+    {
+     "id": 13466,
+     "title": "Merryvale 2006 Profile Red (Napa Valley)",
+     "variety": "Bordeaux-style Red Blend",
+     "price": 135,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 15908,
+     "title": "Sebastiani 2009 Cherryblock Cabernet Sauvignon (Sonoma Valley)",
+     "variety": "Cabernet Sauvignon",
+     "price": 90,
+     "misses": []
+    },
+    {
+     "id": 523,
+     "title": "Limerick Lane 2013 Hail Mary Syrah-Grenache (Russian River Valley)",
+     "variety": "Syrah-Grenache",
+     "price": 48,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 22905,
+     "title": "Pride Mountain 2006 Cabernet Franc (Sonoma County)",
+     "variety": "Cabernet Franc",
+     "price": 60,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 16600,
+     "title": "Cumbre of Vine Hill 2006 Pinot Noir (Santa Cruz Mountains)",
+     "variety": "Pinot Noir",
+     "price": 49,
+     "misses": [
+      "grape"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "group": "pairing",
+   "set": "check",
+   "question": "What should I drink with oysters?",
+   "found": 6,
+   "fit": 3,
+   "share": 0.5,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 11954,
+     "title": "Iron Horse 2011 Brut X Sparkling (Green Valley)",
+     "variety": "Sparkling Blend",
+     "price": 50,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 100401,
+     "title": "Grgich Hills 2014 Miljenko's Selection Essence Estate Grown Sauvignon Blanc (Napa Valley)",
+     "variety": "Sauvignon Blanc",
+     "price": 55,
+     "misses": []
+    },
+    {
+     "id": 7627,
+     "title": "Domaine Chandon NV étoile Rosé Sparkling (Sonoma-Napa)",
+     "variety": "Sparkling Blend",
+     "price": 50,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 33267,
+     "title": "Kilikanoon 2014 Mort's Block Riesling (Clare Valley)",
+     "variety": "Riesling",
+     "price": 20,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 10592,
+     "title": "Bodkin 2014 The Victor's Spoils Sauvignon Blanc (North Coast)",
+     "variety": "Sauvignon Blanc",
+     "price": 18,
+     "misses": []
+    },
+    {
+     "id": 12830,
+     "title": "Starmont 2015 Sauvignon Blanc (Napa Valley)",
+     "variety": "Sauvignon Blanc",
+     "price": 19,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "group": "pairing",
+   "set": "tune",
+   "question": "I'm making spicy Thai curry tonight, which wine?",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 102956,
+     "title": "St. Hubertus 2013 Oak Bay Vineyard Gewürztraminer (Okanagan Valley)",
+     "variety": "Gewürztraminer",
+     "price": 22,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 55669,
+     "title": "Gualdo del Re 2011 Valentina Vermentino (Toscana)",
+     "variety": "Vermentino",
+     "price": 23,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 97179,
+     "title": "Bucci 2007 Villa Bucci Riserva  (Verdicchio dei Castelli di Jesi Classico)",
+     "variety": "Verdicchio",
+     "price": 57,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 109166,
+     "title": "Guerra Albano 2010 Pinot Grigio (Colli Orientali del Friuli)",
+     "variety": "Pinot Grigio",
+     "price": 20,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 30741,
+     "title": "Talamonti 2012  Montepulciano d'Abruzzo",
+     "variety": "Montepulciano",
+     "price": 11,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 259,
+     "title": "Pico Maccario 2010 Estrosa White (Monferrato)",
+     "variety": "White Blend",
+     "price": 13,
+     "misses": [
+      "grape"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "group": "pairing",
+   "set": "check",
+   "question": "Best bottle for homemade pizza",
+   "found": 6,
+   "fit": 1,
+   "share": 0.16666666666666666,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 82809,
+     "title": "Fattoria San Michele a Torri 2010  Chianti Colli Fiorentini",
+     "variety": "Sangiovese",
+     "price": 11,
+     "misses": []
+    },
+    {
+     "id": 44660,
+     "title": "Y Rousseau 2015 Constance Haynes Vineyard Chardonnay (Coombsville)",
+     "variety": "Chardonnay",
+     "price": 27,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 10559,
+     "title": "Davis Bynum 2014 Jane's Vineyard Clone 23 Pinot Noir (Russian River Valley)",
+     "variety": "Pinot Noir",
+     "price": 55,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 102266,
+     "title": "Tondré 2011 Tondré Grapefield Pinot Noir (Santa Lucia Highlands)",
+     "variety": "Pinot Noir",
+     "price": 40,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 11695,
+     "title": "Grand Napa 2010 Brut Cuvée Sparkling (Carneros)",
+     "variety": "Sparkling Blend",
+     "price": 50,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 73803,
+     "title": "Juvé y Camps 2012 Milesimé Brut Reserva Sparkling (Cava)",
+     "variety": "Sparkling Blend",
+     "price": 22,
+     "misses": [
+      "grape"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "group": "pairing",
+   "set": "tune",
+   "question": "We're having roast chicken on Sunday, recommend a wine",
+   "found": 6,
+   "fit": 1,
+   "share": 0.16666666666666666,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 28817,
+     "title": "Elyse 2012 Morisoli Vineyard Zinfandel (Rutherford)",
+     "variety": "Zinfandel",
+     "price": 37,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 50881,
+     "title": "Dry Creek Vineyard 2014 Heritage Vines Zinfandel (Dry Creek Valley)",
+     "variety": "Zinfandel",
+     "price": 22,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 53122,
+     "title": "Breathless NV Blanc de Noirs Sparkling (Sonoma County)",
+     "variety": "Sparkling Blend",
+     "price": 30,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 49009,
+     "title": "Clos du Val 2011 Chardonnay (Carneros)",
+     "variety": "Chardonnay",
+     "price": 28,
+     "misses": []
+    },
+    {
+     "id": 94893,
+     "title": "Castello di Luzzano 2012 Malvasia Frizzante Sfacciata Malvasia di Candia (Colli Piacentini)",
+     "variety": "Malvasia di Candia",
+     "price": 23,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 33172,
+     "title": "Spell 2013 Rosé Vin Gris of Pinot Noir (Sonoma County)",
+     "variety": "Pinot Noir",
+     "price": 18,
+     "misses": [
+      "grape"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "group": "pairing",
+   "set": "check",
+   "question": "Wine for salmon, please",
+   "found": 6,
+   "fit": 2,
+   "share": 0.3333333333333333,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 7282,
+     "title": "Billecart-Salmon 2006 Vintage Extra Brut  (Champagne)",
+     "variety": "Champagne Blend",
+     "price": 85,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 11384,
+     "title": "Schramsberg 2007 Brut Rosé Sparkling (North Coast)",
+     "variety": "Sparkling Blend",
+     "price": 41,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 23238,
+     "title": "Perrier Jouët 2006 Belle Epoque Brut Rosé  (Champagne)",
+     "variety": "Champagne Blend",
+     "price": 300,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 14266,
+     "title": "Lincourt 2012 Zoula Nunn Chardonnay (Sta. Rita Hills)",
+     "variety": "Chardonnay",
+     "price": 35,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 24415,
+     "title": "Lost Canyon 2008 Morelli Lane Vineyard Pinot Noir (Russian River Valley)",
+     "variety": "Pinot Noir",
+     "price": 42,
+     "misses": []
+    },
+    {
+     "id": 39967,
+     "title": "Walt 2010 La Brisa Pinot Noir (Sonoma County)",
+     "variety": "Pinot Noir",
+     "price": 40,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "group": "pairing",
+   "set": "tune",
+   "question": "Wine to go with barbecue ribs, under $30",
+   "found": 6,
+   "fit": 4,
+   "share": 0.6666666666666666,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 53906,
+     "title": "Kenwood 2005 Jack London Vineyard Zinfandel (Sonoma Valley)",
+     "variety": "Zinfandel",
+     "price": 25,
+     "misses": []
+    },
+    {
+     "id": 105312,
+     "title": "Four Vines 2012 Maverick Zinfandel (Amador County)",
+     "variety": "Zinfandel",
+     "price": 20,
+     "misses": []
+    },
+    {
+     "id": 63328,
+     "title": "Artezin 2011 Zinfandel (Mendocino County)",
+     "variety": "Zinfandel",
+     "price": 18,
+     "misses": []
+    },
+    {
+     "id": 22830,
+     "title": "Clos du Lac 2004 Reserve Blend Zinfandel (Sierra Foothills)",
+     "variety": "Zinfandel",
+     "price": 20,
+     "misses": []
+    },
+    {
+     "id": 67925,
+     "title": "Domìni Veneti 2009 La Casetta  (Valpolicella Classico Superiore Ripasso)",
+     "variety": "Corvina, Rondinella, Molinara",
+     "price": 22,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 102577,
+     "title": "Twisted Oak 2007 Petite Sirah (Calaveras County)",
+     "variety": "Petite Sirah",
+     "price": 24,
+     "misses": [
+      "grape"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "group": "pairing",
+   "set": "check",
+   "question": "Which wine suits goat cheese?",
+   "found": 6,
+   "fit": 2,
+   "share": 0.3333333333333333,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 31545,
+     "title": "Talbott 2012 Audrey Diamond T Vineyard Chardonnay (Monterey)",
+     "variety": "Chardonnay",
+     "price": 75,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 6403,
+     "title": "Brewer-Clifton 2012 Machado Chardonnay (Sta. Rita Hills)",
+     "variety": "Chardonnay",
+     "price": 64,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 58057,
+     "title": "Londer 2009 Estate Grown Pinot Noir (Anderson Valley)",
+     "variety": "Pinot Noir",
+     "price": 48,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 26751,
+     "title": "Easton 2010 Monarch Mine Vineyard Sauvignon Blanc (Sierra Foothills)",
+     "variety": "Sauvignon Blanc",
+     "price": 18,
+     "misses": []
+    },
+    {
+     "id": 34431,
+     "title": "Leah Jørgensen Cellars 2014 Panner-Hanson Vineyard Loiregon Sauvignon Blanc (Rogue Valley)",
+     "variety": "Sauvignon Blanc",
+     "price": 20,
+     "misses": []
+    },
+    {
+     "id": 23595,
+     "title": "Nacina 2012 Tondré Grapefield Riesling (Santa Lucia Highlands)",
+     "variety": "Riesling",
+     "price": 20,
+     "misses": [
+      "grape"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "group": "follow-up",
+   "set": "tune",
+   "question": "Something from Spain instead?",
+   "found": 6,
+   "fit": 5,
+   "share": 0.8333333333333334,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 12033,
+     "title": "Torres 2004 Mas La Plana Black Label Cabernet Sauvignon (Penedès)",
+     "variety": "Cabernet Sauvignon",
+     "price": 58,
+     "misses": []
+    },
+    {
+     "id": 63966,
+     "title": "García Figuero 2005 Figuero Noble  (Ribera del Duero)",
+     "variety": "Tempranillo Blend",
+     "price": 131,
+     "misses": []
+    },
+    {
+     "id": 54137,
+     "title": "Muruve 2003 Reserva  (Toro)",
+     "variety": "Tinta de Toro",
+     "price": 19,
+     "misses": []
+    },
+    {
+     "id": 83951,
+     "title": "Nora da Neve 2006 Albariño (Rías Baixas)",
+     "variety": "Albariño",
+     "price": 28,
+     "misses": [
+      "style"
+     ]
+    },
+    {
+     "id": 60372,
+     "title": "L'Arbossar 2004 Red (Priorat)",
+     "variety": "Red Blend",
+     "price": 112,
+     "misses": []
+    },
+    {
+     "id": 68086,
+     "title": "Finca Antigua 2005 Tempranillo (La Mancha)",
+     "variety": "Tempranillo",
+     "price": 12,
+     "misses": []
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "group": "follow-up",
+   "set": "check",
+   "question": "Show me something cheaper",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 27494,
+     "title": "Domaine Eden 2013 Pinot Noir (Santa Cruz Mountains)",
+     "variety": "Pinot Noir",
+     "price": 35,
+     "misses": [
+      "country",
+      "grape"
+     ]
+    },
+    {
+     "id": 80709,
+     "title": "Palmina 2009 Nebbiolo (Santa Barbara County)",
+     "variety": "Nebbiolo",
+     "price": 40,
+     "misses": [
+      "country",
+      "grape"
+     ]
+    },
+    {
+     "id": 76929,
+     "title": "Stephen Ross 2014 Estate Bottled Pinot Noir (Edna Valley)",
+     "variety": "Pinot Noir",
+     "price": 32,
+     "misses": [
+      "country",
+      "grape"
+     ]
+    },
+    {
+     "id": 2787,
+     "title": "Opolo 2014 Summit Creek Zinfandel (Paso Robles)",
+     "variety": "Zinfandel",
+     "price": 19,
+     "misses": [
+      "country",
+      "grape"
+     ]
+    },
+    {
+     "id": 84322,
+     "title": "Dauntless 2015 Howitzer Pinot Noir (Willamette Valley)",
+     "variety": "Pinot Noir",
+     "price": 35,
+     "misses": [
+      "country",
+      "grape"
+     ]
+    },
+    {
+     "id": 84692,
+     "title": "Velocity Wine Cellars 2005 Velocity Red Red (Rogue Valley)",
+     "variety": "Red Blend",
+     "price": 25,
+     "misses": [
+      "country",
+      "grape"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "group": "follow-up",
+   "set": "tune",
+   "question": "What about a Riesling?",
+   "found": 6,
+   "fit": 0,
+   "share": 0.0,
+   "hit": false,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 15235,
+     "title": "Robert Weil 2015 Kiedrich Gräfenberg Trockenbeerenauslese Riesling (Rheingau)",
+     "variety": "Riesling",
+     "price": 775,
+     "misses": [
+      "price"
+     ]
+    },
+    {
+     "id": 322,
+     "title": "Robert Weil 2014 Kiedrich Gräfenberg Trockenbeerenauslese Riesling (Rheingau)",
+     "variety": "Riesling",
+     "price": 775,
+     "misses": [
+      "price"
+     ]
+    },
+    {
+     "id": 59723,
+     "title": "Schloss Johannisberger 2006 Trockenbeerenauslese Goldlack Riesling (Rheingau)",
+     "variety": "Riesling",
+     "price": 486,
+     "misses": [
+      "price"
+     ]
+    },
+    {
+     "id": 78932,
+     "title": "René Muré 2015 Clos Saint Landelin Vorbourg Grand Cru Riesling (Alsace)",
+     "variety": "Riesling",
+     "price": 50,
+     "misses": [
+      "price"
+     ]
+    },
+    {
+     "id": 78933,
+     "title": "Domaine Ostertag 2015 Muenchberg Grand Cru Riesling (Alsace)",
+     "variety": "Riesling",
+     "price": 66,
+     "misses": [
+      "price"
+     ]
+    },
+    {
+     "id": 78934,
+     "title": "Domaine Zind-Humbrecht 2015 Clos Saint Urbain Rangen de Thann Grand Cru Riesling (Alsace)",
+     "variety": "Riesling",
+     "price": 120,
+     "misses": [
+      "price"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "group": "follow-up",
+   "set": "check",
+   "question": "Show me ones from a different region",
+   "found": 6,
+   "fit": 3,
+   "share": 0.5,
+   "hit": true,
+   "perfect": false,
+   "wines": [
+    {
+     "id": 4207,
+     "title": "Wayfarer 2014 Wayfarer Vineyard Pinot Noir (Fort Ross-Seaview)",
+     "variety": "Pinot Noir",
+     "price": 90,
+     "misses": []
+    },
+    {
+     "id": 28656,
+     "title": "Anaba 2014 Dutton Ranch Chardonnay (Sonoma Coast)",
+     "variety": "Chardonnay",
+     "price": 42,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 24420,
+     "title": "Notre Vin 2006 Clos Madeleine Pinot Noir (Sonoma Coast)",
+     "variety": "Pinot Noir",
+     "price": 90,
+     "misses": []
+    },
+    {
+     "id": 1924,
+     "title": "G D Vajra 2006 Luigi Baudana Cerretta  (Barolo)",
+     "variety": "Nebbiolo",
+     "price": 85,
+     "misses": [
+      "grape"
+     ]
+    },
+    {
+     "id": 10659,
+     "title": "Sean Thackrey 2010 Cassiopeia Wentzel Vineyard Clone 114 Pinot Noir (Anderson Valley)",
+     "variety": "Pinot Noir",
+     "price": 45,
+     "misses": []
+    },
+    {
+     "id": 13221,
+     "title": "Aberrant Cellars 2014 Confero Pinot Noir (Willamette Valley)",
+     "variety": "Pinot Noir",
+     "price": 29,
+     "misses": [
+      "not_place"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -105,6 +105,12 @@ def server_error(_e):
     return jsonify({"error": GENERIC_ERROR}), 500
 
 
+def json_body() -> dict:
+    """What was sent, or nothing if it isn't a JSON object: bad input is the sender's error, not ours."""
+    data = request.get_json(silent=True)
+    return data if isinstance(data, dict) else {}
+
+
 @app.route("/api/health", methods=["GET"])
 @limiter.exempt
 def health():
@@ -117,8 +123,7 @@ def health():
 @limiter.limit("10 per minute;100 per day")
 @ai_budget
 def chat():
-    data = request.get_json(silent=True)
-    data = data if isinstance(data, dict) else {}
+    data = json_body()
     try:
         messages = clean_messages(data.get("messages"))
     except BadRequest as e:
@@ -139,8 +144,8 @@ def _list_param(name):
 def wines():
     try:
         # Skipping very far into the list times out; the Explorer stops at the same page.
-        page = min(max(int(request.args.get("page", 1)), 1), 100)
-        page_size = min(max(int(request.args.get("page_size", 24)), 1), 100)
+        page = min(max(request.args.get("page", 1, type=int), 1), 100)
+        page_size = min(max(request.args.get("page_size", 24, type=int), 1), 100)
         price_min = request.args.get("price_min", type=float)
         price_max = request.args.get("price_max", type=float)
 
@@ -249,7 +254,7 @@ def practice_note():
 @ai_budget
 def simulate():
     """Winemaking simulator: find the real wine closest to a described style."""
-    description = str((request.get_json(silent=True) or {}).get("description", ""))[:600]
+    description = str(json_body().get("description", ""))[:600]
     if len(description) < 20:
         return jsonify({"error": "description is too short"}), 400
     try:
@@ -308,7 +313,7 @@ def community_options():
 @app.route("/api/communities", methods=["POST"])
 @limiter.limit("5 per hour")
 def submit_community_route():
-    data = request.json or {}
+    data = json_body()
     # Honeypot: real people never see or fill this field.
     if data.get("website_confirm"):
         return jsonify({"ok": True}), 201
