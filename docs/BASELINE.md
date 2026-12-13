@@ -7,7 +7,7 @@ Measured on 13 December 2026, before any performance work. Raw timings are in [b
 - The real Flask app ran on a laptop and used the live Supabase database (`us-east-1`). The visitor limits were off.
 - Requests went one at a time, so this says nothing about many visitors at once (Phase 5).
 - 50 requests per database test and 30 chat messages (10 conversations of 3).
-- p50 is the typical request. p95 is the slow end: with 50 requests it is the third slowest, so treat it as rough.
+- p50 is the typical request. p95 is the slow end: with 50 requests it is the third slowest, so treat it as rough. Failed requests are counted under errors and left out of the times.
 - Times include the laptop's distance to the database. The simplest request, reading one wine, takes 61 ms and is the practical floor. Numbers from a host near the database will differ.
 - The app used the public read-only database key, which stops any query after 3 seconds.
 
