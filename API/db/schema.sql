@@ -29,7 +29,9 @@ create table if not exists public.wines (
 create index if not exists wines_variety_idx on public.wines (variety);
 create index if not exists wines_country_idx on public.wines (country);
 create index if not exists wines_points_idx  on public.wines (points desc);
-create index if not exists wines_price_idx   on public.wines (price);
+create index if not exists wines_price_id_idx on public.wines (price, id);
+-- Holds everything a country + price filter needs to sort and count.
+create index if not exists wines_country_points_id_price_idx on public.wines (country, points desc, id, price);
 
 -- Index-only counts/offsets for the games (Blind Guess, Grape Match, Higher or
 -- Lower). Without these the counts read the whole table and exceed the public

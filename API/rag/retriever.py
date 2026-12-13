@@ -285,10 +285,10 @@ def list_wines(
     else:
         query = client.table("wines").select(PUBLIC_COLUMNS, count="exact")
 
-    if variety:
-        query = query.in_("variety", variety)
-    if country:
-        query = query.in_("country", country)
+    for column, values in (("variety", variety), ("country", country)):
+        if values:
+            # A list, even of one, stops Postgres reading the index in sorted order.
+            query = query.eq(column, values[0]) if len(values) == 1 else query.in_(column, values)
     if price_min is not None:
         query = query.gte("price", price_min)
     if price_max is not None:

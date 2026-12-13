@@ -141,11 +141,17 @@ def run_vectors(n: int) -> dict:
         "vector_50_candidates": lambda i: (None, None, None, 50),
         "vector_country": lambda i: (None, COUNTRIES[i % 10], None, 50),
         "vector_grape_country_price": lambda i: (GRAPES[i % 10], COUNTRIES[i // 10 % 10], 30.0, 50),
+        "vector_grape": lambda i: (GRAPES[i % 10], None, None, 50),
+        "vector_country_related": lambda i: (None, COUNTRIES[i % 10], None, 50),
     }
+    # A real question about Spain sits near Spanish wines, so use one as the stand-in.
+    wines = retriever.get_supabase_client().table("wines")
+    related = [wines.select("id,embedding").eq("country", COUNTRIES[i % 10]).order("points", desc=True).order("id")
+               .range(37 * i, 37 * i).execute().data[0] for i in range(n)]
     results = {}
     for name, kind in kinds.items():
         runs = []
-        for i, row in enumerate(rows):
+        for i, row in enumerate(related if name == "vector_country_related" else rows):
             variety, country, price, count = kind(i)
             start = time.perf_counter()
             try:
@@ -155,8 +161,9 @@ def run_vectors(n: int) -> dict:
                 found, status = [], str(e)[:200]
             runs.append({"status": status, "ms": round((time.perf_counter() - start) * 1000, 1), "found": len(found)})
         ok = [r["ms"] for r in runs if r["status"] == 200]
-        results[name] = {"n": len(runs), "errors": len(runs) - len(ok), **percentile_row(ok), "runs": runs}
-        print(f"{name:32} n={len(runs)} errors={len(runs) - len(ok)} {percentile_row(ok)}", flush=True)
+        short = sum(r["status"] == 200 and r["found"] < retriever.TOP_K for r in runs)
+        results[name] = {"n": len(runs), "errors": len(runs) - len(ok), "under_6_wines": short, **percentile_row(ok), "runs": runs}
+        print(f"{name:32} n={len(runs)} errors={len(runs) - len(ok)} under_6_wines={short} {percentile_row(ok)}", flush=True)
     return results
 
 

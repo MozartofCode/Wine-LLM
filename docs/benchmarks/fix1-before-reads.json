@@ -1,0 +1,2077 @@
+{
+ "started": "2026-12-13T21:02:47+00:00",
+ "results": {
+  "explore_default": {
+   "n": 50,
+   "errors": 0,
+   "p50": 154,
+   "p95": 311,
+   "max": 510,
+   "runs": [
+    {
+     "path": "/api/wines?page=1",
+     "status": 200,
+     "ms": 509.8
+    },
+    {
+     "path": "/api/wines?page=2",
+     "status": 200,
+     "ms": 161.4
+    },
+    {
+     "path": "/api/wines?page=3",
+     "status": 200,
+     "ms": 175.2
+    },
+    {
+     "path": "/api/wines?page=4",
+     "status": 200,
+     "ms": 152.6
+    },
+    {
+     "path": "/api/wines?page=5",
+     "status": 200,
+     "ms": 284.4
+    },
+    {
+     "path": "/api/wines?page=1",
+     "status": 200,
+     "ms": 153.6
+    },
+    {
+     "path": "/api/wines?page=2",
+     "status": 200,
+     "ms": 179.0
+    },
+    {
+     "path": "/api/wines?page=3",
+     "status": 200,
+     "ms": 303.3
+    },
+    {
+     "path": "/api/wines?page=4",
+     "status": 200,
+     "ms": 153.4
+    },
+    {
+     "path": "/api/wines?page=5",
+     "status": 200,
+     "ms": 154.3
+    },
+    {
+     "path": "/api/wines?page=1",
+     "status": 200,
+     "ms": 158.5
+    },
+    {
+     "path": "/api/wines?page=2",
+     "status": 200,
+     "ms": 118.6
+    },
+    {
+     "path": "/api/wines?page=3",
+     "status": 200,
+     "ms": 183.1
+    },
+    {
+     "path": "/api/wines?page=4",
+     "status": 200,
+     "ms": 226.5
+    },
+    {
+     "path": "/api/wines?page=5",
+     "status": 200,
+     "ms": 154.3
+    },
+    {
+     "path": "/api/wines?page=1",
+     "status": 200,
+     "ms": 102.8
+    },
+    {
+     "path": "/api/wines?page=2",
+     "status": 200,
+     "ms": 151.3
+    },
+    {
+     "path": "/api/wines?page=3",
+     "status": 200,
+     "ms": 204.5
+    },
+    {
+     "path": "/api/wines?page=4",
+     "status": 200,
+     "ms": 138.7
+    },
+    {
+     "path": "/api/wines?page=5",
+     "status": 200,
+     "ms": 168.1
+    },
+    {
+     "path": "/api/wines?page=1",
+     "status": 200,
+     "ms": 209.7
+    },
+    {
+     "path": "/api/wines?page=2",
+     "status": 200,
+     "ms": 96.8
+    },
+    {
+     "path": "/api/wines?page=3",
+     "status": 200,
+     "ms": 135.1
+    },
+    {
+     "path": "/api/wines?page=4",
+     "status": 200,
+     "ms": 81.8
+    },
+    {
+     "path": "/api/wines?page=5",
+     "status": 200,
+     "ms": 175.1
+    },
+    {
+     "path": "/api/wines?page=1",
+     "status": 200,
+     "ms": 120.3
+    },
+    {
+     "path": "/api/wines?page=2",
+     "status": 200,
+     "ms": 102.5
+    },
+    {
+     "path": "/api/wines?page=3",
+     "status": 200,
+     "ms": 203.9
+    },
+    {
+     "path": "/api/wines?page=4",
+     "status": 200,
+     "ms": 154.5
+    },
+    {
+     "path": "/api/wines?page=5",
+     "status": 200,
+     "ms": 145.5
+    },
+    {
+     "path": "/api/wines?page=1",
+     "status": 200,
+     "ms": 428.0
+    },
+    {
+     "path": "/api/wines?page=2",
+     "status": 200,
+     "ms": 90.3
+    },
+    {
+     "path": "/api/wines?page=3",
+     "status": 200,
+     "ms": 220.3
+    },
+    {
+     "path": "/api/wines?page=4",
+     "status": 200,
+     "ms": 156.9
+    },
+    {
+     "path": "/api/wines?page=5",
+     "status": 200,
+     "ms": 85.5
+    },
+    {
+     "path": "/api/wines?page=1",
+     "status": 200,
+     "ms": 87.3
+    },
+    {
+     "path": "/api/wines?page=2",
+     "status": 200,
+     "ms": 134.0
+    },
+    {
+     "path": "/api/wines?page=3",
+     "status": 200,
+     "ms": 135.7
+    },
+    {
+     "path": "/api/wines?page=4",
+     "status": 200,
+     "ms": 175.3
+    },
+    {
+     "path": "/api/wines?page=5",
+     "status": 200,
+     "ms": 156.7
+    },
+    {
+     "path": "/api/wines?page=1",
+     "status": 200,
+     "ms": 154.5
+    },
+    {
+     "path": "/api/wines?page=2",
+     "status": 200,
+     "ms": 153.6
+    },
+    {
+     "path": "/api/wines?page=3",
+     "status": 200,
+     "ms": 178.6
+    },
+    {
+     "path": "/api/wines?page=4",
+     "status": 200,
+     "ms": 156.2
+    },
+    {
+     "path": "/api/wines?page=5",
+     "status": 200,
+     "ms": 153.6
+    },
+    {
+     "path": "/api/wines?page=1",
+     "status": 200,
+     "ms": 98.0
+    },
+    {
+     "path": "/api/wines?page=2",
+     "status": 200,
+     "ms": 162.0
+    },
+    {
+     "path": "/api/wines?page=3",
+     "status": 200,
+     "ms": 183.8
+    },
+    {
+     "path": "/api/wines?page=4",
+     "status": 200,
+     "ms": 273.5
+    },
+    {
+     "path": "/api/wines?page=5",
+     "status": 200,
+     "ms": 311.2
+    }
+   ]
+  },
+  "explore_page_100": {
+   "n": 50,
+   "errors": 0,
+   "p50": 98,
+   "p95": 1095,
+   "max": 2160,
+   "runs": [
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 1530.0
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 2159.8
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 1095.2
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 101.4
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 92.5
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 120.7
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 99.5
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 95.1
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 98.9
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 102.0
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 100.9
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 84.8
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 102.8
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 92.2
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 94.7
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 98.4
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 98.7
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 91.8
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 98.3
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 92.4
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 149.6
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 100.4
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 91.6
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 90.8
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 90.8
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 112.3
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 121.9
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 89.8
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 95.6
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 87.5
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 98.0
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 110.6
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 87.9
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 85.1
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 85.1
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 93.0
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 102.5
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 103.3
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 89.1
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 90.8
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 88.5
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 127.7
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 103.3
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 88.3
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 98.6
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 92.6
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 88.8
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_desc",
+     "status": 200,
+     "ms": 106.7
+    },
+    {
+     "path": "/api/wines?page=100&sort=points_desc",
+     "status": 200,
+     "ms": 98.8
+    },
+    {
+     "path": "/api/wines?page=100&sort=price_asc",
+     "status": 200,
+     "ms": 90.5
+    }
+   ]
+  },
+  "explore_grape": {
+   "n": 50,
+   "errors": 0,
+   "p50": 83,
+   "p95": 810,
+   "max": 997,
+   "runs": [
+    {
+     "path": "/api/wines?variety=Pinot+Noir&page=1",
+     "status": 200,
+     "ms": 89.8
+    },
+    {
+     "path": "/api/wines?variety=Chardonnay&page=1",
+     "status": 200,
+     "ms": 80.7
+    },
+    {
+     "path": "/api/wines?variety=Malbec&page=1",
+     "status": 200,
+     "ms": 89.3
+    },
+    {
+     "path": "/api/wines?variety=Riesling&page=1",
+     "status": 200,
+     "ms": 71.2
+    },
+    {
+     "path": "/api/wines?variety=Merlot&page=1",
+     "status": 200,
+     "ms": 86.9
+    },
+    {
+     "path": "/api/wines?variety=Syrah&page=1",
+     "status": 200,
+     "ms": 76.1
+    },
+    {
+     "path": "/api/wines?variety=Nebbiolo&page=1",
+     "status": 200,
+     "ms": 80.7
+    },
+    {
+     "path": "/api/wines?variety=Zinfandel&page=1",
+     "status": 200,
+     "ms": 79.7
+    },
+    {
+     "path": "/api/wines?variety=Gamay&page=1",
+     "status": 200,
+     "ms": 582.3
+    },
+    {
+     "path": "/api/wines?variety=Viognier&page=1",
+     "status": 200,
+     "ms": 809.5
+    },
+    {
+     "path": "/api/wines?variety=Pinot+Noir&page=2",
+     "status": 200,
+     "ms": 88.1
+    },
+    {
+     "path": "/api/wines?variety=Chardonnay&page=2",
+     "status": 200,
+     "ms": 77.9
+    },
+    {
+     "path": "/api/wines?variety=Malbec&page=2",
+     "status": 200,
+     "ms": 84.4
+    },
+    {
+     "path": "/api/wines?variety=Riesling&page=2",
+     "status": 200,
+     "ms": 81.7
+    },
+    {
+     "path": "/api/wines?variety=Merlot&page=2",
+     "status": 200,
+     "ms": 130.3
+    },
+    {
+     "path": "/api/wines?variety=Syrah&page=2",
+     "status": 200,
+     "ms": 83.0
+    },
+    {
+     "path": "/api/wines?variety=Nebbiolo&page=2",
+     "status": 200,
+     "ms": 78.4
+    },
+    {
+     "path": "/api/wines?variety=Zinfandel&page=2",
+     "status": 200,
+     "ms": 137.6
+    },
+    {
+     "path": "/api/wines?variety=Gamay&page=2",
+     "status": 200,
+     "ms": 77.6
+    },
+    {
+     "path": "/api/wines?variety=Viognier&page=2",
+     "status": 200,
+     "ms": 78.2
+    },
+    {
+     "path": "/api/wines?variety=Pinot+Noir&page=3",
+     "status": 200,
+     "ms": 164.0
+    },
+    {
+     "path": "/api/wines?variety=Chardonnay&page=3",
+     "status": 200,
+     "ms": 78.8
+    },
+    {
+     "path": "/api/wines?variety=Malbec&page=3",
+     "status": 200,
+     "ms": 88.2
+    },
+    {
+     "path": "/api/wines?variety=Riesling&page=3",
+     "status": 200,
+     "ms": 79.4
+    },
+    {
+     "path": "/api/wines?variety=Merlot&page=3",
+     "status": 200,
+     "ms": 943.9
+    },
+    {
+     "path": "/api/wines?variety=Syrah&page=3",
+     "status": 200,
+     "ms": 97.6
+    },
+    {
+     "path": "/api/wines?variety=Nebbiolo&page=3",
+     "status": 200,
+     "ms": 112.8
+    },
+    {
+     "path": "/api/wines?variety=Zinfandel&page=3",
+     "status": 200,
+     "ms": 119.2
+    },
+    {
+     "path": "/api/wines?variety=Gamay&page=3",
+     "status": 200,
+     "ms": 96.8
+    },
+    {
+     "path": "/api/wines?variety=Viognier&page=3",
+     "status": 200,
+     "ms": 135.9
+    },
+    {
+     "path": "/api/wines?variety=Pinot+Noir&page=4",
+     "status": 200,
+     "ms": 78.2
+    },
+    {
+     "path": "/api/wines?variety=Chardonnay&page=4",
+     "status": 200,
+     "ms": 79.6
+    },
+    {
+     "path": "/api/wines?variety=Malbec&page=4",
+     "status": 200,
+     "ms": 90.0
+    },
+    {
+     "path": "/api/wines?variety=Riesling&page=4",
+     "status": 200,
+     "ms": 80.5
+    },
+    {
+     "path": "/api/wines?variety=Merlot&page=4",
+     "status": 200,
+     "ms": 81.3
+    },
+    {
+     "path": "/api/wines?variety=Syrah&page=4",
+     "status": 200,
+     "ms": 79.8
+    },
+    {
+     "path": "/api/wines?variety=Nebbiolo&page=4",
+     "status": 200,
+     "ms": 996.8
+    },
+    {
+     "path": "/api/wines?variety=Zinfandel&page=4",
+     "status": 200,
+     "ms": 386.8
+    },
+    {
+     "path": "/api/wines?variety=Gamay&page=4",
+     "status": 200,
+     "ms": 89.0
+    },
+    {
+     "path": "/api/wines?variety=Viognier&page=4",
+     "status": 200,
+     "ms": 77.1
+    },
+    {
+     "path": "/api/wines?variety=Pinot+Noir&page=5",
+     "status": 200,
+     "ms": 75.0
+    },
+    {
+     "path": "/api/wines?variety=Chardonnay&page=5",
+     "status": 200,
+     "ms": 78.8
+    },
+    {
+     "path": "/api/wines?variety=Malbec&page=5",
+     "status": 200,
+     "ms": 84.2
+    },
+    {
+     "path": "/api/wines?variety=Riesling&page=5",
+     "status": 200,
+     "ms": 83.2
+    },
+    {
+     "path": "/api/wines?variety=Merlot&page=5",
+     "status": 200,
+     "ms": 85.2
+    },
+    {
+     "path": "/api/wines?variety=Syrah&page=5",
+     "status": 200,
+     "ms": 88.7
+    },
+    {
+     "path": "/api/wines?variety=Nebbiolo&page=5",
+     "status": 200,
+     "ms": 83.2
+    },
+    {
+     "path": "/api/wines?variety=Zinfandel&page=5",
+     "status": 200,
+     "ms": 77.5
+    },
+    {
+     "path": "/api/wines?variety=Gamay&page=5",
+     "status": 200,
+     "ms": 82.9
+    },
+    {
+     "path": "/api/wines?variety=Viognier&page=5",
+     "status": 200,
+     "ms": 80.1
+    }
+   ]
+  },
+  "explore_country": {
+   "n": 50,
+   "errors": 0,
+   "p50": 87,
+   "p95": 804,
+   "max": 1272,
+   "runs": [
+    {
+     "path": "/api/wines?country=US&page=1",
+     "status": 200,
+     "ms": 94.7
+    },
+    {
+     "path": "/api/wines?country=France&page=1",
+     "status": 200,
+     "ms": 91.2
+    },
+    {
+     "path": "/api/wines?country=Italy&page=1",
+     "status": 200,
+     "ms": 106.0
+    },
+    {
+     "path": "/api/wines?country=Spain&page=1",
+     "status": 200,
+     "ms": 97.5
+    },
+    {
+     "path": "/api/wines?country=Portugal&page=1",
+     "status": 200,
+     "ms": 79.1
+    },
+    {
+     "path": "/api/wines?country=Chile&page=1",
+     "status": 200,
+     "ms": 88.2
+    },
+    {
+     "path": "/api/wines?country=Argentina&page=1",
+     "status": 200,
+     "ms": 278.7
+    },
+    {
+     "path": "/api/wines?country=Austria&page=1",
+     "status": 200,
+     "ms": 86.9
+    },
+    {
+     "path": "/api/wines?country=Australia&page=1",
+     "status": 200,
+     "ms": 80.3
+    },
+    {
+     "path": "/api/wines?country=Germany&page=1",
+     "status": 200,
+     "ms": 81.2
+    },
+    {
+     "path": "/api/wines?country=US&page=2",
+     "status": 200,
+     "ms": 87.1
+    },
+    {
+     "path": "/api/wines?country=France&page=2",
+     "status": 200,
+     "ms": 78.2
+    },
+    {
+     "path": "/api/wines?country=Italy&page=2",
+     "status": 200,
+     "ms": 83.5
+    },
+    {
+     "path": "/api/wines?country=Spain&page=2",
+     "status": 200,
+     "ms": 73.5
+    },
+    {
+     "path": "/api/wines?country=Portugal&page=2",
+     "status": 200,
+     "ms": 85.1
+    },
+    {
+     "path": "/api/wines?country=Chile&page=2",
+     "status": 200,
+     "ms": 111.3
+    },
+    {
+     "path": "/api/wines?country=Argentina&page=2",
+     "status": 200,
+     "ms": 110.1
+    },
+    {
+     "path": "/api/wines?country=Austria&page=2",
+     "status": 200,
+     "ms": 80.1
+    },
+    {
+     "path": "/api/wines?country=Australia&page=2",
+     "status": 200,
+     "ms": 82.7
+    },
+    {
+     "path": "/api/wines?country=Germany&page=2",
+     "status": 200,
+     "ms": 85.0
+    },
+    {
+     "path": "/api/wines?country=US&page=3",
+     "status": 200,
+     "ms": 105.3
+    },
+    {
+     "path": "/api/wines?country=France&page=3",
+     "status": 200,
+     "ms": 79.1
+    },
+    {
+     "path": "/api/wines?country=Italy&page=3",
+     "status": 200,
+     "ms": 81.7
+    },
+    {
+     "path": "/api/wines?country=Spain&page=3",
+     "status": 200,
+     "ms": 81.2
+    },
+    {
+     "path": "/api/wines?country=Portugal&page=3",
+     "status": 200,
+     "ms": 86.4
+    },
+    {
+     "path": "/api/wines?country=Chile&page=3",
+     "status": 200,
+     "ms": 1271.5
+    },
+    {
+     "path": "/api/wines?country=Argentina&page=3",
+     "status": 200,
+     "ms": 96.3
+    },
+    {
+     "path": "/api/wines?country=Austria&page=3",
+     "status": 200,
+     "ms": 94.4
+    },
+    {
+     "path": "/api/wines?country=Australia&page=3",
+     "status": 200,
+     "ms": 76.1
+    },
+    {
+     "path": "/api/wines?country=Germany&page=3",
+     "status": 200,
+     "ms": 915.5
+    },
+    {
+     "path": "/api/wines?country=US&page=4",
+     "status": 200,
+     "ms": 95.0
+    },
+    {
+     "path": "/api/wines?country=France&page=4",
+     "status": 200,
+     "ms": 79.4
+    },
+    {
+     "path": "/api/wines?country=Italy&page=4",
+     "status": 200,
+     "ms": 86.8
+    },
+    {
+     "path": "/api/wines?country=Spain&page=4",
+     "status": 200,
+     "ms": 79.9
+    },
+    {
+     "path": "/api/wines?country=Portugal&page=4",
+     "status": 200,
+     "ms": 100.7
+    },
+    {
+     "path": "/api/wines?country=Chile&page=4",
+     "status": 200,
+     "ms": 89.2
+    },
+    {
+     "path": "/api/wines?country=Argentina&page=4",
+     "status": 200,
+     "ms": 91.6
+    },
+    {
+     "path": "/api/wines?country=Austria&page=4",
+     "status": 200,
+     "ms": 86.9
+    },
+    {
+     "path": "/api/wines?country=Australia&page=4",
+     "status": 200,
+     "ms": 803.5
+    },
+    {
+     "path": "/api/wines?country=Germany&page=4",
+     "status": 200,
+     "ms": 79.6
+    },
+    {
+     "path": "/api/wines?country=US&page=5",
+     "status": 200,
+     "ms": 84.3
+    },
+    {
+     "path": "/api/wines?country=France&page=5",
+     "status": 200,
+     "ms": 86.3
+    },
+    {
+     "path": "/api/wines?country=Italy&page=5",
+     "status": 200,
+     "ms": 88.0
+    },
+    {
+     "path": "/api/wines?country=Spain&page=5",
+     "status": 200,
+     "ms": 99.1
+    },
+    {
+     "path": "/api/wines?country=Portugal&page=5",
+     "status": 200,
+     "ms": 80.3
+    },
+    {
+     "path": "/api/wines?country=Chile&page=5",
+     "status": 200,
+     "ms": 91.6
+    },
+    {
+     "path": "/api/wines?country=Argentina&page=5",
+     "status": 200,
+     "ms": 88.4
+    },
+    {
+     "path": "/api/wines?country=Austria&page=5",
+     "status": 200,
+     "ms": 82.0
+    },
+    {
+     "path": "/api/wines?country=Australia&page=5",
+     "status": 200,
+     "ms": 85.1
+    },
+    {
+     "path": "/api/wines?country=Germany&page=5",
+     "status": 200,
+     "ms": 96.7
+    }
+   ]
+  },
+  "explore_grapes_country_price": {
+   "n": 50,
+   "errors": 0,
+   "p50": 109,
+   "p95": 928,
+   "max": 1743,
+   "runs": [
+    {
+     "path": "/api/wines?variety=Pinot+Noir&variety=Riesling&country=US&price_max=20",
+     "status": 200,
+     "ms": 958.2
+    },
+    {
+     "path": "/api/wines?variety=Chardonnay&variety=Merlot&country=US&price_max=30",
+     "status": 200,
+     "ms": 1742.9
+    },
+    {
+     "path": "/api/wines?variety=Malbec&variety=Syrah&country=US&price_max=40",
+     "status": 200,
+     "ms": 703.0
+    },
+    {
+     "path": "/api/wines?variety=Riesling&variety=Nebbiolo&country=US&price_max=50",
+     "status": 200,
+     "ms": 226.5
+    },
+    {
+     "path": "/api/wines?variety=Merlot&variety=Zinfandel&country=US&price_max=60",
+     "status": 200,
+     "ms": 779.9
+    },
+    {
+     "path": "/api/wines?variety=Syrah&variety=Gamay&country=US&price_max=70",
+     "status": 200,
+     "ms": 360.9
+    },
+    {
+     "path": "/api/wines?variety=Nebbiolo&variety=Viognier&country=US&price_max=80",
+     "status": 200,
+     "ms": 103.7
+    },
+    {
+     "path": "/api/wines?variety=Zinfandel&variety=Pinot+Noir&country=US&price_max=20",
+     "status": 200,
+     "ms": 149.5
+    },
+    {
+     "path": "/api/wines?variety=Gamay&variety=Chardonnay&country=US&price_max=30",
+     "status": 200,
+     "ms": 243.9
+    },
+    {
+     "path": "/api/wines?variety=Viognier&variety=Malbec&country=US&price_max=40",
+     "status": 200,
+     "ms": 152.7
+    },
+    {
+     "path": "/api/wines?variety=Pinot+Noir&variety=Riesling&country=France&price_max=50",
+     "status": 200,
+     "ms": 696.8
+    },
+    {
+     "path": "/api/wines?variety=Chardonnay&variety=Merlot&country=France&price_max=60",
+     "status": 200,
+     "ms": 928.1
+    },
+    {
+     "path": "/api/wines?variety=Malbec&variety=Syrah&country=France&price_max=70",
+     "status": 200,
+     "ms": 298.0
+    },
+    {
+     "path": "/api/wines?variety=Riesling&variety=Nebbiolo&country=France&price_max=80",
+     "status": 200,
+     "ms": 101.9
+    },
+    {
+     "path": "/api/wines?variety=Merlot&variety=Zinfandel&country=France&price_max=20",
+     "status": 200,
+     "ms": 86.5
+    },
+    {
+     "path": "/api/wines?variety=Syrah&variety=Gamay&country=France&price_max=30",
+     "status": 200,
+     "ms": 225.7
+    },
+    {
+     "path": "/api/wines?variety=Nebbiolo&variety=Viognier&country=France&price_max=40",
+     "status": 200,
+     "ms": 92.4
+    },
+    {
+     "path": "/api/wines?variety=Zinfandel&variety=Pinot+Noir&country=France&price_max=50",
+     "status": 200,
+     "ms": 91.1
+    },
+    {
+     "path": "/api/wines?variety=Gamay&variety=Chardonnay&country=France&price_max=60",
+     "status": 200,
+     "ms": 102.7
+    },
+    {
+     "path": "/api/wines?variety=Viognier&variety=Malbec&country=France&price_max=70",
+     "status": 200,
+     "ms": 83.0
+    },
+    {
+     "path": "/api/wines?variety=Pinot+Noir&variety=Riesling&country=Italy&price_max=80",
+     "status": 200,
+     "ms": 111.5
+    },
+    {
+     "path": "/api/wines?variety=Chardonnay&variety=Merlot&country=Italy&price_max=20",
+     "status": 200,
+     "ms": 147.2
+    },
+    {
+     "path": "/api/wines?variety=Malbec&variety=Syrah&country=Italy&price_max=30",
+     "status": 200,
+     "ms": 109.0
+    },
+    {
+     "path": "/api/wines?variety=Riesling&variety=Nebbiolo&country=Italy&price_max=40",
+     "status": 200,
+     "ms": 210.6
+    },
+    {
+     "path": "/api/wines?variety=Merlot&variety=Zinfandel&country=Italy&price_max=50",
+     "status": 200,
+     "ms": 179.9
+    },
+    {
+     "path": "/api/wines?variety=Syrah&variety=Gamay&country=Italy&price_max=60",
+     "status": 200,
+     "ms": 117.8
+    },
+    {
+     "path": "/api/wines?variety=Nebbiolo&variety=Viognier&country=Italy&price_max=70",
+     "status": 200,
+     "ms": 291.7
+    },
+    {
+     "path": "/api/wines?variety=Zinfandel&variety=Pinot+Noir&country=Italy&price_max=80",
+     "status": 200,
+     "ms": 119.1
+    },
+    {
+     "path": "/api/wines?variety=Gamay&variety=Chardonnay&country=Italy&price_max=20",
+     "status": 200,
+     "ms": 92.5
+    },
+    {
+     "path": "/api/wines?variety=Viognier&variety=Malbec&country=Italy&price_max=30",
+     "status": 200,
+     "ms": 101.9
+    },
+    {
+     "path": "/api/wines?variety=Pinot+Noir&variety=Riesling&country=Spain&price_max=40",
+     "status": 200,
+     "ms": 89.6
+    },
+    {
+     "path": "/api/wines?variety=Chardonnay&variety=Merlot&country=Spain&price_max=50",
+     "status": 200,
+     "ms": 115.2
+    },
+    {
+     "path": "/api/wines?variety=Malbec&variety=Syrah&country=Spain&price_max=60",
+     "status": 200,
+     "ms": 108.8
+    },
+    {
+     "path": "/api/wines?variety=Riesling&variety=Nebbiolo&country=Spain&price_max=70",
+     "status": 200,
+     "ms": 92.9
+    },
+    {
+     "path": "/api/wines?variety=Merlot&variety=Zinfandel&country=Spain&price_max=80",
+     "status": 200,
+     "ms": 88.5
+    },
+    {
+     "path": "/api/wines?variety=Syrah&variety=Gamay&country=Spain&price_max=20",
+     "status": 200,
+     "ms": 90.6
+    },
+    {
+     "path": "/api/wines?variety=Nebbiolo&variety=Viognier&country=Spain&price_max=30",
+     "status": 200,
+     "ms": 95.4
+    },
+    {
+     "path": "/api/wines?variety=Zinfandel&variety=Pinot+Noir&country=Spain&price_max=40",
+     "status": 200,
+     "ms": 131.7
+    },
+    {
+     "path": "/api/wines?variety=Gamay&variety=Chardonnay&country=Spain&price_max=50",
+     "status": 200,
+     "ms": 77.2
+    },
+    {
+     "path": "/api/wines?variety=Viognier&variety=Malbec&country=Spain&price_max=60",
+     "status": 200,
+     "ms": 84.5
+    },
+    {
+     "path": "/api/wines?variety=Pinot+Noir&variety=Riesling&country=Portugal&price_max=70",
+     "status": 200,
+     "ms": 136.4
+    },
+    {
+     "path": "/api/wines?variety=Chardonnay&variety=Merlot&country=Portugal&price_max=80",
+     "status": 200,
+     "ms": 98.1
+    },
+    {
+     "path": "/api/wines?variety=Malbec&variety=Syrah&country=Portugal&price_max=20",
+     "status": 200,
+     "ms": 87.4
+    },
+    {
+     "path": "/api/wines?variety=Riesling&variety=Nebbiolo&country=Portugal&price_max=30",
+     "status": 200,
+     "ms": 88.5
+    },
+    {
+     "path": "/api/wines?variety=Merlot&variety=Zinfandel&country=Portugal&price_max=40",
+     "status": 200,
+     "ms": 78.2
+    },
+    {
+     "path": "/api/wines?variety=Syrah&variety=Gamay&country=Portugal&price_max=50",
+     "status": 200,
+     "ms": 167.3
+    },
+    {
+     "path": "/api/wines?variety=Nebbiolo&variety=Viognier&country=Portugal&price_max=60",
+     "status": 200,
+     "ms": 76.5
+    },
+    {
+     "path": "/api/wines?variety=Zinfandel&variety=Pinot+Noir&country=Portugal&price_max=70",
+     "status": 200,
+     "ms": 90.0
+    },
+    {
+     "path": "/api/wines?variety=Gamay&variety=Chardonnay&country=Portugal&price_max=80",
+     "status": 200,
+     "ms": 88.7
+    },
+    {
+     "path": "/api/wines?variety=Viognier&variety=Malbec&country=Portugal&price_max=20",
+     "status": 200,
+     "ms": 90.5
+    }
+   ]
+  },
+  "explore_one_country_price": {
+   "n": 50,
+   "errors": 2,
+   "p50": 160,
+   "p95": 2056,
+   "max": 2136,
+   "runs": [
+    {
+     "path": "/api/wines?country=US&price_min=10&price_max=30",
+     "status": 500,
+     "ms": 3151.6
+    },
+    {
+     "path": "/api/wines?country=France&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 2055.5
+    },
+    {
+     "path": "/api/wines?country=Italy&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 2101.1
+    },
+    {
+     "path": "/api/wines?country=Spain&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 1268.8
+    },
+    {
+     "path": "/api/wines?country=Portugal&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 593.6
+    },
+    {
+     "path": "/api/wines?country=Chile&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 826.3
+    },
+    {
+     "path": "/api/wines?country=Argentina&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 715.2
+    },
+    {
+     "path": "/api/wines?country=Austria&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 453.3
+    },
+    {
+     "path": "/api/wines?country=Australia&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 470.8
+    },
+    {
+     "path": "/api/wines?country=Germany&price_min=10&price_max=30",
+     "status": 200,
+     "ms": 407.0
+    },
+    {
+     "path": "/api/wines?country=US&price_min=15&price_max=40",
+     "status": 500,
+     "ms": 3137.4
+    },
+    {
+     "path": "/api/wines?country=France&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 1576.9
+    },
+    {
+     "path": "/api/wines?country=Italy&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 1225.2
+    },
+    {
+     "path": "/api/wines?country=Spain&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 613.7
+    },
+    {
+     "path": "/api/wines?country=Portugal&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 388.5
+    },
+    {
+     "path": "/api/wines?country=Chile&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 191.5
+    },
+    {
+     "path": "/api/wines?country=Argentina&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 217.9
+    },
+    {
+     "path": "/api/wines?country=Austria&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 260.2
+    },
+    {
+     "path": "/api/wines?country=Australia&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 240.4
+    },
+    {
+     "path": "/api/wines?country=Germany&price_min=15&price_max=40",
+     "status": 200,
+     "ms": 204.8
+    },
+    {
+     "path": "/api/wines?country=US&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 2136.5
+    },
+    {
+     "path": "/api/wines?country=France&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 206.1
+    },
+    {
+     "path": "/api/wines?country=Italy&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 187.7
+    },
+    {
+     "path": "/api/wines?country=Spain&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 128.5
+    },
+    {
+     "path": "/api/wines?country=Portugal&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 123.9
+    },
+    {
+     "path": "/api/wines?country=Chile&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 124.7
+    },
+    {
+     "path": "/api/wines?country=Argentina&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 119.1
+    },
+    {
+     "path": "/api/wines?country=Austria&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 124.4
+    },
+    {
+     "path": "/api/wines?country=Australia&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 118.0
+    },
+    {
+     "path": "/api/wines?country=Germany&price_min=20&price_max=50",
+     "status": 200,
+     "ms": 115.2
+    },
+    {
+     "path": "/api/wines?country=US&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 319.6
+    },
+    {
+     "path": "/api/wines?country=France&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 145.6
+    },
+    {
+     "path": "/api/wines?country=Italy&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 160.2
+    },
+    {
+     "path": "/api/wines?country=Spain&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 174.1
+    },
+    {
+     "path": "/api/wines?country=Portugal&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 96.6
+    },
+    {
+     "path": "/api/wines?country=Chile&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 108.9
+    },
+    {
+     "path": "/api/wines?country=Argentina&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 117.4
+    },
+    {
+     "path": "/api/wines?country=Austria&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 109.3
+    },
+    {
+     "path": "/api/wines?country=Australia&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 99.6
+    },
+    {
+     "path": "/api/wines?country=Germany&price_min=25&price_max=60",
+     "status": 200,
+     "ms": 95.9
+    },
+    {
+     "path": "/api/wines?country=US&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 229.2
+    },
+    {
+     "path": "/api/wines?country=France&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 140.9
+    },
+    {
+     "path": "/api/wines?country=Italy&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 147.4
+    },
+    {
+     "path": "/api/wines?country=Spain&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 108.8
+    },
+    {
+     "path": "/api/wines?country=Portugal&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 120.3
+    },
+    {
+     "path": "/api/wines?country=Chile&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 116.4
+    },
+    {
+     "path": "/api/wines?country=Argentina&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 94.8
+    },
+    {
+     "path": "/api/wines?country=Austria&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 95.5
+    },
+    {
+     "path": "/api/wines?country=Australia&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 118.4
+    },
+    {
+     "path": "/api/wines?country=Germany&price_min=30&price_max=70",
+     "status": 200,
+     "ms": 100.5
+    }
+   ]
+  },
+  "explore_price_sorted": {
+   "n": 50,
+   "errors": 0,
+   "p50": 102,
+   "p95": 254,
+   "max": 311,
+   "runs": [
+    {
+     "path": "/api/wines?price_min=10&price_max=40&sort=price_asc",
+     "status": 200,
+     "ms": 311.1
+    },
+    {
+     "path": "/api/wines?price_min=11&price_max=41&sort=price_asc",
+     "status": 200,
+     "ms": 143.7
+    },
+    {
+     "path": "/api/wines?price_min=12&price_max=42&sort=price_asc",
+     "status": 200,
+     "ms": 158.8
+    },
+    {
+     "path": "/api/wines?price_min=13&price_max=43&sort=price_asc",
+     "status": 200,
+     "ms": 116.9
+    },
+    {
+     "path": "/api/wines?price_min=14&price_max=44&sort=price_asc",
+     "status": 200,
+     "ms": 122.2
+    },
+    {
+     "path": "/api/wines?price_min=15&price_max=45&sort=price_asc",
+     "status": 200,
+     "ms": 108.8
+    },
+    {
+     "path": "/api/wines?price_min=16&price_max=46&sort=price_asc",
+     "status": 200,
+     "ms": 104.5
+    },
+    {
+     "path": "/api/wines?price_min=17&price_max=47&sort=price_asc",
+     "status": 200,
+     "ms": 93.2
+    },
+    {
+     "path": "/api/wines?price_min=18&price_max=48&sort=price_asc",
+     "status": 200,
+     "ms": 126.7
+    },
+    {
+     "path": "/api/wines?price_min=19&price_max=49&sort=price_asc",
+     "status": 200,
+     "ms": 101.9
+    },
+    {
+     "path": "/api/wines?price_min=20&price_max=50&sort=price_asc",
+     "status": 200,
+     "ms": 108.4
+    },
+    {
+     "path": "/api/wines?price_min=21&price_max=51&sort=price_asc",
+     "status": 200,
+     "ms": 86.1
+    },
+    {
+     "path": "/api/wines?price_min=22&price_max=52&sort=price_asc",
+     "status": 200,
+     "ms": 88.9
+    },
+    {
+     "path": "/api/wines?price_min=23&price_max=53&sort=price_asc",
+     "status": 200,
+     "ms": 86.1
+    },
+    {
+     "path": "/api/wines?price_min=24&price_max=54&sort=price_asc",
+     "status": 200,
+     "ms": 282.3
+    },
+    {
+     "path": "/api/wines?price_min=25&price_max=55&sort=price_asc",
+     "status": 200,
+     "ms": 116.3
+    },
+    {
+     "path": "/api/wines?price_min=26&price_max=56&sort=price_asc",
+     "status": 200,
+     "ms": 105.3
+    },
+    {
+     "path": "/api/wines?price_min=27&price_max=57&sort=price_asc",
+     "status": 200,
+     "ms": 98.1
+    },
+    {
+     "path": "/api/wines?price_min=28&price_max=58&sort=price_asc",
+     "status": 200,
+     "ms": 103.9
+    },
+    {
+     "path": "/api/wines?price_min=29&price_max=59&sort=price_asc",
+     "status": 200,
+     "ms": 81.2
+    },
+    {
+     "path": "/api/wines?price_min=30&price_max=60&sort=price_asc",
+     "status": 200,
+     "ms": 98.0
+    },
+    {
+     "path": "/api/wines?price_min=31&price_max=61&sort=price_asc",
+     "status": 200,
+     "ms": 89.7
+    },
+    {
+     "path": "/api/wines?price_min=32&price_max=62&sort=price_asc",
+     "status": 200,
+     "ms": 95.7
+    },
+    {
+     "path": "/api/wines?price_min=33&price_max=63&sort=price_asc",
+     "status": 200,
+     "ms": 109.2
+    },
+    {
+     "path": "/api/wines?price_min=34&price_max=64&sort=price_asc",
+     "status": 200,
+     "ms": 102.4
+    },
+    {
+     "path": "/api/wines?price_min=10&price_max=65&sort=price_asc",
+     "status": 200,
+     "ms": 108.7
+    },
+    {
+     "path": "/api/wines?price_min=11&price_max=66&sort=price_asc",
+     "status": 200,
+     "ms": 100.7
+    },
+    {
+     "path": "/api/wines?price_min=12&price_max=67&sort=price_asc",
+     "status": 200,
+     "ms": 123.2
+    },
+    {
+     "path": "/api/wines?price_min=13&price_max=68&sort=price_asc",
+     "status": 200,
+     "ms": 98.4
+    },
+    {
+     "path": "/api/wines?price_min=14&price_max=69&sort=price_asc",
+     "status": 200,
+     "ms": 201.5
+    },
+    {
+     "path": "/api/wines?price_min=15&price_max=70&sort=price_asc",
+     "status": 200,
+     "ms": 133.4
+    },
+    {
+     "path": "/api/wines?price_min=16&price_max=71&sort=price_asc",
+     "status": 200,
+     "ms": 124.6
+    },
+    {
+     "path": "/api/wines?price_min=17&price_max=72&sort=price_asc",
+     "status": 200,
+     "ms": 254.3
+    },
+    {
+     "path": "/api/wines?price_min=18&price_max=73&sort=price_asc",
+     "status": 200,
+     "ms": 94.4
+    },
+    {
+     "path": "/api/wines?price_min=19&price_max=74&sort=price_asc",
+     "status": 200,
+     "ms": 92.5
+    },
+    {
+     "path": "/api/wines?price_min=20&price_max=75&sort=price_asc",
+     "status": 200,
+     "ms": 103.1
+    },
+    {
+     "path": "/api/wines?price_min=21&price_max=76&sort=price_asc",
+     "status": 200,
+     "ms": 93.4
+    },
+    {
+     "path": "/api/wines?price_min=22&price_max=77&sort=price_asc",
+     "status": 200,
+     "ms": 97.4
+    },
+    {
+     "path": "/api/wines?price_min=23&price_max=78&sort=price_asc",
+     "status": 200,
+     "ms": 85.6
+    },
+    {
+     "path": "/api/wines?price_min=24&price_max=79&sort=price_asc",
+     "status": 200,
+     "ms": 83.7
+    },
+    {
+     "path": "/api/wines?price_min=25&price_max=80&sort=price_asc",
+     "status": 200,
+     "ms": 107.4
+    },
+    {
+     "path": "/api/wines?price_min=26&price_max=81&sort=price_asc",
+     "status": 200,
+     "ms": 93.1
+    },
+    {
+     "path": "/api/wines?price_min=27&price_max=82&sort=price_asc",
+     "status": 200,
+     "ms": 102.4
+    },
+    {
+     "path": "/api/wines?price_min=28&price_max=83&sort=price_asc",
+     "status": 200,
+     "ms": 83.4
+    },
+    {
+     "path": "/api/wines?price_min=29&price_max=84&sort=price_asc",
+     "status": 200,
+     "ms": 113.7
+    },
+    {
+     "path": "/api/wines?price_min=30&price_max=85&sort=price_asc",
+     "status": 200,
+     "ms": 111.9
+    },
+    {
+     "path": "/api/wines?price_min=31&price_max=86&sort=price_asc",
+     "status": 200,
+     "ms": 89.2
+    },
+    {
+     "path": "/api/wines?price_min=32&price_max=87&sort=price_asc",
+     "status": 200,
+     "ms": 103.9
+    },
+    {
+     "path": "/api/wines?price_min=33&price_max=88&sort=price_asc",
+     "status": 200,
+     "ms": 86.4
+    },
+    {
+     "path": "/api/wines?price_min=34&price_max=89&sort=price_asc",
+     "status": 200,
+     "ms": 89.1
+    }
+   ]
+  },
+  "explore_name": {
+   "n": 50,
+   "errors": 0,
+   "p50": 82,
+   "p95": 174,
+   "max": 296,
+   "runs": [
+    {
+     "path": "/api/wines?q=ridge&page=1",
+     "status": 200,
+     "ms": 295.8
+    },
+    {
+     "path": "/api/wines?q=chateau+margaux&page=1",
+     "status": 200,
+     "ms": 91.9
+    },
+    {
+     "path": "/api/wines?q=antinori&page=1",
+     "status": 200,
+     "ms": 92.2
+    },
+    {
+     "path": "/api/wines?q=penfolds&page=1",
+     "status": 200,
+     "ms": 86.3
+    },
+    {
+     "path": "/api/wines?q=barolo&page=1",
+     "status": 200,
+     "ms": 117.1
+    },
+    {
+     "path": "/api/wines?q=reserva&page=1",
+     "status": 200,
+     "ms": 110.3
+    },
+    {
+     "path": "/api/wines?q=tignanello&page=1",
+     "status": 200,
+     "ms": 82.2
+    },
+    {
+     "path": "/api/wines?q=cloudy+bay&page=1",
+     "status": 200,
+     "ms": 111.7
+    },
+    {
+     "path": "/api/wines?q=estate&page=1",
+     "status": 200,
+     "ms": 149.5
+    },
+    {
+     "path": "/api/wines?q=guigal&page=1",
+     "status": 200,
+     "ms": 77.8
+    },
+    {
+     "path": "/api/wines?q=ridge&page=2",
+     "status": 200,
+     "ms": 96.6
+    },
+    {
+     "path": "/api/wines?q=chateau+margaux&page=2",
+     "status": 200,
+     "ms": 79.3
+    },
+    {
+     "path": "/api/wines?q=antinori&page=2",
+     "status": 200,
+     "ms": 77.4
+    },
+    {
+     "path": "/api/wines?q=penfolds&page=2",
+     "status": 200,
+     "ms": 91.6
+    },
+    {
+     "path": "/api/wines?q=barolo&page=2",
+     "status": 200,
+     "ms": 81.3
+    },
+    {
+     "path": "/api/wines?q=reserva&page=2",
+     "status": 200,
+     "ms": 92.7
+    },
+    {
+     "path": "/api/wines?q=tignanello&page=2",
+     "status": 200,
+     "ms": 81.8
+    },
+    {
+     "path": "/api/wines?q=cloudy+bay&page=2",
+     "status": 200,
+     "ms": 75.1
+    },
+    {
+     "path": "/api/wines?q=estate&page=2",
+     "status": 200,
+     "ms": 150.1
+    },
+    {
+     "path": "/api/wines?q=guigal&page=2",
+     "status": 200,
+     "ms": 77.8
+    },
+    {
+     "path": "/api/wines?q=ridge&page=3",
+     "status": 200,
+     "ms": 86.1
+    },
+    {
+     "path": "/api/wines?q=chateau+margaux&page=3",
+     "status": 200,
+     "ms": 79.4
+    },
+    {
+     "path": "/api/wines?q=antinori&page=3",
+     "status": 200,
+     "ms": 81.3
+    },
+    {
+     "path": "/api/wines?q=penfolds&page=3",
+     "status": 200,
+     "ms": 76.5
+    },
+    {
+     "path": "/api/wines?q=barolo&page=3",
+     "status": 200,
+     "ms": 79.2
+    },
+    {
+     "path": "/api/wines?q=reserva&page=3",
+     "status": 200,
+     "ms": 97.4
+    },
+    {
+     "path": "/api/wines?q=tignanello&page=3",
+     "status": 200,
+     "ms": 75.9
+    },
+    {
+     "path": "/api/wines?q=cloudy+bay&page=3",
+     "status": 200,
+     "ms": 74.4
+    },
+    {
+     "path": "/api/wines?q=estate&page=3",
+     "status": 200,
+     "ms": 107.9
+    },
+    {
+     "path": "/api/wines?q=guigal&page=3",
+     "status": 200,
+     "ms": 75.2
+    },
+    {
+     "path": "/api/wines?q=ridge&page=4",
+     "status": 200,
+     "ms": 110.9
+    },
+    {
+     "path": "/api/wines?q=chateau+margaux&page=4",
+     "status": 200,
+     "ms": 73.7
+    },
+    {
+     "path": "/api/wines?q=antinori&page=4",
+     "status": 200,
+     "ms": 185.4
+    },
+    {
+     "path": "/api/wines?q=penfolds&page=4",
+     "status": 200,
+     "ms": 78.2
+    },
+    {
+     "path": "/api/wines?q=barolo&page=4",
+     "status": 200,
+     "ms": 78.5
+    },
+    {
+     "path": "/api/wines?q=reserva&page=4",
+     "status": 200,
+     "ms": 110.5
+    },
+    {
+     "path": "/api/wines?q=tignanello&page=4",
+     "status": 200,
+     "ms": 76.4
+    },
+    {
+     "path": "/api/wines?q=cloudy+bay&page=4",
+     "status": 200,
+     "ms": 78.2
+    },
+    {
+     "path": "/api/wines?q=estate&page=4",
+     "status": 200,
+     "ms": 111.1
+    },
+    {
+     "path": "/api/wines?q=guigal&page=4",
+     "status": 200,
+     "ms": 68.5
+    },
+    {
+     "path": "/api/wines?q=ridge&page=5",
+     "status": 200,
+     "ms": 82.5
+    },
+    {
+     "path": "/api/wines?q=chateau+margaux&page=5",
+     "status": 200,
+     "ms": 73.2
+    },
+    {
+     "path": "/api/wines?q=antinori&page=5",
+     "status": 200,
+     "ms": 77.2
+    },
+    {
+     "path": "/api/wines?q=penfolds&page=5",
+     "status": 200,
+     "ms": 80.8
+    },
+    {
+     "path": "/api/wines?q=barolo&page=5",
+     "status": 200,
+     "ms": 86.1
+    },
+    {
+     "path": "/api/wines?q=reserva&page=5",
+     "status": 200,
+     "ms": 87.6
+    },
+    {
+     "path": "/api/wines?q=tignanello&page=5",
+     "status": 200,
+     "ms": 77.2
+    },
+    {
+     "path": "/api/wines?q=cloudy+bay&page=5",
+     "status": 200,
+     "ms": 108.5
+    },
+    {
+     "path": "/api/wines?q=estate&page=5",
+     "status": 200,
+     "ms": 173.8
+    },
+    {
+     "path": "/api/wines?q=guigal&page=5",
+     "status": 200,
+     "ms": 74.4
+    }
+   ]
+  }
+ }
+}
