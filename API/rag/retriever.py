@@ -6,6 +6,7 @@ import re
 from dataclasses import replace
 from datetime import datetime, timezone
 
+import httpx
 from postgrest.exceptions import APIError
 
 from db.supabase_client import get_supabase_client
@@ -178,6 +179,17 @@ def name_query(text: str) -> str:
     return " & ".join(f"{w}:*" for w in re.findall(r"[a-z0-9]+", normalise(text))[:8])
 
 
+def _find(search: Search, embedding: list[float] | None, count: int) -> list[dict]:
+    if embedding is not None:
+        try:
+            found = [w for variety in search.varieties or [None] for w in _match(embedding, search, variety, count)]
+            if found:
+                return found
+        except (APIError, httpx.HTTPError) as exc:  # e.g. the first search for a big country timing out
+            log.warning("meaning-based search failed, searching by words instead: %s", exc)
+    return _match_by_words(search)
+
+
 def run_searches(searches: list[Search], top_k: int = TOP_K, exclude: frozenset[int] = frozenset()) -> list[dict]:
     """Run every search and return one list, taking turns between searches."""
     try:
@@ -190,12 +202,7 @@ def run_searches(searches: list[Search], top_k: int = TOP_K, exclude: frozenset[
     for search, embedding in zip(searches, embeddings):
         picky = bool(search.place or search.style or search.price_min is not None or exclude)
         count = CANDIDATES if picky else per_search
-        if embedding is None:
-            candidates = _match_by_words(search)
-        else:
-            candidates = []
-            for variety in search.varieties or [None]:
-                candidates.extend(_match(embedding, search, variety, count))
+        candidates = _find(search, embedding, count)
         results.append(rank_candidates(search, candidates, per_search, exclude))
 
     merged: dict[int, dict] = {}

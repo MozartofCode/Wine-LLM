@@ -1,5 +1,7 @@
 import pytest
+from postgrest.exceptions import APIError
 
+import rag.retriever as retriever
 from rag.query import Search
 from rag.retriever import name_query, plan_chat_searches, rank_candidates, wine_style
 
@@ -54,3 +56,16 @@ def test_follow_up_can_change_country():
 def test_name_query_is_safe_and_accent_free():
     assert name_query("Château d'Yquem | !") == "chateau:* & d:* & yquem:*"
     assert name_query("!!") == ""
+
+
+@pytest.mark.parametrize("outcome", ["timeout", "nothing found"])
+def test_failed_meaning_search_falls_back_to_words(monkeypatch, outcome):
+    def match(*_args):
+        if outcome == "timeout":
+            raise APIError({"message": "canceling statement due to statement timeout", "code": "57014"})
+        return []
+
+    monkeypatch.setattr(retriever, "embed_for_request", lambda texts: [[0.0]] * len(texts))
+    monkeypatch.setattr(retriever, "_match", match)
+    monkeypatch.setattr(retriever, "_match_by_words", lambda search: [wine(7)])
+    assert [w["id"] for w in retriever.run_searches([Search(text="barolo", country="Italy")])] == [7]

@@ -1,0 +1,1565 @@
+{
+ "started": "2026-12-13T21:12:44+00:00",
+ "results": {
+  "vector_no_filter": {
+   "n": 50,
+   "errors": 0,
+   "under_6_wines": 0,
+   "p50": 180,
+   "p95": 444,
+   "max": 966,
+   "runs": [
+    {
+     "status": 200,
+     "ms": 966.4,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 444.0,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 512.7,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 229.0,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 157.4,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 379.1,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 360.4,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 214.4,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 279.6,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 195.9,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 194.1,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 169.1,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 226.2,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 187.9,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 273.2,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 171.2,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 240.7,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 182.5,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 142.9,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 195.5,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 160.2,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 154.5,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 173.5,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 182.9,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 187.9,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 161.7,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 160.0,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 153.5,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 158.2,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 197.3,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 168.3,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 149.4,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 152.0,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 171.5,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 178.7,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 249.5,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 167.9,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 181.3,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 296.0,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 191.3,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 142.0,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 179.2,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 161.4,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 154.2,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 179.8,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 138.4,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 237.2,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 218.7,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 147.3,
+     "found": 6
+    },
+    {
+     "status": 200,
+     "ms": 141.7,
+     "found": 6
+    }
+   ]
+  },
+  "vector_50_candidates": {
+   "n": 50,
+   "errors": 0,
+   "under_6_wines": 0,
+   "p50": 192,
+   "p95": 234,
+   "max": 246,
+   "runs": [
+    {
+     "status": 200,
+     "ms": 206.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 209.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 235.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 200.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 174.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 196.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 214.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 167.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 200.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 172.9,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 205.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 150.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 172.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 205.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 220.9,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 196.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 200.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 196.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 202.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 189.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 180.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 195.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 234.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 184.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 208.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 190.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 163.9,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 181.9,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 174.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 152.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 189.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 181.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 159.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 207.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 205.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 246.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 187.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 186.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 189.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 216.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 168.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 195.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 173.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 189.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 205.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 175.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 192.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 210.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 182.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 226.8,
+     "found": 50
+    }
+   ]
+  },
+  "vector_country": {
+   "n": 50,
+   "errors": 5,
+   "under_6_wines": 0,
+   "p50": 250,
+   "p95": 1624,
+   "max": 2303,
+   "runs": [
+    {
+     "status": 200,
+     "ms": 250.5,
+     "found": 50
+    },
+    {
+     "status": "{'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}",
+     "ms": 3128.3,
+     "found": 0
+    },
+    {
+     "status": "{'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}",
+     "ms": 3094.6,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 2302.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 1414.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 1358.5,
+     "found": 50
+    },
+    {
+     "status": "{'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}",
+     "ms": 3130.0,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 1197.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 726.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 779.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 1182.1,
+     "found": 50
+    },
+    {
+     "status": "{'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}",
+     "ms": 3115.1,
+     "found": 0
+    },
+    {
+     "status": "{'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}",
+     "ms": 3138.0,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 806.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 677.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 611.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 698.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 392.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 209.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 172.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 674.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 1535.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 1623.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 330.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 197.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 343.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 160.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 148.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 149.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 139.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 529.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 1805.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 922.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 217.9,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 142.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 196.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 134.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 125.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 114.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 99.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 802.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 273.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 148.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 110.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 113.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 93.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 106.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 93.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 104.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 83.2,
+     "found": 50
+    }
+   ]
+  },
+  "vector_grape_country_price": {
+   "n": 50,
+   "errors": 0,
+   "under_6_wines": 18,
+   "p50": 87,
+   "p95": 272,
+   "max": 494,
+   "runs": [
+    {
+     "status": 200,
+     "ms": 427.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 494.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 146.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 271.9,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 188.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 194.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 105.5,
+     "found": 27
+    },
+    {
+     "status": 200,
+     "ms": 220.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 82.7,
+     "found": 1
+    },
+    {
+     "status": 200,
+     "ms": 146.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 84.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 88.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 87.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 99.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 89.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 79.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 90.1,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 103.7,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 84.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 81.1,
+     "found": 28
+    },
+    {
+     "status": 200,
+     "ms": 99.1,
+     "found": 4
+    },
+    {
+     "status": 200,
+     "ms": 85.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 76.1,
+     "found": 2
+    },
+    {
+     "status": 200,
+     "ms": 85.3,
+     "found": 20
+    },
+    {
+     "status": 200,
+     "ms": 83.6,
+     "found": 38
+    },
+    {
+     "status": 200,
+     "ms": 77.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 88.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 75.4,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 75.2,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 84.9,
+     "found": 8
+    },
+    {
+     "status": 200,
+     "ms": 143.2,
+     "found": 10
+    },
+    {
+     "status": 200,
+     "ms": 90.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 98.3,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 80.8,
+     "found": 1
+    },
+    {
+     "status": 200,
+     "ms": 93.7,
+     "found": 13
+    },
+    {
+     "status": 200,
+     "ms": 78.8,
+     "found": 23
+    },
+    {
+     "status": 200,
+     "ms": 84.7,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 87.1,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 82.4,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 98.6,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 106.1,
+     "found": 8
+    },
+    {
+     "status": 200,
+     "ms": 78.7,
+     "found": 14
+    },
+    {
+     "status": 200,
+     "ms": 75.9,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 88.1,
+     "found": 3
+    },
+    {
+     "status": 200,
+     "ms": 79.0,
+     "found": 12
+    },
+    {
+     "status": 200,
+     "ms": 78.8,
+     "found": 24
+    },
+    {
+     "status": 200,
+     "ms": 79.1,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 79.1,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 95.8,
+     "found": 0
+    },
+    {
+     "status": 200,
+     "ms": 77.7,
+     "found": 8
+    }
+   ]
+  },
+  "vector_grape": {
+   "n": 50,
+   "errors": 0,
+   "under_6_wines": 0,
+   "p50": 93,
+   "p95": 155,
+   "max": 618,
+   "runs": [
+    {
+     "status": 200,
+     "ms": 617.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 294.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 127.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 105.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 117.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 155.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 86.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 113.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 88.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 83.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 104.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 102.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 93.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 90.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 92.9,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 93.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 110.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 88.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 85.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 83.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 112.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 106.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 90.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 83.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 97.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 95.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 84.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 84.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 76.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 79.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 104.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 97.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 80.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 88.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 124.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 88.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 91.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 84.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 78.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 135.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 105.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 101.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 135.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 86.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 105.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 88.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 74.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 108.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 76.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 82.6,
+     "found": 50
+    }
+   ]
+  },
+  "vector_country_related": {
+   "n": 50,
+   "errors": 0,
+   "under_6_wines": 0,
+   "p50": 91,
+   "p95": 438,
+   "max": 830,
+   "runs": [
+    {
+     "status": 200,
+     "ms": 830.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 273.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 226.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 108.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 90.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 84.9,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 91.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 96.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 81.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 93.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 310.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 122.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 110.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 93.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 89.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 81.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 89.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 84.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 82.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 81.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 438.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 112.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 109.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 94.4,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 85.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 83.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 82.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 87.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 81.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 83.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 562.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 126.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 111.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 101.9,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 113.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 94.0,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 87.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 84.9,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 89.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 89.2,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 419.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 111.3,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 118.6,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 92.7,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 86.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 83.9,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 87.1,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 76.5,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 83.8,
+     "found": 50
+    },
+    {
+     "status": 200,
+     "ms": 77.8,
+     "found": 50
+    }
+   ]
+  }
+ }
+}
