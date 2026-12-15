@@ -208,6 +208,8 @@ Done last, because it was planned for after OpenAI credits. It was run on the wo
 
 **Removed.** `API/wine_metadata.csv` from the repo, and review text from the saved outputs of the old notebook. The file stays on Bertan's computer, because imports need it.
 
-**Still true.** Search and the wine guide read full reviews, so search quality is unchanged. Older commits still hold the file.
+**Still true.** Search and the wine guide read full reviews, so search quality is unchanged.
+
+**History cleaned, 14 December 2026.** The review file and the notebook's old outputs were removed from every commit, so all commit IDs changed. A fresh download was checked and holds neither. GitHub still served the file at old commit addresses that day, and one fork has its own copy.
 
 **Not checked.** Whether the games are harder with one line, and whether the AI follows the new instruction.
