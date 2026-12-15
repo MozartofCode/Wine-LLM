@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site"
 import { TasteGuide } from "./taste-guide"
 
 export const metadata = pageMeta({
-  title: "Wine tasting guide | Pour Decisions",
+  title: "Wine tasting guide",
   description: "Taste wine step by step with a glass in hand: look, smell, sip, then see which grape your glass looks most like.",
   path: "/taste",
 })

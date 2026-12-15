@@ -60,7 +60,7 @@ export const PLACE_TIPS: Record<PlaceType, string[]> = {
   restaurant: [
     "Point at a price on the list and ask for something \"juicy\" or \"crisp\" around it.",
     "Wine by the glass lets everyone at the table try something different.",
-    "Ask the sommelier what pairs with the dish you're most excited about.",
+    "Ask the staff what pairs with the dish you're most excited about.",
   ],
 }
 

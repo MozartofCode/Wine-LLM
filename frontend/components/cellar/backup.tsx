@@ -1,5 +1,6 @@
 "use client"
 
+import { BRAND } from "@/lib/brand"
 import { useRef, useState } from "react"
 import { secondary } from "@/lib/button-styles"
 import { exportProgressCode, importProgressJson, loadProgress, localDayKey } from "@/lib/progress"
@@ -15,7 +16,7 @@ export function Backup() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(loadProgress())], { type: "application/json" }))
     const a = document.createElement("a")
     a.href = url
-    a.download = `pour-decisions-${localDayKey()}.json`
+    a.download = `vine-and-learn-${localDayKey()}.json`
     a.click()
     URL.revokeObjectURL(url)
     setMessage("Backup downloaded.")
@@ -25,7 +26,7 @@ export function Backup() {
     if (!file) return
     if (!window.confirm("Replace everything saved in this browser with the backup?")) return
     const ok = file.size <= MAX_FILE && importProgressJson(await file.text())
-    setMessage(ok ? "Backup restored." : "That file isn't a Pour Decisions backup. Nothing was changed.")
+    setMessage(ok ? "Backup restored." : `That file isn't a ${BRAND} backup. Nothing was changed.`)
   }
 
   async function copyLink() {

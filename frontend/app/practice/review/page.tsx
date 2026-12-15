@@ -4,7 +4,7 @@ import { Nav } from "@/components/nav"
 import { ReviewSession } from "@/components/study/review-session"
 
 export const metadata = {
-  title: "Review cards | Pour Decisions",
+  title: "Review cards",
   description: "Spaced-repetition wine flashcards: terms, grapes, regions and lesson questions, brought back just before you forget them.",
 }
 

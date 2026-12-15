@@ -76,7 +76,7 @@ export function MyTaste({ tastings }: { tastings: Tasting[] }) {
         <p className="mt-2 leading-7 text-bottle-100">
           {profile.tryNext.length > 0
             ? "Grapes built like the wines you love that aren't in your journal yet."
-            : "You've tasted every course grape that fits your taste. The sommelier can take it from here."}
+            : "You've tasted every course grape that fits your taste. The wine guide can take it from here."}
         </p>
         <ul className="mb-8 mt-5 space-y-4">
           {profile.tryNext.map((g) => (

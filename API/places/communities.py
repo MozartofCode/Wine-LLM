@@ -48,7 +48,7 @@ def list_communities(lat: float | None, lng: float | None, radius_km: float = 40
 def verify_turnstile(token: str | None, ip: str | None) -> bool:
     secret = os.getenv("TURNSTILE_SECRET")
     if not secret:
-        return True  # not configured (local dev)
+        return False  # no check, no form: it stays closed until the keys are set
     if not token:
         return False
     resp = requests.post(
@@ -83,7 +83,8 @@ def clean_submission(data: dict) -> dict:
     if not (-90 <= lat <= 90 and -180 <= lng <= 180):
         raise ValidationError("location is invalid")
     price = data.get("price_tier")
-    vibes = [v for v in (data.get("vibes") or []) if v in VIBES][:4]
+    vibes = data.get("vibes")
+    vibes = [v for v in vibes if v in VIBES][:4] if isinstance(vibes, list) else []
     next_date = data.get("next_date") or None
     if next_date and not re.match(r"^\d{4}-\d{2}-\d{2}$", str(next_date)):
         raise ValidationError("next_date must be YYYY-MM-DD")

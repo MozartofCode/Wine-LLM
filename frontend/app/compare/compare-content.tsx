@@ -1,5 +1,6 @@
 "use client"
 
+import { BRAND } from "@/lib/brand"
 import { Fragment, useEffect, useRef, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { track } from "@/lib/analytics"
@@ -189,7 +190,7 @@ export function CompareContent() {
             </div>
 
             <div className="text-center mt-8">
-              <ShareButton title="Wine Comparison" text="Compare these wines on Pour Decisions" />
+              <ShareButton title="Wine Comparison" text={`Compare these wines on ${BRAND}`} />
             </div>
           </>
         )}

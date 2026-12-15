@@ -1,5 +1,6 @@
 "use client"
 
+import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Compass, Dices, GraduationCap, MessageCircle, Wine, type LucideIcon } from "lucide-react"
@@ -35,7 +36,7 @@ export function Nav() {
         <div className="container mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
           <Link href="/" className="flex shrink-0 items-center gap-2.5 font-display text-lg text-ink">
             <Glass color="#7A1836" className="h-7 w-7" />
-            Pour Decisions
+            {BRAND}
           </Link>
           <nav className="hidden h-full items-stretch gap-7 md:ml-auto md:flex" aria-label="Main">
             {NAV.map((item) => {

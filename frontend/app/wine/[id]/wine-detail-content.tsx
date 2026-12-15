@@ -53,7 +53,7 @@ export function WineDetailContent({ wine, similar }: WineDetailContentProps) {
           </Button>
           <Button asChild variant="outline">
             <a href={searchUrl} target="_blank" rel="noopener noreferrer">
-              Find where to buy <ExternalLink className="h-4 w-4 ml-1" />
+              Look it up on Wine-Searcher <ExternalLink className="h-4 w-4 ml-1" />
             </a>
           </Button>
           <ShareButton title={wine.title} text={`Check out this wine: ${wine.title}`} />

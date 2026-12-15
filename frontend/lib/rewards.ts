@@ -22,14 +22,14 @@ export function pointsFor(p: Progress): number {
 }
 
 export const LEVELS = [
-  { name: "Curious sipper", from: 0 },
+  { name: "Curious beginner", from: 0 },
   { name: "Label reader", from: 50 },
   { name: "Grape spotter", from: 150 },
   { name: "Note taker", from: 300 },
   { name: "Region hopper", from: 550 },
   { name: "Cellar hand", from: 900 },
   { name: "Blind taster", from: 1400 },
-  { name: "Table sommelier", from: 2200 },
+  { name: "Wine mentor", from: 2200 },
 ] as const
 
 export interface LevelState {
@@ -67,16 +67,16 @@ const blindSolved = (p: Progress) => Object.values(p.blind).filter((b) => b.solv
 const stampsIn = (ids: string[]) => (p: Progress) => ids.filter((id) => p.stamps.includes(id)).length
 
 export const BADGES: Badge[] = [
-  { id: "first-lesson", name: "First pour", how: "Finish a lesson", goal: 1, have: (p) => p.stamps.length },
+  { id: "first-lesson", name: "First lesson", how: "Finish a lesson", goal: 1, have: (p) => p.stamps.length },
   ...TRACKS.map((t) => {
     const ids = trackStampIds(t.id)
-    return { id: `track-${t.id}`, name: t.certificate.replace("Certified ", ""), how: `Finish ${t.title}`, goal: ids.length, have: stampsIn(ids) }
+    return { id: `track-${t.id}`, name: t.certificate, how: `Finish ${t.title}`, goal: ids.length, have: stampsIn(ids) }
   }),
   { id: "streak-3", name: "Three in a row", how: "Learn three days running", goal: 3, have: (p) => p.streak.best },
   { id: "streak-7", name: "A full week", how: "Learn seven days running", goal: 7, have: (p) => p.streak.best },
   { id: "streak-30", name: "Well aged", how: "Learn thirty days running", goal: 30, have: (p) => p.streak.best },
-  { id: "blind-first", name: "One sniff", how: "Solve a blind guess on the first try", goal: 1, have: (p) => blindSolved(p).filter((b) => b.guesses.length === 1).length },
-  { id: "blind-10", name: "Trained nose", how: "Solve ten blind guesses", goal: 10, have: (p) => blindSolved(p).length },
+  { id: "blind-first", name: "One sniff", how: "Solve Guess the Grape on the first try", goal: 1, have: (p) => blindSolved(p).filter((b) => b.guesses.length === 1).length },
+  { id: "blind-10", name: "Trained nose", how: "Solve ten daily puzzles", goal: 10, have: (p) => blindSolved(p).length },
   { id: "cards-50", name: "Good memory", how: "Know 50 review cards well", goal: 50, have: (p) => Object.values(p.cards).filter((c) => c.box >= KNOWN_BOX).length },
   { id: "match-16", name: "Matchmaker", how: "Score 16 in Grape Match", goal: 16, have: (p) => p.highScores["grape-match"] ?? 0 },
   { id: "map-8", name: "Good compass", how: "Score 8 in Map Drop", goal: 8, have: (p) => p.highScores["map-drop"] ?? 0 },

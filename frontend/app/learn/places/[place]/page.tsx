@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
   const p = getPlacePage((await params).place)
   if (!p) return {}
   return pageMeta({
-    title: `${p.name} wine: grapes, taste and food | Wine Academy`,
+    title: `${p.name} wine: grapes, taste and food`,
     description: describe(`${p.name}, ${p.country}.`, p.fact, `Main grapes in our lessons: ${grapeNames(p)}.`),
     path: `/learn/places/${p.slug}`,
   })

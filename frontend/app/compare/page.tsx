@@ -2,7 +2,7 @@ import { Suspense } from "react"
 import { CompareContent } from "./compare-content"
 
 export const metadata = {
-  title: "Compare wines | Pour Decisions",
+  title: "Compare wines",
   description: "Put up to three wines side by side: price, grape, region and tasting note.",
 }
 

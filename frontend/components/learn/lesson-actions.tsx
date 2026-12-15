@@ -42,7 +42,7 @@ export function LessonActions({ ask, findNear, taste }: { ask: string; findNear?
           <MessageCircle className="h-5 w-5" />
         </span>
         <span>
-          <span className="block text-sm text-ink/65">Ask the sommelier</span>
+          <span className="block text-sm text-ink/65">Ask the wine guide</span>
           <span className="font-semibold text-ink group-hover:text-rose-700">Get a recommendation about this</span>
         </span>
       </Link>

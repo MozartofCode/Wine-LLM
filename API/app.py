@@ -1,15 +1,18 @@
+from __future__ import annotations
+
 from dotenv import load_dotenv
 
 load_dotenv()
 
 import hmac  # noqa: E402
+import ipaddress  # noqa: E402
 import logging  # noqa: E402
+import math  # noqa: E402
 import os  # noqa: E402
 
 from flask import Flask, jsonify, request  # noqa: E402
 from flask_cors import CORS  # noqa: E402
 from flask_limiter import Limiter  # noqa: E402
-from flask_limiter.util import get_remote_address  # noqa: E402
 from werkzeug.middleware.proxy_fix import ProxyFix  # noqa: E402
 
 from games.blind import (  # noqa: E402
@@ -44,10 +47,12 @@ from rag.retriever import (  # noqa: E402
 )
 
 app = Flask(__name__)
+# The longest real request, a chat with its history, is about 20 KB.
+app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 
 # Only the site itself may call the API from a browser. Server-side requests
 # (Next.js rendering) aren't subject to CORS. Comma-separated list, e.g.
-# CORS_ORIGINS=https://pourdecisions.example,https://www.pourdecisions.example
+# CORS_ORIGINS=https://example.com,https://www.example.com
 CORS_ORIGINS = [
     o.strip()
     for o in (os.getenv("CORS_ORIGINS") or "http://localhost:3000,http://127.0.0.1:3000").split(",")
@@ -74,13 +79,27 @@ def default_limit() -> str:
     return "120 per minute"
 
 
+def visitor() -> str:
+    """Who a limit counts against. One home or server usually owns a whole /64 of
+    IPv6 addresses, so counting each address would let one person start over at will."""
+    address = request.remote_addr or "unknown"
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return address
+    if ip.version == 4:
+        return address
+    return str(ip.ipv4_mapped or ipaddress.ip_network((ip, 64), strict=False))
+
+
 limiter = Limiter(
-    get_remote_address,
+    visitor,
     app=app,
     default_limits=[default_limit],
     storage_uri=os.getenv("RATELIMIT_STORAGE_URI", "memory://"),
 )
 
+MAX_ID = 2**31 - 1  # far above any real wine; larger numbers make the database fail
 GENERIC_ERROR = "Something went wrong on our side. Please try again in a moment."
 
 # Chat and the simulator call paid/limited AI services, so on top of the
@@ -89,7 +108,9 @@ ai_budget = limiter.shared_limit(
     lambda: os.getenv("AI_DAILY_LIMIT") or "1000 per day",
     scope="ai-budget",
     key_func=lambda: "everyone",
-    error_message="The sommelier has poured enough for today. Please come back tomorrow.",
+    # Refused requests never reach the AI, so they must not use up everyone's day.
+    deduct_when=lambda response: response.status_code != 400,
+    error_message="The wine guide has answered enough for today. Please come back tomorrow.",
 )
 
 
@@ -97,7 +118,7 @@ ai_budget = limiter.shared_limit(
 def rate_limited(e):
     # Our own messages end with a full stop; the default is just "10 per 1 minute".
     custom = e.description if str(e.description).endswith(".") else None
-    return jsonify({"error": custom or "You're going a bit fast. Take a sip and try again in a minute."}), 429
+    return jsonify({"error": custom or "You're going a bit fast. Please try again in a minute."}), 429
 
 
 @app.errorhandler(500)
@@ -105,9 +126,48 @@ def server_error(_e):
     return jsonify({"error": GENERIC_ERROR}), 500
 
 
+@app.errorhandler(404)
+def not_found(_e):
+    return jsonify({"error": "Not found"}), 404
+
+
+@app.errorhandler(413)
+def too_large(_e):
+    return jsonify({"error": "That is too much text."}), 413
+
+
+@app.after_request
+def protect(response):
+    """The API only ever answers with data, so browsers should treat it as nothing else."""
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000"
+    return response
+
+
+# Near me takes locations and, in its form, email addresses. Off means off: nothing is collected.
+NEAR_ME_PATHS = ("/api/places", "/api/geocode", "/api/communities")
+
+
+@app.before_request
+def near_me_switch():
+    if request.path.startswith(NEAR_ME_PATHS) and os.getenv("NEAR_ME") != "1":
+        return not_found(None)
+
+
+def number(name: str) -> float | None:
+    """A number from the address. "nan" and "inf" also count as numbers in Python, but not here."""
+    value = request.args.get(name, type=float)
+    return value if value is not None and math.isfinite(value) else None
+
+
 def json_body() -> dict:
     """What was sent, or nothing if it isn't a JSON object: bad input is the sender's error, not ours."""
-    data = request.get_json(silent=True)
+    try:
+        data = request.get_json(silent=True)
+    except RecursionError:  # thousands of brackets inside each other
+        data = None
     return data if isinstance(data, dict) else {}
 
 
@@ -146,8 +206,8 @@ def wines():
         # Skipping very far into the list times out; the Explorer stops at the same page.
         page = min(max(request.args.get("page", 1, type=int), 1), 100)
         page_size = min(max(request.args.get("page_size", 24, type=int), 1), 100)
-        price_min = request.args.get("price_min", type=float)
-        price_max = request.args.get("price_max", type=float)
+        price_min = number("price_min")
+        price_max = number("price_max")
 
         result = list_wines(
             variety=_list_param("variety"),
@@ -172,7 +232,7 @@ def wine_filters():
 
 @app.route("/api/wines/<int:wine_id>", methods=["GET"])
 def wine_detail(wine_id):
-    wine = get_wine(wine_id)
+    wine = get_wine(wine_id) if wine_id <= MAX_ID else None
     if wine is None:
         return jsonify({"error": "Wine not found"}), 404
     try:
@@ -190,7 +250,7 @@ def wines_batch():
         ids = [int(x) for x in raw.split(",") if x.strip()]
     except ValueError:
         return jsonify({"error": "ids must be a comma-separated list of integers"}), 400
-    ids = ids[:5]
+    ids = [i for i in ids if 0 < i <= MAX_ID][:5]
     return jsonify({"wines": get_wines_by_ids(ids)})
 
 
@@ -267,8 +327,8 @@ def simulate():
 @app.route("/api/places", methods=["GET"])
 @limiter.limit("30 per minute")
 def places():
-    lat = request.args.get("lat", type=float)
-    lng = request.args.get("lng", type=float)
+    lat = number("lat")
+    lng = number("lng")
     if lat is None or lng is None or not (-90 <= lat <= 90 and -180 <= lng <= 180):
         return jsonify({"error": "lat and lng are required"}), 400
     radius = request.args.get("radius", 3000, type=int)
@@ -295,9 +355,8 @@ def geocode_route():
 
 @app.route("/api/communities", methods=["GET"])
 def communities():
-    lat = request.args.get("lat", type=float)
-    lng = request.args.get("lng", type=float)
-    radius = min(max(request.args.get("radius_km", 40, type=float), 1), 200)
+    lat, lng = number("lat"), number("lng")
+    radius = min(max(number("radius_km") or 40, 1), 200)
     try:
         return jsonify({"communities": list_communities(lat, lng, radius)})
     except Exception as e:

@@ -28,6 +28,8 @@ PUBLIC_COLUMNS = (
     "designation,points,price,description,taster_name"
 )
 _GRAPE_COUNTS = VOCAB["grape_counts"]
+_VARIETIES = frozenset(VOCAB["varieties"])
+_COUNTRIES = frozenset(VOCAB["countries"])
 
 
 def get_filter_options() -> dict:
@@ -234,8 +236,14 @@ def _match_by_words(search: Search) -> list[dict]:
 
 
 def name_query(text: str) -> str:
-    """"Ridge Mont" -> "ridge:* & mont:*", so half-typed names match."""
-    return " & ".join(f"{w}:*" for w in re.findall(r"[a-z0-9]+", normalise(text))[:8])
+    """"Ridge Mont" -> "ridge:* & mont:*", so half-typed names match.
+
+    Only letters and digits survive, so nothing typed can change the query. "a:*" would
+    match nearly every wine and time out, so a single letter only matches itself."""
+    words = re.findall(r"[a-z0-9]+", normalise(text))[:8]
+    if all(len(w) < 2 for w in words):
+        return ""
+    return " & ".join(f"{w}:*" if len(w) > 1 else w for w in words)
 
 
 def at_once(fn, *items) -> list:
@@ -356,8 +364,14 @@ def list_wines(
 ) -> dict:
     client = get_supabase_client()
     name = name_query(q)
-    if q.strip() and not name:  # only punctuation
-        return {"wines": [], "total": 0, "page": page, "page_size": page_size}
+    nothing = {"wines": [], "total": 0, "page": page, "page_size": page_size}
+    if q.strip() and not name:  # only punctuation, or a single letter
+        return nothing
+    # Only grapes and countries we have: quotes inside a made-up one could rewrite the list.
+    variety = variety and [v for v in variety if v in _VARIETIES]
+    country = country and [c for c in country if c in _COUNTRIES]
+    if variety == [] or country == []:
+        return nothing
     if name:
         query = client.rpc("wines_named", {"q": name}, count="exact").select(PUBLIC_COLUMNS)
     else:
@@ -382,7 +396,7 @@ def list_wines(
         response = query.order(column, desc=desc).order("id").range(start, end).execute()
     except APIError as exc:
         if exc.code == "PGRST103":  # a page past the end, e.g. from an old link
-            return {"wines": [], "total": 0, "page": page, "page_size": page_size}
+            return nothing
         raise
 
     return {

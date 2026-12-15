@@ -129,7 +129,7 @@ export default function PairPage() {
         {result && (
           <div className="mt-2">
             <div className="rounded-2xl border border-rose-200 bg-white p-5 shadow-sm">
-              <p className="text-xs font-semibold text-rose-500 mb-2">Sommelier’s Note</p>
+              <p className="text-xs font-semibold text-rose-500 mb-2">Why it works</p>
               <p className="text-gray-800 leading-relaxed whitespace-pre-wrap">{result.text}</p>
             </div>
 

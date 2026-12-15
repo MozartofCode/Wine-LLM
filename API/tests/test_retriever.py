@@ -54,7 +54,7 @@ def test_follow_up_can_change_country():
 
 
 def test_name_query_is_safe_and_accent_free():
-    assert name_query("Château d'Yquem | !") == "chateau:* & d:* & yquem:*"
+    assert name_query("Château d'Yquem | !") == "chateau:* & d & yquem:*"
     assert name_query("!!") == ""
 
 

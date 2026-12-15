@@ -11,7 +11,7 @@ import time
 
 import requests
 
-USER_AGENT = os.getenv("OSM_USER_AGENT") or "PourDecisions/1.0 (wine education site)"
+USER_AGENT = os.getenv("OSM_USER_AGENT") or "VineAndLearn/1.0 (wine education site)"
 URL = os.getenv("NOMINATIM_URL") or "https://nominatim.openstreetmap.org/search"
 
 _lock = threading.Lock()

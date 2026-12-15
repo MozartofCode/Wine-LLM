@@ -10,8 +10,8 @@ import { textLink } from "@/lib/button-styles"
 export const revalidate = 900
 
 export const metadata = {
-  title: "Wine games and practice | Pour Decisions",
-  description: "A daily blind guess, quick wine games, review cards that come back before you forget, and a blind tasting to play with friends.",
+  title: "Wine games and practice",
+  description: "A daily grape puzzle, quick wine games, review cards that come back before you forget, and a blind tasting to play with friends.",
 }
 
 const GAMES = [
@@ -36,7 +36,7 @@ export default async function PlayPage() {
               <BlindGuess puzzle={puzzle} compact />
             ) : (
               <>
-                <h2 className="text-2xl text-ink">Today&apos;s blind guess isn&apos;t ready</h2>
+                <h2 className="text-2xl text-ink">Today&apos;s puzzle isn&apos;t ready</h2>
                 <p className="mt-2 text-ink/70">Try again in a few minutes. The games below work in the meantime.</p>
               </>
             )}

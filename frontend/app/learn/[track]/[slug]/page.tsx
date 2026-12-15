@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Clock, Lightbulb } from "lucide-react"
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ track: st
   const { track, slug } = await params
   const lesson = getLesson(track, slug)
   if (!lesson) return {}
-  return pageMeta({ title: `${searchTitle(lesson)} | Wine Academy`, description: searchDescription(lesson), path: lessonHref(lesson) })
+  return pageMeta({ title: `${searchTitle(lesson)}`, description: searchDescription(lesson), path: lessonHref(lesson) })
 }
 
 export default async function LessonPage({ params }: { params: Promise<{ track: string; slug: string }> }) {
@@ -63,7 +64,7 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
             timeRequired: `PT${lesson.minutes}M`,
             inLanguage: "en",
             isAccessibleForFree: true,
-            provider: { "@type": "Organization", name: "Pour Decisions", url: absolute("/") },
+            provider: { "@type": "Organization", name: BRAND, url: absolute("/") },
           },
           breadcrumbs([["The course", "/learn"], [t.title, `/learn/${t.id}`], [lesson.title, lessonHref(lesson)]]),
         ]}

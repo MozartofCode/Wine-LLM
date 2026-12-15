@@ -2,13 +2,16 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { BRAND } from "@/lib/brand"
 import { NEAR_ME } from "@/lib/features"
 
 const LINKS = [
   { title: "Learn", items: [["/learn/taste", "Tasting"], ["/learn/grapes", "Grapes"], ["/learn/regions", "Regions"], ["/learn/places", "Places"], ["/learn/glossary", "Glossary"]] },
-  { title: "Play and taste", items: [["/play/blind", "Daily blind guess"], ["/practice/review", "Review cards"], ["/today", "Today in wine"], ["/taste", "Tasting guide"], ["/night", "Tasting Night"]] },
+  { title: "Play and taste", items: [["/play/blind", "Guess the Grape"], ["/practice/review", "Review cards"], ["/today", "Today in wine"], ["/taste", "Tasting guide"], ["/night", "Tasting Night"]] },
   { title: "Explore", items: [["/explore", "Search wines"], ["/compare", "Compare"], ["/pair", "Food pairing"], ["/quiz", "Taste quiz"], ...(NEAR_ME ? [["/near", "Wine near me"]] : [])] },
 ]
+
+const LEGAL = [["/about", "About"], ["/terms", "Terms of use"], ["/privacy", "Privacy"], ["/credits", "Sources and credits"]]
 
 export function SiteFooter() {
   const pathname = usePathname()
@@ -19,10 +22,10 @@ export function SiteFooter() {
     <footer className="mt-16 bg-bottle-900 pb-20 text-bottle-100 md:pb-0 print:hidden">
       <div className="container mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
-          <p className="font-display text-lg text-white">Pour Decisions</p>
+          <p className="font-display text-lg text-white">{BRAND}</p>
           <p className="mt-2 text-sm leading-6">
-            No account needed. Your cellar and progress stay in this browser. For people of legal drinking age; please drink responsibly and never
-            drink and drive.
+            A free website for learning about wine. Nothing is sold here, and no money changes hands. For people of legal drinking age; never drink
+            and drive.
           </p>
           {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
             <p className="mt-2 text-sm leading-6">
@@ -45,9 +48,16 @@ export function SiteFooter() {
           </nav>
         ))}
       </div>
-      <p className="container mx-auto max-w-6xl border-t border-white/15 px-4 py-5 text-xs leading-5">
+      <nav aria-label="About this site" className="container mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 border-t border-white/15 px-4 pt-5 text-sm">
+        {LEGAL.map(([href, label]) => (
+          <Link key={href} href={href} className="hover:text-white hover:underline">
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <p className="container mx-auto max-w-6xl px-4 py-5 text-xs leading-5">
         Wine reviews, scores and prices come from a public dataset collected from WineEnthusiast in 2017. Prices and availability will have
-        changed.
+        changed. Not connected with WineEnthusiast.
       </p>
     </footer>
   )

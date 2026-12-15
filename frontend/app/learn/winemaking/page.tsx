@@ -9,7 +9,7 @@ import { getTrack, lessonStamp, trackStampIds } from "@/content/learn"
 import { MAKING_QUIZ } from "@/content/learn/winemaking"
 
 export const metadata = {
-  title: "How Wine Is Made | Wine Academy",
+  title: "How Wine Is Made",
   description: "From vine to bottle in six steps, then make your own wine and meet its real-world twin.",
 }
 

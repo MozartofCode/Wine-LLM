@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Pair wine with food | Pour Decisions",
+  title: "Pair wine with food",
   description: "Pick a dish and see which wine styles and bottles suit it.",
 }
 

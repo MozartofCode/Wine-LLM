@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ track: string }> }) {
   const { track } = await params
   const t = getTrack(track)
-  return t ? { title: `${t.title} | Wine Academy`, description: t.tagline } : {}
+  return t ? { title: `${t.title}`, description: t.tagline } : {}
 }
 
 export default async function TrackPage({ params }: { params: Promise<{ track: string }> }) {

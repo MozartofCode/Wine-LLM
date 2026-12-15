@@ -8,7 +8,7 @@ import { absolute, breadcrumbs, pageMeta } from "@/lib/site"
 import { termAnchor } from "@/lib/learn/anchor"
 
 export const metadata = pageMeta({
-  title: "Wine Glossary | Wine Academy",
+  title: "Wine Glossary",
   description: "Plain-English definitions and pronunciations for the wine words you'll actually run into.",
   path: "/learn/glossary",
 })

@@ -7,11 +7,11 @@ export * from "./types"
 export { VARIETY_TO_GRAPE_SLUG } from "./grapes"
 
 export const TRACKS: Track[] = [
-  { id: "taste", title: "Taste Like a Pro", emoji: "👃", tagline: "Tasting, labels, serving, ordering and pairing.", certificate: "Certified Confident Taster" },
-  { id: "grapes", title: "Grapes", emoji: "🍇", tagline: "The 15 grapes behind most of the wine you'll ever drink.", certificate: "Certified Grape Nerd" },
-  { id: "regions", title: "Regions", emoji: "🗺️", tagline: "Where wine comes from and why place matters.", certificate: "Certified Wine Traveler" },
-  { id: "winemaking", title: "How Wine Is Made", emoji: "🛢️", tagline: "From vine to bottle, then make your own.", certificate: "Certified Cellar Hand" },
-  { id: "history", title: "Wine History", emoji: "🏺", tagline: "8,000 years of wine in twelve stories.", certificate: "Certified Wine Historian" },
+  { id: "taste", title: "Taste Like a Pro", emoji: "👃", tagline: "Tasting, labels, serving, ordering and pairing.", certificate: "Confident Taster" },
+  { id: "grapes", title: "Grapes", emoji: "🍇", tagline: "The 15 grapes behind most of the wine you'll ever drink.", certificate: "Grape Nerd" },
+  { id: "regions", title: "Regions", emoji: "🗺️", tagline: "Where wine comes from and why place matters.", certificate: "Wine Traveler" },
+  { id: "winemaking", title: "How Wine Is Made", emoji: "🛢️", tagline: "From vine to bottle, then make your own.", certificate: "Cellar Hand" },
+  { id: "history", title: "Wine History", emoji: "🏺", tagline: "8,000 years of wine in twelve stories.", certificate: "Wine Historian" },
 ]
 
 /** Lessons that use the standard lesson page. Winemaking and History have custom pages. */

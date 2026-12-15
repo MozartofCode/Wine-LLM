@@ -11,7 +11,7 @@ import { termAnchor } from "@/lib/learn/anchor"
 const countries = [...new Set(regions.map((r) => r.country))].sort()
 
 export const metadata = pageMeta({
-  title: "Wine regions to know, by country | Wine Academy",
+  title: "Wine regions to know, by country",
   description: `${regions.length} wine regions in ${countries.length} countries, and what each one is known for.`,
   path: "/learn/places",
 })

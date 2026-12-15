@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/site"
 import { NightContent } from "./night-content"
 
 export const metadata = pageMeta({
-  title: "Host a blind wine tasting | Pour Decisions",
+  title: "Host a blind wine tasting",
   description: "A blind tasting for friends on one phone: pick a theme and a budget, get a shopping list, hide the bottles, guess and see who wins.",
   path: "/night",
 })

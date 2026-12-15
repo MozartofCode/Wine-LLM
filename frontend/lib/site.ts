@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand"
 import type { Metadata } from "next"
 
 // next.config.mjs stops a production build that has no public address here, so
@@ -14,7 +15,7 @@ export function describe(...sentences: string[]): string {
 }
 
 export function pageMeta({ title, description, path }: { title: string; description: string; path: string }): Metadata {
-  return { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, siteName: "Pour Decisions" } }
+  return { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, siteName: BRAND } }
 }
 
 type Crumb = [name: string, path: string]

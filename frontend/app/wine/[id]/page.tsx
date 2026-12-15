@@ -21,13 +21,13 @@ const fetchWine = cache(async (id: string) => {
 export async function generateMetadata({ params }: WineDetailPageProps): Promise<Metadata> {
   const { id } = await params
   const data = await fetchWine(id).catch(() => null)
-  if (!data?.wine) return { title: "Wine | Pour Decisions" }
+  if (!data?.wine) return { title: "Wine" }
 
   const { wine } = data
   const description = wine.description ? wine.description.slice(0, 160) : undefined
 
   return {
-    title: `${wine.title} | Pour Decisions`,
+    title: `${wine.title}`,
     description,
     openGraph: { title: wine.title, description },
   }

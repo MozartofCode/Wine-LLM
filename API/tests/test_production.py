@@ -9,6 +9,7 @@ from places import nominatim, overpass
 def client(monkeypatch):
     monkeypatch.setattr(api, "get_wine", lambda _id: {"id": 1})
     monkeypatch.setattr(api, "get_similar_wines", lambda _id: [])
+    monkeypatch.setenv("NEAR_ME", "1")
     api.limiter.reset()
     return api.app.test_client()
 

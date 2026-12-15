@@ -18,11 +18,11 @@ export default function Home() {
       <main>
         <section className="container mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:py-20">
           <div>
-            <h1 className="text-[2.6rem] leading-[1.08] text-ink sm:text-6xl">Get good at wine, one glass at a time</h1>
+            <h1 className="text-[2.6rem] leading-[1.08] text-ink sm:text-6xl">Learn wine, one grape at a time</h1>
             <p className="mb-7 mt-5 max-w-lg text-lg leading-8 text-ink/75">
-              Learn a little, play a little, taste with more attention, and keep the bottles you love. Start by asking anything.
+              Short lessons, quick games and real tasting notes. It&apos;s all free, and nothing is for sale. Start by asking anything.
             </p>
-            <AskForm to="/chat" param="prompt" label="Your wine question" placeholder="What should I drink with…" button="Ask" />
+            <AskForm to="/chat" param="prompt" label="Your wine question" placeholder="Ask about a grape, a place or a dish" button="Ask" />
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
               {PROMPTS.map((p) => (
                 <li key={p}>

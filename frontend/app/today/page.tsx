@@ -18,7 +18,7 @@ import {
 export const revalidate = 900
 
 export const metadata = {
-  title: "Today in Wine | Pour Decisions",
+  title: "Today in Wine",
   description: "Your daily three minutes of wine: a blind tasting puzzle, a quick lesson, a word of the day and a slice of wine history.",
 }
 
@@ -76,7 +76,7 @@ export default async function TodayPage() {
               <BlindGuess puzzle={puzzle} compact />
             ) : (
               <div className="py-10 text-center text-rose-800">
-                <p className="font-semibold">Today’s Blind Guess is still being poured.</p>
+                <p className="font-semibold">Today’s puzzle isn’t ready yet.</p>
                 <p className="mt-1 text-sm text-ink/70">Check back in a few minutes.</p>
               </div>
             )}

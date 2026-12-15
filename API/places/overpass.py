@@ -23,7 +23,7 @@ _DEFAULT_ENDPOINTS = (
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
 )
 ENDPOINTS = [e.strip() for e in (os.getenv("OVERPASS_URLS") or _DEFAULT_ENDPOINTS).split(",") if e.strip()]
-USER_AGENT = os.getenv("OSM_USER_AGENT") or "PourDecisions/1.0 (wine education site)"
+USER_AGENT = os.getenv("OSM_USER_AGENT") or "VineAndLearn/1.0 (wine education site)"
 CACHE_TTL_SECONDS = 24 * 3600
 MAX_RADIUS_M = 15_000
 

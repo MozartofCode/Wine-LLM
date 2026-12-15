@@ -215,6 +215,9 @@ alter table public.places_cache enable row level security;
 -- No policies and no grants: only the service-role key (the Flask API) can read or write it.
 revoke all on public.places_cache from anon, authenticated;
 
+-- Reading is all the public roles may do (why: migrations/005_public_read_only.sql).
+revoke insert, update, delete, truncate, references, trigger on public.wines, public.communities from anon, authenticated;
+
 -- Plan every API query for its own values (why: migrations/004_plan_each_api_query.sql).
 alter role anon set plan_cache_mode = 'force_custom_plan';
 alter role service_role set plan_cache_mode = 'force_custom_plan';

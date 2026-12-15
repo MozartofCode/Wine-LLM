@@ -7,7 +7,7 @@ import { getTrack, lessonStamp, trackStampIds } from "@/content/learn"
 import { HISTORY_QUIZ } from "@/content/learn/history"
 
 export const metadata = {
-  title: "Wine History | Wine Academy",
+  title: "Wine History",
   description: "8,000 years of wine, from Georgian clay jars to the Judgment of Paris, in twelve short stories.",
 }
 

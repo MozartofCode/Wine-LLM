@@ -28,7 +28,7 @@ export function NextSteps() {
   const play: Step =
     due > 0
       ? { href: "/practice/review", title: `Review ${due} ${due === 1 ? "card" : "cards"}`, about: "Before you forget them" }
-      : { href: "/play/blind", title: "Today's blind guess", about: "One critic's note, five tries" }
+      : { href: "/play/blind", title: "Guess today's grape", about: "One critic's note, five tries" }
   const taste: Step =
     toTry > 0
       ? { href: "/cellar", title: `${toTry} ${toTry === 1 ? "wine" : "wines"} to try`, about: "Waiting in your cellar" }

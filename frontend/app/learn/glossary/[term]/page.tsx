@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props) {
   const t = getTermPage((await params).term)
   if (!t) return {}
   return pageMeta({
-    title: `${t.term} in wine: meaning and how to say it | Wine Academy`,
+    title: `${t.term} in wine: meaning and how to say it`,
     description: describe(t.def, t.example, `Say it "${t.say}".`),
     path: `/learn/glossary/${t.slug}`,
   })

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Higher or Lower | Pour Decisions",
+  title: "Higher or Lower",
   description: "Two real bottles: guess which one costs more.",
 }
 

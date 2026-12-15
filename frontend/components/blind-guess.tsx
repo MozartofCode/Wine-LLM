@@ -1,5 +1,6 @@
 "use client"
 
+import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import { useMemo, useState } from "react"
 import { Check, Copy, EyeOff, Lightbulb } from "lucide-react"
@@ -29,7 +30,7 @@ function buildClues(p: BlindPuzzle): Clue[] {
 export function shareText(p: BlindPuzzle, r: BlindResult, url: string): string {
   const squares = r.guesses.map((g) => (g === p.answer ? "🟩" : "🟥")).join("")
   const score = r.solved ? `${r.guesses.length}/${MAX_GUESSES}` : `X/${MAX_GUESSES}`
-  return `🍷 Pour Decisions Blind Guess #${p.number ?? ""} ${score}\n${squares}\n${url}`
+  return `🍇 ${BRAND}, Guess the Grape #${p.number ?? ""} ${score}\n${squares}\n${url}`
 }
 
 export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; compact?: boolean }) {
@@ -81,7 +82,7 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
           </span>
           <div>
             <h2 className="text-lg font-bold leading-tight text-ink">
-              Blind Guess {puzzle.number != null && <span className="text-rose-500">#{puzzle.number}</span>}
+              Guess the Grape {puzzle.number != null && <span className="text-rose-500">#{puzzle.number}</span>}
             </h2>
             <p className="text-xs text-ink/70">Name the grape from a real critic’s note.</p>
           </div>

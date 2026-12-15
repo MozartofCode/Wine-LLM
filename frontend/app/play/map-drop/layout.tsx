@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Map Drop | Pour Decisions",
+  title: "Map Drop",
   description: "Find famous wine regions on the world map.",
 }
 

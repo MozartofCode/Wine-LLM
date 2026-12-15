@@ -3,6 +3,7 @@
 import type React from "react"
 
 import { useState, useRef, useEffect } from "react"
+import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -115,7 +116,7 @@ export function Chat() {
 
       const data: ChatApiResponse & { error?: string } = await response.json().catch(() => ({ text: "" }))
       if (!response.ok || !data.text) {
-        throw new Error(data.error || "The sommelier couldn't answer that. Try again in a minute.")
+        throw new Error(data.error || "The wine guide couldn't answer that. Try again in a minute.")
       }
 
       setMessages((prev) => [
@@ -129,7 +130,7 @@ export function Chat() {
       ])
     } catch (err) {
       // fetch() throws a TypeError when the server can't be reached at all.
-      setError(err instanceof Error && !(err instanceof TypeError) ? err.message : "Can't reach the sommelier. Check your connection and try again.")
+      setError(err instanceof Error && !(err instanceof TypeError) ? err.message : "Can't reach the wine guide. Check your connection and try again.")
       setMessages((prev) => prev.filter((m) => m.id !== userMessage.id))
       setInput(content)
     } finally {
@@ -197,7 +198,7 @@ export function Chat() {
         </div>
       </div>
 
-      <div className="border-t border-rose-100 px-4 py-4">
+      <div className="border-t border-rose-100 px-4 py-3">
         <form
           onSubmit={handleSubmit}
           className="mx-auto flex max-w-3xl items-center gap-2 rounded-full border border-rose-200 bg-white shadow-sm p-1.5 focus-within:ring-2 focus-within:ring-rose-300"
@@ -222,6 +223,12 @@ export function Chat() {
             <span className="sr-only">Send</span>
           </Button>
         </form>
+        <p className="mx-auto mt-2 max-w-3xl text-center text-xs text-ink/70">
+          Answers are written by AI and can be wrong. Please don&apos;t type personal details.{" "}
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
+            Privacy
+          </Link>
+        </p>
       </div>
     </div>
   )

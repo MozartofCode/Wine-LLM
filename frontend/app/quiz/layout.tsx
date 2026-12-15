@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Find your taste | Pour Decisions",
+  title: "Find your taste",
   description: "Answer a few questions and get wines that match what you like.",
 }
 

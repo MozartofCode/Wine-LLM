@@ -353,7 +353,7 @@ export function NearContent() {
                         >
                           <Navigation className="h-3.5 w-3.5" /> Directions
                         </a>
-                        {p.website && (
+                        {p.website && /^https?:\/\//i.test(p.website) && (
                           <a
                             href={p.website}
                             target="_blank"

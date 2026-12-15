@@ -2,7 +2,7 @@ import { Suspense } from "react"
 import { ExploreContent } from "./explore-content"
 
 export const metadata = {
-  title: "Explore wines | Pour Decisions",
+  title: "Explore wines",
   description: "Search 111,567 reviewed wines by winery, grape, country and price.",
 }
 

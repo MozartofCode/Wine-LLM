@@ -3,7 +3,7 @@ import { Nav } from "@/components/nav"
 import { NotePractice } from "@/components/study/note-practice"
 
 export const metadata = {
-  title: "Read a tasting note | Pour Decisions",
+  title: "Read a tasting note",
   description: "Practise on real critics' tasting notes with the grape hidden: judge the structure, then tell similar grapes apart.",
 }
 

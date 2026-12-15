@@ -1,14 +1,19 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Wine } from "lucide-react"
 import { track } from "@/lib/analytics"
+import { BRAND } from "@/lib/brand"
 
+const OPEN_PAGES = ["/about", "/terms", "/privacy", "/credits"]
 const KEY = "pour-decisions:age-ok"
 
 export function AgeGate() {
   const [show, setShow] = useState(false)
   const [declined, setDeclined] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
     try {
@@ -18,7 +23,8 @@ export function AgeGate() {
     }
   }, [])
 
-  if (!show) return null
+  // People must be able to read what they agree to before they agree to it.
+  if (!show || OPEN_PAGES.includes(pathname)) return null
 
   function confirm() {
     try {
@@ -56,7 +62,7 @@ export function AgeGate() {
               Are you of legal drinking age?
             </h2>
             <p className="mt-2 text-sm text-gray-600">
-              Pour Decisions is about wine, so we need to check before you come in.
+              {BRAND} teaches about wine, so we need to check before you come in. That means 21 in the US, and at least 18 elsewhere.
             </p>
             <div className="mt-6 flex gap-3">
               <button
@@ -75,6 +81,17 @@ export function AgeGate() {
                 Yes, I am
               </button>
             </div>
+            <p className="mt-4 text-sm text-ink/70">
+              By entering you agree to the{" "}
+              <Link href="/terms" className="underline underline-offset-2 hover:text-ink">
+                terms of use
+              </Link>
+              . Here is our{" "}
+              <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
+                privacy notice
+              </Link>
+              .
+            </p>
           </>
         )}
       </div>

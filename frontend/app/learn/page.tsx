@@ -6,7 +6,7 @@ import { textLink } from "@/lib/button-styles"
 import { GLOSSARY } from "@/lib/daily"
 
 export const metadata = {
-  title: "Learn wine | Pour Decisions",
+  title: "Learn wine",
   description: "Free, bite-sized wine lessons on one path: tasting, buying, grapes, regions, winemaking and 8,000 years of history.",
 }
 

@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand"
 import type { Metadata } from 'next'
 import { Hanken_Grotesk, Young_Serif } from 'next/font/google'
 import './globals.css'
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   // Each page's own address without its filters, so one page is never listed twice.
   alternates: { canonical: './' },
-  title: 'Pour Decisions',
-  description: 'Learn wine by tasting, playing and asking: short lessons, daily games, a guided tasting, and a cellar for the bottles you love. Free, no account.',
+  title: { default: `${BRAND}: learn wine for free`, template: `%s | ${BRAND}` },
+  description: 'A free, educational website about wine: short lessons, daily games, a tasting guide and a journal of your own. Nothing is sold, and there is no account.',
 }
 
 export default function RootLayout({

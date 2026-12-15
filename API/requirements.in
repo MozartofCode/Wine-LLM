@@ -1,0 +1,18 @@
+# What the API needs to run. requirements.txt is made from this file, with every
+# package behind these pinned too:
+#   uv pip compile requirements.in -o requirements.txt --python-version 3.12 --upgrade
+flask
+flask-cors
+flask-limiter
+werkzeug
+gunicorn
+python-dotenv
+requests
+httpx
+
+# Chat answers
+groq
+# Only turns text into vectors (Groq has no such service)
+openai
+# Database
+supabase

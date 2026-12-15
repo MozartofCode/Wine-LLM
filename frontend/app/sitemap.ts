@@ -6,6 +6,10 @@ import { absolute } from "@/lib/site"
 
 const ROUTES = [
   "",
+  "/about",
+  "/terms",
+  "/privacy",
+  "/credits",
   "/today",
   "/play",
   "/taste",
