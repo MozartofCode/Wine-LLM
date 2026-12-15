@@ -1,4 +1,4 @@
-# Putting Pour Decisions online
+# Putting Vine & Learn online
 
 Nothing has been deployed yet. This is the plan, in order, with what only you can do. Prices were looked up on 13 December 2026. **Check each one before you pay.**
 
@@ -18,17 +18,18 @@ That is about $32 a month plus chat. To try it with a few friends, the free plan
 **Must be done**
 
 - [ ] **Decide about the wine data.** Copies of the dataset are listed as CC BY-NC-SA 4.0: non-commercial, with credit, and shared under the same terms. The reviews came from WineEnthusiast, which may have rights of its own. This site shows full notes, and the public repo holds the whole file. Get advice if you are unsure.
-- [ ] **Publish a privacy page.** It should say that chat questions go to Groq, and to OpenAI once meaning-based search is on, that map searches go to OpenStreetMap services, and that community submissions can include an email address. Say how long you keep things. There is no such page yet.
-- [ ] **Get a new Supabase secret key** for the API (Project Settings, API Keys). It can read and change everything, so it belongs only in the API's settings.
+- [ ] **Have a lawyer read the privacy, terms and credits pages.** They are written and linked from every page, but they are not legal advice. Ask about the law that should govern the terms, which they leave open. The privacy page names Vercel, Render and Supabase, so change it if you host elsewhere.
+- [ ] **Choose a contact email** that can be public. The website won't build without it.
+- [ ] **Check the name.** A web search found no wine business called Vine & Learn, and vineandlearn.com showed no registration on 14 December 2026. Trademarks were not searched. Register the domain.
+- [ ] **Copy the Supabase publishable key** for the API (Project Settings, API Keys). It can only read the wines, which is all the live site needs. Keep the secret key, which can change everything, for importing wines on your own computer.
 - [ ] **Set a monthly spending limit** at Groq, and at OpenAI if you add credits. This is the only hard stop on cost.
-- [ ] **Create Cloudflare Turnstile keys** for the community form. Without them, the check that a sender is human is switched off.
 
 **Should be done**
 
 - [ ] Have someone with a wine qualification read the lessons.
-- [ ] Choose a map tile provider with a key. OpenStreetMap's own tiles are for light use.
 - [ ] Create a Plausible account, or leave its setting empty for no statistics.
-- [ ] Run `pip-audit` on `API/requirements.txt` to look for known security problems. Flask, flask-cors and requests are older versions. The website's packages had none (`npm audit`, 13 December 2026).
+- [ ] Check the packages for known security problems every month or so: `npm audit` in `frontend`, `pip-audit` for `API/requirements.txt`. There were none on 14 December 2026.
+- [ ] Turn on Zero Data Retention in Groq's settings, so that it never keeps questions.
 
 ## Where to run the API
 
@@ -78,13 +79,11 @@ Add these settings:
 | `GROQ_API_KEY` | from Groq |
 | `OPENAI_API_KEY` | from OpenAI. The API won't start without some value here, even with no credits |
 | `SUPABASE_URL` | from Supabase |
-| `SUPABASE_KEY` | the new secret key |
+| `SUPABASE_KEY` | the publishable key |
 | `CORS_ORIGINS` | the website's address, for example `https://example.com`, with no slash at the end. Add the `www` address after a comma if you use it |
 | `SITE_KEY` | a long random secret (below) |
 | `TRUST_PROXY` | start with `1`, then check it in step 4 |
 | `AI_DAILY_LIMIT` | `1000 per day`, or less to begin with |
-| `TURNSTILE_SECRET` | from Cloudflare |
-| `OSM_USER_AGENT` | `PourDecisions/1.0 (+https://your-site)`, so the map services can reach you |
 
 To make the secret:
 
@@ -92,7 +91,7 @@ To make the secret:
 openssl rand -hex 32
 ```
 
-Leave `FLASK_DEBUG` out. It would let strangers run code on the server.
+Leave `FLASK_DEBUG` out. It would let strangers run code on the server. Leave `NEAR_ME` out too (see "Switching on Near me").
 
 ### 3. Website on Vercel
 
@@ -103,10 +102,8 @@ Import the same repo with **root directory** `frontend`. Add:
 | `NEXT_PUBLIC_SITE_URL` | the public https address. The build stops without it |
 | `NEXT_PUBLIC_API_URL` | the Render address |
 | `SITE_KEY` | the same secret as in the API. **Never call it `NEXT_PUBLIC_…`**, which would show it to everyone |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | from Cloudflare |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | the public contact address. The build stops without it |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | your domain, if you use Plausible |
-| `NEXT_PUBLIC_MAP_TILE_URL`, `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | from your map provider, only if Near me is switched on |
-| `NEXT_PUBLIC_NEAR_ME` | leave out. `1` shows the links to the Near me pages |
 
 These are read while the site is built, so build again after changing one. The API has to be running during the build, or pages that show wines start out empty.
 
@@ -135,7 +132,8 @@ If it shows `1.2.3.4`, `TRUST_PROXY` is too high and anyone could avoid the limi
 - [ ] Eleven quick chat questions: the last one is politely refused.
 - [ ] `/sitemap.xml` shows your address, not `localhost`.
 - [ ] Sharing a wine link shows its picture.
-- [ ] The community form accepts a test entry, and it does not appear on the site.
+- [ ] The four pages at the bottom (About, Terms, Privacy, Sources) open, and the contact link works.
+- [ ] The browser's console shows no "Content Security Policy" errors.
 
 Set up a free uptime monitor on `/api/health`. It only shows that the API is running, so add a second one on `/api/wines/of-the-day`, which also needs the database at least once a day.
 
@@ -166,7 +164,23 @@ Render and Vercel can both go back to an earlier version from their dashboards. 
 
 **Database connections.** The API opens at most 50 web connections to Supabase, which shares them over its own pool. Postgres allows 60 connections and 24 were in use when checked. More copies of the API are fine for this, but they need `RATELIMIT_STORAGE_URI` set to a shared Redis first, or every limit doubles.
 
-## Community submissions
+## Switching on Near me
+
+The map of nearby places and the community form are off, so the site collects no locations or email addresses. To switch them on:
+
+| Where | Name | Value |
+|---|---|---|
+| API | `NEAR_ME` | `1` |
+| API | `TURNSTILE_SECRET` | from Cloudflare. Without it the form stays closed |
+| API | `OSM_USER_AGENT` | `VineAndLearn/1.0 (+https://your-site)`, so the map services can reach you |
+| API | `SUPABASE_KEY` | a secret key, because the form writes to the database |
+| Website | `NEXT_PUBLIC_NEAR_ME` | `1` |
+| Website | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | from Cloudflare |
+| Website | `NEXT_PUBLIC_MAP_TILE_URL`, `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | from a map provider. OpenStreetMap's own tiles are for light use |
+
+The privacy page then adds its own section about this. Read it again first.
+
+### Community submissions
 
 New entries wait until you approve them in Supabase. There were none on 13 December 2026. Open each link yourself before you approve it.
 

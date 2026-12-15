@@ -178,3 +178,24 @@ Done last, because it was planned for after OpenAI credits. It was run on the wo
 **Not checked.** Real phones, real groups, and whether "grippy" or "Often smells of" help a beginner. TODO: watch people use it.
 
 **Choices, not findings.** The three-wine minimum for a taste profile, the point values and the level steps were picked by judgment. Adjust them after watching real use.
+
+# Phase 11: a new name, legal pages and security
+
+**Renamed.** Pour Decisions is now Vine & Learn. Blind Guess is now Guess the Grape, and the sommelier is now the wine guide, because it is an AI and not a trained person. Course certificates became keepsakes that say they are not a professional qualification. Older documents keep the old names. Saved progress still works.
+
+**Added.** Pages for About, Terms, Privacy, and Sources and credits. The age check links to them. The world map's licence asks for credit, which the site had never given.
+
+**Security, found and fixed.**
+
+- A one-letter search, odd characters, huge numbers and deeply nested requests caused server errors.
+- Quotes in a grape name could change a database filter. Only public wine data was within reach.
+- The API accepted 8 MB requests. The limit is now 64 KB.
+- Many API packages had published security problems. All were updated and pinned.
+- Public database roles had write permissions they didn't need. Those are gone.
+- Pages had no security headers.
+
+**Switched off.** Near me and its form, so the site collects no locations or email addresses.
+
+**Checked, 14 December 2026.** 143 API tests and 61 website tests. No known problems in 56 API packages (OSV) or the website's packages (`npm audit`). The hostile requests were sent again: no server errors. 38 pages at phone and desktop width in the production build: no console errors, no sideways scrolling, one main heading each.
+
+**Not checked.** The new AI instructions with a real AI call, the pages by a lawyer, the name against trademarks, and the app by an outside security tester.

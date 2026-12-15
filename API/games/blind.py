@@ -1,4 +1,4 @@
-"""Daily Blind Guess + side-game helpers.
+"""Daily puzzle (Guess the Grape) + side-game helpers.
 
 Picks real wines from the catalog and redacts every word that would give the
 grape away, so players have to guess from the tasting note alone.

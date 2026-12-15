@@ -1,6 +1,6 @@
 # Metrics
 
-How we tell whether Pour Decisions helps people learn wine. There are no results yet: the app is not live. Every target is **TODO** until there are a few weeks of real use.
+How we tell whether Vine & Learn helps people learn wine. There are no results yet: the app is not live. Every target is **TODO** until there are a few weeks of real use.
 
 ## The four numbers to watch
 
@@ -15,7 +15,7 @@ All four come from plain events, so they need no paid Plausible features. Use **
 
 - **New user:** a browser that confirms its age for the first time. The age question is already remembered, so this happens once per browser.
 - **Activated:** completes a first lesson, meaning at least 2 of 3 questions right. A finished lesson is the smallest real sign of learning. This is a starting guess: check later whether activated people do come back more.
-- **Active:** finishes at least one learning activity: a lesson, a review round, a tasting note, the daily blind guess, a game, the wine simulator or the daily 60-second lesson. Browsing wines, asking the sommelier, saving a wine or logging a tasting does not count.
+- **Active:** finishes at least one learning activity: a lesson, a review round, a tasting note, the daily Guess the Grape, a game, the wine simulator or the daily 60-second lesson. Browsing wines, asking the sommelier, saving a wine or logging a tasting does not count.
 - **Returning:** active this week, and also active in any earlier week.
 
 ## Events
@@ -31,9 +31,9 @@ Names are sent exactly as written. "Detail" is the extra information sent with t
 | `lesson_completed` | A lesson is passed, or the wine simulator is finished, for the first time | Repeats and failed tries | `lesson`: which one |
 | `review_completed` | A round of review cards is finished | Rounds left halfway | `cards`, `missed` |
 | `note_practice_answered` | A grape is picked for a tasting note | Skipped notes | `correct` |
-| `blind_guess_played` | The daily blind guess ends, solved or not | Unfinished games | `solved`, `guesses` |
+| `blind_guess_played` | The daily Guess the Grape ends, solved or not | Unfinished games | `solved`, `guesses` |
 | `blind_guess_shared` | The result is copied or shared | Cancelled shares | none |
-| `chat_message_sent` | A question goes to the sommelier | Nothing: failed answers count too | `from`: `typed`, `suggestion`, `refine` or `link` |
+| `chat_message_sent` | A question goes to the wine guide | Nothing: failed answers count too | `from`: `typed`, `suggestion`, `refine` or `link` |
 | `quiz_completed` | All four steps of the taste quiz are answered | Lesson questions, which are `lesson_completed` | none |
 | `compare_used` | Two or more wines are side by side, once per page visit | Later changes on the same visit | none |
 | `explore_filter_used` | A search, grape, country, price or sort is set | Removing a filter, paging, arriving with filters in a link | `filter`: which kind, never its value |

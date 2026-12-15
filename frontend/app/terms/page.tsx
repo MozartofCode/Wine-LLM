@@ -78,7 +78,7 @@ export default function TermsPage() {
       </Section>
       <Section title="8. Who owns what">
         <p>
-          The lessons and design belong to {OPERATOR}. Reviews, maps, names and trademarks belong to their owners, and mentioning them doesn&apos;t
+          The lessons and design belong to the people who made this site. Reviews, maps, names and trademarks belong to their owners, and mentioning them doesn&apos;t
           mean they endorse the site. Details are in the{" "}
           <Link href="/credits" className={textLink}>
             sources and credits

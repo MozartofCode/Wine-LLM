@@ -1,17 +1,53 @@
-# Pour Decisions
+# Vine & Learn
 
-**Get good at wine, one glass at a time: short lessons, quick games, a tasting guide, a cellar of your own, and a sommelier that only recommends from 111,567 real reviews. Free, no account.**
+**A free website for learning about wine: short lessons, quick games, a tasting guide, a journal of your own, and a wine guide that only recommends from 111,567 real reviews.**
 
-- **Live site:** TODO, not launched yet
-- **Screenshot:** TODO
-- **Older demo:** [docs/demo.mp4](docs/demo.mp4) was recorded before the redesign. TODO: record a new one
+It is educational and informational only. Nothing is sold, no money changes hands, there are no ads, and there is no account.
+
+![A tour of the site: home, the course, games, search, the map and the cellar](docs/media/tour.gif)
+
+**Live site:** TODO, not launched yet
 
 ## Who it's for
 
-- **College students of legal drinking age** who are new to wine and want a good bottle on a small budget, quick games, and a night with friends.
+- **Beginners of legal drinking age**, such as college students, who want to understand wine without feeling silly.
 - **Enthusiasts** who want to taste with more attention, keep notes, and remember what they learn.
 
 One loop holds it together: learn something, play with it, taste it, save it. The reasoning is in the [product plan](docs/PRODUCT_PLAN.md).
+
+## See it work
+
+| Taste with the guide | Host a Tasting Night |
+|---|---|
+| <img src="docs/media/taste.gif" width="300" alt="Looking, smelling, sipping and rating a Syrah on a phone"> | <img src="docs/media/night.gif" width="300" alt="Two players guessing three hidden bottles on one phone"> |
+
+**Search every wine, then open its page**
+
+![Searching for Barolo and opening a wine](docs/media/explore.gif)
+
+## Every page
+
+| | |
+|---|---|
+| **Home**<br><img src="docs/media/home.png" alt="Home"> | **Learn: the whole course**<br><img src="docs/media/learn.png" alt="Learn: the whole course"> |
+| **A grape lesson**<br><img src="docs/media/lesson.png" alt="A grape lesson"> | **Play**<br><img src="docs/media/play.png" alt="Play"> |
+| **Ask the wine guide**<br><img src="docs/media/ask.png" alt="Ask the wine guide"> | **Explore**<br><img src="docs/media/explore.png" alt="Explore"> |
+| **World map**<br><img src="docs/media/map.png" alt="World map"> | **A wine's page**<br><img src="docs/media/wine.png" alt="A wine's page"> |
+| **Food pairing**<br><img src="docs/media/pair.png" alt="Food pairing"> | **My Cellar**<br><img src="docs/media/cellar.png" alt="My Cellar"> |
+| **What your favorites have in common**<br><img src="docs/media/taste-profile.png" alt="What your favorites have in common"> | **Tasting guide**<br><img src="docs/media/taste.png" alt="Tasting guide"> |
+| **Tasting Night**<br><img src="docs/media/night.png" alt="Tasting Night"> | **How wine is made**<br><img src="docs/media/winemaking.png" alt="How wine is made"> |
+| **Glossary**<br><img src="docs/media/glossary.png" alt="Glossary"> | **About**<br><img src="docs/media/about.png" alt="About"> |
+
+**On a phone**
+
+<p>
+  <img src="docs/media/phone-home.png" width="200" alt="Home on a phone">
+  <img src="docs/media/phone-learn.png" width="200" alt="Learn on a phone">
+  <img src="docs/media/phone-play.png" width="200" alt="Play on a phone">
+  <img src="docs/media/phone-cellar.png" width="200" alt="Cellar on a phone">
+</p>
+
+The pictures show the real site and real wines from the catalogue. The cellar, the notes and the players are made up for the demo. The wine guide is shown without an answer, because no AI was called while recording.
 
 ## How it works
 
@@ -49,7 +85,7 @@ Measured on a laptop against the live cloud database, with simulated visitors. T
 | Area | What you can do |
 |---|---|
 | **Learn** (`/learn`) | One path in six stages: 31 short lessons, each with a short check, plus a winemaking simulator, a history timeline and a glossary |
-| **Play** (`/play`) | A daily blind guess, three games, 199 review cards that return after growing gaps, and points, levels and badges |
+| **Play** (`/play`) | A daily grape puzzle, three games, 199 review cards that return after growing gaps, and points, levels and badges |
 | **Ask** (`/chat`) | Describe a meal, an occasion or your own taste. Save the bottles you like, and open the lesson behind the answer |
 | **Explore** (`/explore`) | Search all wines by name, grape, country and price, with a world map, food pairing, a taste quiz and a side-by-side comparison |
 | **My Cellar** (`/cellar`) | Wines to try, a tasting journal, what your favorites have in common, your progress, and a backup file |
@@ -58,18 +94,24 @@ Measured on a laptop against the live cloud database, with simulated visitors. T
 
 Points come only from learning. Drinking never earns points or keeps a streak going.
 
-A page for nearby wine bars and shops (`/near`) exists, but its links are hidden until `NEXT_PUBLIC_NEAR_ME=1` is set.
+A page for nearby wine bars and shops (`/near`) is switched off. It needs `NEXT_PUBLIC_NEAR_ME=1` in the website and `NEAR_ME=1` in the API.
+
+## Privacy, terms and safety
+
+- **Pages:** [About](frontend/app/about/page.tsx), [Terms of use](frontend/app/terms/page.tsx), [Privacy](frontend/app/privacy/page.tsx), and [Sources and credits](frontend/app/credits/page.tsx). They are written in plain language and have not been checked by a lawyer.
+- **Your data:** no account and no cookies. Progress, notes and saved wines stay in the visitor's browser. Questions to the wine guide go to Groq, which runs the AI.
+- **Security:** input checks and size limits on every request, limits per visitor and per day for the AI, strict browser rules about what a page may load, and a database that the website can only read. The details are in the [system design](docs/SYSTEM_DESIGN.md#security).
 
 ## Run it on your computer
 
-**You need:** Python 3.9 or newer, Node.js, a free [Groq key](https://console.groq.com/keys), an [OpenAI key](https://platform.openai.com/account/api-keys) with credits (used only to turn text into vectors), and a [Supabase](https://supabase.com) project.
+**You need:** Python 3.12, Node.js, a free [Groq key](https://console.groq.com/keys), an [OpenAI key](https://platform.openai.com/account/api-keys) with credits (used only to turn text into vectors), and a [Supabase](https://supabase.com) project.
 
 **1. Database.** In the Supabase SQL editor, run `API/db/schema.sql`, then `API/db/migrations/001_text_search.sql`. The other migrations are already part of the schema file.
 
 **2. API.**
 
 ```bash
-cd API && python3 -m venv venv && venv/bin/pip install -r requirements-dev.txt && cp .env.example .env
+cd API && python3.12 -m venv venv && venv/bin/pip install -r requirements-dev.txt && cp .env.example .env
 ```
 
 Fill in `API/.env`. Then load the wines. This empties the wine table first, and OpenAI charges for it:
@@ -92,9 +134,11 @@ After a later import, restart the API, because it keeps answers in memory for up
 cd frontend && npm install && cp .env.example .env.local && npm run dev
 ```
 
-A production build (`npm run build`) needs `NEXT_PUBLIC_SITE_URL` set to the site's public https address. To try one on your own computer, use `ALLOW_LOCAL_SITE_URL=1 npm run build`.
+A production build (`npm run build`) needs `NEXT_PUBLIC_SITE_URL`, the site's public https address, and `NEXT_PUBLIC_CONTACT_EMAIL`, an address that visitors will see. To try one on your own computer, use `ALLOW_LOCAL_SITE_URL=1 npm run build`.
 
 All settings are explained in [`API/.env.example`](API/.env.example) and [`frontend/.env.example`](frontend/.env.example).
+
+To update the API's packages, edit `API/requirements.in`. The command is written at its top.
 
 **Checks:**
 
@@ -125,7 +169,7 @@ To be filled in by Bertan after launch:
 
 ## Data
 
-Wine reviews, scores and prices come from the Kaggle [wine-reviews dataset](https://www.kaggle.com/datasets/zynicide/wine-reviews), collected from WineEnthusiast in 2017. Copies of it are listed as CC BY-NC-SA 4.0. Whether this site may use it has to be settled before launch. Map data © OpenStreetMap contributors.
+Wine reviews, scores and prices come from the Kaggle [wine-reviews dataset](https://www.kaggle.com/datasets/zynicide/wine-reviews), collected from WineEnthusiast in 2017. It is listed as [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Whether this site may show the full reviews has to be settled before launch. The world map is adapted from Simple World Map by Al MacDonald, edited by Fritz Lekschas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ## Contact
 

@@ -1,6 +1,6 @@
 # System design
 
-Pour Decisions is a free web app for learning wine. It has short lessons, games and review cards, a tasting guide, a personal cellar, and a searchable catalogue of 111,567 reviewed wines with a chat sommelier that recommends only from that catalogue.
+Vine & Learn is a free, educational web app for learning wine. It has short lessons, games and review cards, a tasting guide, a personal cellar, and a searchable catalogue of 111,567 reviewed wines with a wine guide that recommends only from that catalogue.
 
 **Status, December 2026:** not live yet. All measurements come from a laptop running the app against the real cloud database. Nothing here describes real users.
 
@@ -14,7 +14,7 @@ flowchart TB
     db[("Supabase Postgres<br/>111,567 wines, text search, vectors")]
     openai["OpenAI<br/>turns a question into a vector"]
     groq["Groq<br/>writes the chat answer"]
-    osm["OpenStreetMap services<br/>nearby wine places"]
+    osm["OpenStreetMap services<br/>nearby places, switched off"]
 
     visitor --> next
     visitor --> api
@@ -25,7 +25,7 @@ flowchart TB
     api --> osm
 ```
 
-### What happens when someone asks the sommelier
+### What happens when someone asks the wine guide
 
 1. **Check.** Only user and assistant text gets through. Questions stop at 600 characters and only the last 8 earlier messages are used. Each visitor gets 10 messages a minute and 100 a day, and everyone together shares 1,000 AI requests a day.
 2. **Understand.** Plain code, not a model, reads the grape, country, place, style and price. "A Rioja and a Chablis" becomes two searches. "Something cheaper" keeps the earlier request. "Not Chardonnay" leaves it out. "What is tannin?" skips the wine search.
@@ -34,6 +34,21 @@ flowchart TB
 5. **Show.** The page shows cards for the wines the answer names.
 
 **Today, step 3 always uses the word search.** The OpenAI account has no credits, so the meaning-based search is built and its database half is tested, but it has never answered a real question in the current version.
+
+## Security
+
+| Risk | What stops it |
+|---|---|
+| Database injection | No SQL is built from what people type. Grapes and countries must be on a fixed list, and search words are stripped to letters and numbers |
+| Someone changing the data | The public database roles can only read. The live API needs only the publishable key |
+| Scripts injected into pages | React escapes text, and a Content Security Policy limits which servers a page may load from or talk to |
+| The site shown inside another one | Framing is refused |
+| Oversized or malformed requests | Bodies stop at 64 KB. Wrong types, huge numbers and deep nesting get a clear refusal |
+| Running up the AI bill | Limits per visitor, one daily limit for everyone, and a spending limit at Groq, which the owner has to set |
+| Tricking the AI | Only user and assistant text gets through, answers are shown as text, and the AI has no tools and no access to private data. It can still be talked into saying odd things |
+| Leaked keys | Keys live only in ignored files. The git history was searched and none were found |
+
+**Known gaps.** The policy allows inline scripts, because Next.js needs them for pages built in advance. Limits are kept in memory and start again after a restart. No outside security tester has looked at the app.
 
 ## Key decisions
 
@@ -150,7 +165,7 @@ The catalogue is small and read-only, which makes this easier than it sounds.
 - **One region, one database, no backup service.** If Supabase stops, lessons still work, but search, wine pages and wine recommendations don't. Free projects also pause when unused, which has already happened once.
 - **Limits are per internet address.** People behind one network share a limit. They also live in memory, so the daily AI limit starts again after a restart.
 - **A model can still be wrong.** It is told to use only the wines it is given, and the page shows those wines from the database. Nothing checks its sentences.
-- **Community submissions can include an email address.** It is hidden from the public, but there is no rule yet for deleting it, and no privacy page.
+- **Community submissions can include an email address.** The form is switched off. The address is hidden from the public, and has to be deleted by hand after review.
 
 ## To add after launch
 
