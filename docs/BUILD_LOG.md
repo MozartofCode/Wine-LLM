@@ -155,3 +155,26 @@ Done last, because it was planned for after OpenAI credits. It was run on the wo
 **Not done.** Anything that needs OpenAI. The list is at the end of RAG_EVAL.md.
 
 **Whole-app check, 13 December 2026.** 35 addresses opened at phone width with the live database: none scrolled sideways and no button lacked a name. Two pages had no main heading, now fixed. Chat was tested with a stand-in answer, so no AI was called. A lesson quiz was clicked through, and the review cards, Grape Match, Explorer and a wine page were looked at on screen.
+
+# Phase 10: one loop, eight pages
+
+**Built.** The plan in [PRODUCT_PLAN.md](PRODUCT_PLAN.md):
+
+- A menu of five: Learn, Play, Ask, Explore, My Cellar.
+- My Cellar replaces Passport. Old progress and old transfer links still work.
+- Play replaces the Practice page and adds points, 8 levels and badges.
+- Learn is one path. Every lesson is on it exactly once, and a test checks that.
+- Taste, a guide for a glass in hand, and Tasting Night, a blind tasting on one phone.
+- Answers in Ask link to the lessons behind them. Any wine can be saved from any list.
+
+**Decided.** Drinking never earns points, badges for quantity, or streak days. A streak that rewards drinking would be harmful.
+
+**Changed meaning.** Finishing a game now counts as an active day, so `weekly_active` covers a bit more than before.
+
+**Left out.** Label photos, shared ratings, and Tasting Night on several phones. Near Me still works, but its links are hidden.
+
+**Checked, 14 December 2026.** 27 addresses at phone width: none scrolled sideways, no button lacked a name, and each had one main heading. One field lacked a label, now fixed. A tasting and a whole Tasting Night for three people were clicked through. Backup, restore, a broken backup file and an old Passport link were tried. Chat used a stand-in answer, so no AI was called.
+
+**Not checked.** Real phones, real groups, and whether "grippy" or "Often smells of" help a beginner. TODO: watch people use it.
+
+**Choices, not findings.** The three-wine minimum for a taste profile, the point values and the level steps were picked by judgment. Adjust them after watching real use.

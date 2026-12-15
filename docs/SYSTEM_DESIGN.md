@@ -1,6 +1,6 @@
 # System design
 
-Pour Decisions is a free web app for learning wine. It has short lessons, practice that brings back what you forget, and a searchable catalogue of 111,567 reviewed wines with a chat sommelier that recommends only from that catalogue.
+Pour Decisions is a free web app for learning wine. It has short lessons, games and review cards, a tasting guide, a personal cellar, and a searchable catalogue of 111,567 reviewed wines with a chat sommelier that recommends only from that catalogue.
 
 **Status, December 2026:** not live yet. All measurements come from a laptop running the app against the real cloud database. Nothing here describes real users.
 
@@ -39,7 +39,9 @@ flowchart TB
 
 | Decision | Why | What it costs |
 |---|---|---|
-| **Progress stays in the browser, no accounts** | Learners can start at once, and there is no personal progress data to protect | Clearing the browser loses progress. Moving to another device takes a transfer link |
+| **Progress stays in the browser, no accounts** | Learners can start at once, and there is no personal progress data to protect | Clearing the browser loses progress. Moving to another device takes a transfer link, and My Cellar offers a backup file |
+| **Points and badges are calculated, never stored** | They can't drift from the progress behind them, and old progress counted at once | Changing the rules changes everyone's level |
+| **Tasting Night runs on one shared phone** | No server, no room codes, and guests' names never leave the device | Guests wait their turn |
 | **One Postgres database for everything** | Filters, text search and vectors work in one query, with one service to run and pay for | Vector search competes with the rest for the same small machine |
 | **Code reads the filters, not a model** | No extra cost or waiting per message, and it can be tested | It only understands the words it was taught |
 | **Price is a hard limit, place and style are not** | A $60 wine is a wrong answer to "under $20". A nearby region may still help | Some answers include a wine from outside the requested place |

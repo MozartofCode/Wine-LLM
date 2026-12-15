@@ -105,7 +105,8 @@ Import the same repo with **root directory** `frontend`. Add:
 | `SITE_KEY` | the same secret as in the API. **Never call it `NEXT_PUBLIC_…`**, which would show it to everyone |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | from Cloudflare |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | your domain, if you use Plausible |
-| `NEXT_PUBLIC_MAP_TILE_URL`, `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | from your map provider |
+| `NEXT_PUBLIC_MAP_TILE_URL`, `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | from your map provider, only if Near me is switched on |
+| `NEXT_PUBLIC_NEAR_ME` | leave out. `1` shows the links to the Near me pages |
 
 These are read while the site is built, so build again after changing one. The API has to be running during the build, or pages that show wines start out empty.
 

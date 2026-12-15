@@ -15,7 +15,7 @@ All four come from plain events, so they need no paid Plausible features. Use **
 
 - **New user:** a browser that confirms its age for the first time. The age question is already remembered, so this happens once per browser.
 - **Activated:** completes a first lesson, meaning at least 2 of 3 questions right. A finished lesson is the smallest real sign of learning. This is a starting guess: check later whether activated people do come back more.
-- **Active:** finishes at least one learning activity: a lesson, a review round, a tasting note, the daily blind guess, the wine simulator or the daily 60-second lesson. Browsing wines or asking the sommelier does not count.
+- **Active:** finishes at least one learning activity: a lesson, a review round, a tasting note, the daily blind guess, a game, the wine simulator or the daily 60-second lesson. Browsing wines, asking the sommelier, saving a wine or logging a tasting does not count.
 - **Returning:** active this week, and also active in any earlier week.
 
 ## Events
@@ -37,13 +37,16 @@ Names are sent exactly as written. "Detail" is the extra information sent with t
 | `quiz_completed` | All four steps of the taste quiz are answered | Lesson questions, which are `lesson_completed` | none |
 | `compare_used` | Two or more wines are side by side, once per page visit | Later changes on the same visit | none |
 | `explore_filter_used` | A search, grape, country, price or sort is set | Removing a filter, paging, arriving with filters in a link | `filter`: which kind, never its value |
+| `wine_saved` | A wine is added to the list to try | Removing one | none |
+| `tasting_saved` | A new journal entry is saved | Edits | `described`: whether any smells were picked |
+| `night_finished` | A Tasting Night reaches its results | Nights ended early | `theme`, `guests`: how many, never their names |
 
 Plausible also records page views, time on page, country, device type and where visitors came from.
 
 ## Privacy
 
 - No cookies, no accounts, no visitor ID of our own.
-- Plausible's normal script sends the full page address. Ours can contain a chat question, a wine search, a location, or someone's whole progress (the passport transfer link). So the app removes everything after `?` and `#`, except campaign tags such as `utm_source`, before anything is sent. Tests cover this.
+- Plausible's normal script sends the full page address. Ours can contain a chat question, a wine search, a location, or someone's whole progress (the My Cellar transfer link). So the app removes everything after `?` and `#`, except campaign tags such as `utm_source`, before anything is sent. Tests cover this.
 - The code allows only the events and details listed above. Typed text is never sent.
 - Returning weeks are worked out in the browser, from the active days already kept for the streak. Only "came back" is sent, never the days.
 - When analytics is on, the footer says so in one sentence.

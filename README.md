@@ -1,6 +1,6 @@
 # Pour Decisions
 
-**Learn wine properly: short lessons, practice that brings back what you forget, and a sommelier that only recommends from 111,567 real reviews. Free, no account.**
+**Get good at wine, one glass at a time: short lessons, quick games, a tasting guide, a cellar of your own, and a sommelier that only recommends from 111,567 real reviews. Free, no account.**
 
 - **Live site:** TODO, not launched yet
 - **Screenshot:** TODO
@@ -8,9 +8,10 @@
 
 ## Who it's for
 
-- **People studying wine seriously**, for example for a sommelier course, who need to remember what they read.
-- **Curious beginners** who want plain explanations without jargon or a sign-up.
-- **Anyone choosing a bottle** who would rather describe the evening than know the right words.
+- **College students of legal drinking age** who are new to wine and want a good bottle on a small budget, quick games, and a night with friends.
+- **Enthusiasts** who want to taste with more attention, keep notes, and remember what they learn.
+
+One loop holds it together: learn something, play with it, taste it, save it. The reasoning is in the [product plan](docs/PRODUCT_PLAN.md).
 
 ## How it works
 
@@ -47,12 +48,17 @@ Measured on a laptop against the live cloud database, with simulated visitors. T
 
 | Area | What you can do |
 |---|---|
-| **Learn** (`/learn`) | 31 short lessons on tasting, grapes and regions, a winemaking simulator, a history timeline, and a glossary. Each lesson ends with a short check |
-| **Practice** (`/practice`) | 199 review cards that return after growing gaps, weak spots, and real tasting notes with the grape hidden |
-| **Play** | A daily blind guess, plus games for grapes, regions and prices |
-| **Explore** (`/explore`) | Search all wines by name, grape, country and price. Compare up to three side by side |
-| **Ask** (`/chat`) | Describe a meal or an occasion, then ask for something cheaper, bolder or from elsewhere |
-| **Near me** (`/near`) | Wine bars, shops and wineries from OpenStreetMap, and a list of wine communities |
+| **Learn** (`/learn`) | One path in six stages: 31 short lessons, each with a short check, plus a winemaking simulator, a history timeline and a glossary |
+| **Play** (`/play`) | A daily blind guess, three games, 199 review cards that return after growing gaps, and points, levels and badges |
+| **Ask** (`/chat`) | Describe a meal, an occasion or your own taste. Save the bottles you like, and open the lesson behind the answer |
+| **Explore** (`/explore`) | Search all wines by name, grape, country and price, with a world map, food pairing, a taste quiz and a side-by-side comparison |
+| **My Cellar** (`/cellar`) | Wines to try, a tasting journal, what your favorites have in common, your progress, and a backup file |
+| **Taste** (`/taste`) | A guide to use with a glass in hand: look, smell, sip, decide |
+| **Tasting Night** (`/night`) | A blind tasting for friends on one shared phone, from shopping list to winner |
+
+Points come only from learning. Drinking never earns points or keeps a streak going.
+
+A page for nearby wine bars and shops (`/near`) exists, but its links are hidden until `NEXT_PUBLIC_NEAR_ME=1` is set.
 
 ## Run it on your computer
 
@@ -102,6 +108,7 @@ cd frontend && npm test && npm run typecheck && npm run lint
 
 ## Documents
 
+- [Product plan](docs/PRODUCT_PLAN.md): the pages, who they are for, and what was decided
 - [System design](docs/SYSTEM_DESIGN.md): how it works and why
 - [Baseline](docs/BASELINE.md), [performance fixes](docs/PERFORMANCE.md), [load test](docs/LOAD_TEST.md) and [search quality](docs/RAG_EVAL.md): what was measured
 - [Deployment guide](docs/DEPLOY.md): how to put it online, what it costs, and what is left to decide

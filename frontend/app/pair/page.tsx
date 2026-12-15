@@ -79,6 +79,7 @@ export default function PairPage() {
               <Input
                 value={dish}
                 onChange={(e) => setDish(e.target.value)}
+                aria-label="Dish"
                 placeholder="e.g. grilled salmon, spicy tacos..."
                 className="flex-1 border-none shadow-none rounded-full focus-visible:ring-0 focus-visible:ring-offset-0"
               />
