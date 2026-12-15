@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { ExploreTools } from "@/components/explore-tools"
 import { Nav } from "@/components/nav"
 import { track } from "@/lib/analytics"
 import { cn } from "@/lib/utils"
@@ -97,6 +98,7 @@ export default function QuizPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Nav />
+      <ExploreTools />
 
       <main className="flex-1 container mx-auto px-4 py-12 max-w-xl">
         <div className="flex items-center justify-center gap-1.5 mb-8">

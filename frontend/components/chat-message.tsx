@@ -2,6 +2,8 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 import type { Wine } from "@/lib/types"
 import { WineCard } from "@/components/wine-card"
+import { textLink } from "@/lib/button-styles"
+import { lessonsBehind } from "@/lib/learn/behind-answer"
 
 const REFINE_OPTIONS = [
   { label: "Cheaper", instruction: "Show me something cheaper than these." },
@@ -17,13 +19,16 @@ interface ChatMessageProps {
     content: string
     wines?: Wine[]
   }
+  /** What the visitor asked, so an answer can point to the lesson behind it. */
+  question?: string
   onRefine?: (instruction: string) => void
   showRefineChips?: boolean
   isLoading?: boolean
 }
 
-export function ChatMessage({ message, onRefine, showRefineChips, isLoading }: ChatMessageProps) {
+export function ChatMessage({ message, question, onRefine, showRefineChips, isLoading }: ChatMessageProps) {
   const isUser = message.role === "user"
+  const lessons = !isUser && question ? lessonsBehind(question, message.wines ?? []) : []
 
   return (
     <div className={cn("flex", isUser ? "justify-end" : "justify-start")}>
@@ -40,11 +45,20 @@ export function ChatMessage({ message, onRefine, showRefineChips, isLoading }: C
         {message.wines && message.wines.length > 0 && (
           <div className="grid gap-3 sm:grid-cols-2">
             {message.wines.map((wine) => (
-              <Link key={wine.id} href={`/wine/${wine.id}`}>
-                <WineCard wine={wine} />
-              </Link>
+              <WineCard key={wine.id} wine={wine} />
             ))}
           </div>
+        )}
+
+        {lessons.length > 0 && (
+          <p className="flex flex-wrap gap-x-4 gap-y-1 text-ink/70">
+            Learn about
+            {lessons.map((l) => (
+              <Link key={l.href} href={l.href} className={textLink}>
+                {l.name}
+              </Link>
+            ))}
+          </p>
         )}
 
         {showRefineChips && onRefine && (

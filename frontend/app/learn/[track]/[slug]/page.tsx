@@ -147,7 +147,11 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
         )}
 
         <div className="mt-10">
-          <LessonActions ask={lesson.ask} findNear={lesson.findNear} />
+          <LessonActions
+            ask={lesson.ask}
+            findNear={lesson.findNear}
+            taste={lesson.track === "grapes" ? { grape: lesson.slug, label: `Taste a ${shortName(lesson.title)}` } : { label: "Use the tasting guide" }}
+          />
         </div>
 
         <div className="mt-10 flex justify-between gap-3 border-t border-rose-100 pt-6">

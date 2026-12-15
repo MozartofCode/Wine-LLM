@@ -1,43 +1,30 @@
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import Link from "next/link"
 import type { Wine } from "@/lib/types"
 import { Glass, STYLE_COLORS } from "@/components/glass"
+import { SaveButton } from "@/components/save-button"
 import { getWineCategory } from "@/lib/wine-visual"
 import { shortWineTitle } from "@/lib/wine-format"
 
-interface WineCardProps {
-  wine: Wine
-}
-
-export function WineCard({ wine }: WineCardProps) {
+/** The whole card opens the wine; the bookmark sits above that link. */
+export function WineCard({ wine }: { wine: Wine }) {
   const region = [wine.region_1, wine.province, wine.country].filter(Boolean).join(", ")
 
   return (
-    <Card className="group flex h-full flex-col overflow-hidden rounded-2xl border-ink/10 bg-white shadow-sm transition-colors hover:border-ink/40">
-      <CardHeader className="pb-2">
-        <div className="flex items-start justify-between gap-2">
-          <Glass color={STYLE_COLORS[getWineCategory(wine.variety)]} />
-          {wine.price != null && (
-            <span className="shrink-0 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">
-              ${wine.price.toFixed(0)}
-            </span>
-          )}
-        </div>
-        <h4
-          title={wine.title}
-          className="mt-3 text-[15px] font-semibold text-ink leading-snug line-clamp-2 transition-colors group-hover:text-rose-700"
-        >
+    <article className="group relative flex h-full flex-col rounded-2xl border border-ink/10 bg-white p-5 transition-colors hover:border-ink/40">
+      <div className="flex items-center gap-3">
+        <Glass color={STYLE_COLORS[getWineCategory(wine.variety)]} />
+        {wine.price != null && <span className="text-lg font-semibold text-ink">${wine.price.toFixed(0)}</span>}
+        <span className="relative z-10 ml-auto">
+          <SaveButton wine={wine} />
+        </span>
+      </div>
+      <h3 title={wine.title} className="mt-3 line-clamp-2 font-semibold leading-snug text-ink">
+        <Link href={`/wine/${wine.id}`} className="after:absolute after:inset-0 after:rounded-2xl group-hover:underline">
           {shortWineTitle(wine.title)}
-        </h4>
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-gray-500">
-          <span className="rounded-full bg-gray-100 px-2 py-0.5 font-medium text-gray-600">
-            {wine.variety || "Wine"}
-          </span>
-          {region && <span className="line-clamp-1">{region}</span>}
-        </div>
-      </CardHeader>
-      <CardContent className="flex flex-1 flex-col pt-0">
-        <p className="flex-1 text-sm font-normal text-gray-500 leading-relaxed line-clamp-2">{wine.description}</p>
-      </CardContent>
-    </Card>
+        </Link>
+      </h3>
+      <p className="mt-1 line-clamp-1 text-sm text-ink/65">{[wine.variety || "Wine", region].filter(Boolean).join(", ")}</p>
+      <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/75">{wine.description}</p>
+    </article>
   )
 }

@@ -14,6 +14,9 @@ export interface AnalyticsEvents {
   explore_filter_used: { filter: "name" | "grape" | "country" | "price" | "sort" }
   review_completed: { cards: number; missed: number }
   note_practice_answered: { correct: boolean }
+  wine_saved: undefined
+  tasting_saved: { described: boolean }
+  night_finished: { theme: string; guests: number }
   age_confirmed: undefined
   activated: undefined
   weekly_active: undefined
@@ -24,7 +27,7 @@ const CAMPAIGN_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_conten
 
 /**
  * Our addresses can hold a chat question, a wine search, a place, or someone's
- * whole progress (the passport transfer link). Only the path and campaign tags may leave.
+ * whole progress (the transfer link). Only the path and campaign tags may leave.
  */
 export function cleanUrl(href: string): string {
   try {

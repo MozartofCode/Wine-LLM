@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { track } from "@/lib/analytics"
+import { ExploreTools } from "@/components/explore-tools"
 import { Nav } from "@/components/nav"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ShareButton } from "@/components/share-button"
@@ -84,6 +85,7 @@ export function CompareContent() {
   return (
     <div className="flex flex-col min-h-screen">
       <Nav />
+      <ExploreTools />
 
       <main className="flex-1 container mx-auto px-4 py-12 max-w-5xl">
         <h1 className="mb-6 text-center text-4xl text-ink">Compare wines</h1>

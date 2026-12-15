@@ -1,6 +1,18 @@
 "use client"
 
 import { track } from "@/lib/analytics"
+import {
+  MAX_SAVED,
+  MAX_TASTINGS,
+  cleanSaved,
+  cleanTastings,
+  tastingFromWine,
+  tastingsFromTried,
+  type SavedWine,
+  type Tasting,
+  type WineRef,
+} from "@/lib/cellar"
+import { cleanNight, type Night } from "@/lib/night"
 import { cleanCards, review, type CardState, type Grade } from "@/lib/study/srs"
 
 // Everything a visitor "owns" lives in their browser — there are no accounts.
@@ -22,17 +34,15 @@ export interface Progress {
   sipsRead: string[]
   stamps: string[]
   highScores: Record<string, number>
-  tried: TriedWine[]
+  /** Wines to try. */
+  saved: SavedWine[]
+  /** The tasting journal, oldest first. */
+  tastings: Tasting[]
+  /** The Tasting Night being played, if any. */
+  night: Night | null
+  nightsHosted: number
   /** Spaced-repetition state per study card, see lib/study. */
   cards: Record<string, CardState>
-}
-
-export interface TriedWine {
-  id: number
-  title: string
-  country: string | null
-  variety: string | null
-  at: string
 }
 
 const EMPTY: Progress = {
@@ -42,17 +52,38 @@ const EMPTY: Progress = {
   sipsRead: [],
   stamps: [],
   highScores: {},
-  tried: [],
+  saved: [],
+  tastings: [],
+  night: null,
+  nightsHosted: 0,
   cards: {},
 }
 
-/** Fills gaps from older versions. */
-function withDefaults(parsed: Partial<Progress>): Progress {
+const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [])
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v != null && !Array.isArray(v)
+const count = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 0 ? v : 0)
+
+/** Fills gaps from older versions, and drops anything damaged: progress can come from a link or a file. */
+export function withDefaults(raw: unknown): Progress {
+  const p = isObject(raw) ? raw : {}
+  const streak = isObject(p.streak) ? p.streak : {}
+  const journal = cleanTastings(p.tastings)
   return {
-    ...structuredClone(EMPTY),
-    ...parsed,
-    streak: { ...EMPTY.streak, ...parsed.streak },
-    cards: cleanCards(parsed.cards),
+    streak: { count: count(streak.count), best: count(streak.best), lastDay: typeof streak.lastDay === "string" ? streak.lastDay : null },
+    daysPlayed: strings(p.daysPlayed),
+    blind: Object.fromEntries(
+      Object.entries(isObject(p.blind) ? p.blind : {}).flatMap(([key, b]) =>
+        isObject(b) ? [[key, { guesses: strings(b.guesses), solved: b.solved === true, done: b.done === true }]] : [],
+      ),
+    ),
+    sipsRead: strings(p.sipsRead),
+    stamps: [...new Set(strings(p.stamps))],
+    highScores: Object.fromEntries(Object.entries(isObject(p.highScores) ? p.highScores : {}).map(([game, n]) => [game, count(n)])),
+    saved: cleanSaved(p.saved),
+    tastings: [...tastingsFromTried(p.tried).filter((t) => !journal.some((j) => j.wineId === t.wineId)), ...journal],
+    night: cleanNight(p.night),
+    nightsHosted: count(p.nightsHosted),
+    cards: cleanCards(p.cards),
   }
 }
 
@@ -82,14 +113,19 @@ export function loadProgress(): Progress {
   return memory
 }
 
-function save(next: Progress) {
+/** True while a backup is being loaded, so old achievements aren't announced as new. */
+export let importing = false
+
+function save(next: Progress, isImport = false) {
   memory = next
   try {
     window.localStorage.setItem(KEY, JSON.stringify(next))
   } catch {
     // ignore — progress just won't survive a reload
   }
+  importing = isImport
   listeners.forEach((fn) => fn())
+  importing = false
 }
 
 export function subscribe(fn: () => void): () => void {
@@ -165,12 +201,47 @@ export function recordHighScore(game: string, score: number): boolean {
   return isNew
 }
 
-export function toggleTried(wine: Omit<TriedWine, "at">) {
-  updateProgress((p) =>
-    p.tried.some((t) => t.id === wine.id)
-      ? { ...p, tried: p.tried.filter((t) => t.id !== wine.id) }
-      : { ...p, tried: [...p.tried, { ...wine, at: localDayKey() }].slice(-500) },
-  )
+/** Adds a wine to "to try", or takes it off. */
+export function toggleSaved(wine: WineRef) {
+  const saving = !loadProgress().saved.some((w) => w.id === wine.id)
+  updateProgress((p) => ({
+    ...p,
+    saved: saving
+      ? [
+          ...p.saved,
+          { id: wine.id, title: wine.title, country: wine.country, variety: wine.variety, price: wine.price ?? null, at: localDayKey() },
+        ].slice(-MAX_SAVED)
+      : p.saved.filter((w) => w.id !== wine.id),
+  }))
+  if (saving) track("wine_saved")
+}
+
+/** Adds or updates a journal entry. A wine you've now tasted leaves the "to try" list. */
+export function saveTasting(tasting: Tasting) {
+  const isNew = !loadProgress().tastings.some((t) => t.id === tasting.id)
+  updateProgress((p) => ({
+    ...p,
+    tastings: isNew ? [...p.tastings, tasting].slice(-MAX_TASTINGS) : p.tastings.map((t) => (t.id === tasting.id ? tasting : t)),
+    saved: p.saved.filter((w) => w.id !== tasting.wineId),
+  }))
+  if (isNew) track("tasting_saved", { described: tasting.aromas.length > 0 })
+}
+
+/** "I tried this": an entry without notes, which can be filled in later. */
+export function logWine(wine: WineRef) {
+  if (loadProgress().tastings.some((t) => t.wineId === wine.id)) return
+  saveTasting(tastingFromWine(wine, localDayKey()))
+}
+
+export function removeTasting(id: string) {
+  updateProgress((p) => ({ ...p, tastings: p.tastings.filter((t) => t.id !== id) }))
+}
+
+export function setNight(night: Night | null) {
+  const before = loadProgress().night
+  const finished = night?.phase === "results" && before?.phase !== "results"
+  updateProgress((p) => ({ ...p, night, nightsHosted: p.nightsHosted + (finished ? 1 : 0) }))
+  if (finished) track("night_finished", { theme: night.theme, guests: night.guests.length })
 }
 
 /** Compact, URL-safe export so visitors can move their progress to another device. */
@@ -187,9 +258,18 @@ export function importProgressCode(code: string): boolean {
     const b64 = code.trim().replace(/-/g, "+").replace(/_/g, "/")
     const bin = atob(b64 + "===".slice((b64.length + 3) % 4))
     const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0))
-    const parsed = JSON.parse(new TextDecoder().decode(bytes))
-    if (typeof parsed !== "object" || parsed == null || !("streak" in parsed)) return false
-    save(withDefaults(parsed))
+    return importProgressJson(new TextDecoder().decode(bytes))
+  } catch {
+    return false
+  }
+}
+
+/** Replaces everything with a backup. False, and nothing changed, if it isn't one of ours. */
+export function importProgressJson(json: string): boolean {
+  try {
+    const parsed: unknown = JSON.parse(json)
+    if (!isObject(parsed) || !("streak" in parsed)) return false
+    save(withDefaults(parsed), true)
     return true
   } catch {
     return false

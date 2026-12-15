@@ -235,8 +235,8 @@ function Finished({ session, onMore }: { session: Session; onMore: () => void })
             Do another round
           </button>
         )}
-        <Link href="/practice" className="rounded-full border border-ink/25 px-6 py-3 font-semibold text-ink hover:border-ink/50">
-          Back to practice
+        <Link href="/play" className="rounded-full border border-ink/25 px-6 py-3 font-semibold text-ink hover:border-ink/50">
+          Back to Play
         </Link>
       </div>
     </div>

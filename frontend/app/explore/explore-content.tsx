@@ -19,6 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { WineCard } from "@/components/wine-card"
+import { ExploreTools } from "@/components/explore-tools"
 import { Nav } from "@/components/nav"
 import type { Wine } from "@/lib/types"
 import { API_URL } from "@/lib/api"
@@ -80,14 +81,6 @@ function MultiSelectPopover({ label, options, selected, onChange, searchable }: 
 }
 
 const TYPING_PAUSE_MS = 350
-
-const RELATED = [
-  { href: "/map", label: "Browse by country" },
-  { href: "/compare", label: "Compare bottles" },
-  { href: "/pair", label: "Pair with food" },
-  { href: "/quiz", label: "Find your taste" },
-  { href: "/near", label: "Wine near me" },
-]
 
 /** A text box that tells the page about changes once typing pauses. */
 function usePausedInput(value: string, onChange: (v: string) => void) {
@@ -180,18 +173,10 @@ export function ExploreContent() {
   return (
     <div className="min-h-screen">
       <Nav />
+      <ExploreTools />
 
       <main className="container mx-auto max-w-6xl px-4 py-10">
         <h1 className="text-4xl text-ink">Explore wines</h1>
-        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-          {RELATED.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className="text-rose-700 underline underline-offset-4 hover:text-rose-900">
-                {l.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
 
         <div className="mt-7 rounded-3xl border border-ink/10 bg-white p-4 sm:p-5">
           <div className="relative">
@@ -301,9 +286,7 @@ export function ExploreContent() {
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {result.wines.map((wine) => (
-              <Link key={wine.id} href={`/wine/${wine.id}`}>
-                <WineCard wine={wine} />
-              </Link>
+              <WineCard key={wine.id} wine={wine} />
             ))}
           </div>
         )}

@@ -7,7 +7,7 @@ import { GameShell, ScoreBar } from "@/components/game-shell"
 import { WorldMap } from "@/components/world-map"
 import { COUNTRY_TO_ISO } from "@/lib/country-iso"
 import { getCountryFlag } from "@/lib/country-flags"
-import { recordHighScore } from "@/lib/progress"
+import { markDailyActivity, recordHighScore } from "@/lib/progress"
 import { useProgress } from "@/lib/use-progress"
 import regions from "@/content/play/regions.json"
 
@@ -50,6 +50,7 @@ export default function MapDropPage() {
   function next() {
     if (index + 1 >= deck.length) {
       setNewBest(recordHighScore("map-drop", score))
+      markDailyActivity()
       setFinished(true)
       return
     }

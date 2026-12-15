@@ -112,9 +112,7 @@ export default async function TodayPage() {
               <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold text-rose-500">
                 <WineIcon className="h-3.5 w-3.5" /> Daily pour
               </p>
-              <Link href={`/wine/${pour.id}`} className="block">
-                <WineCard wine={pour} />
-              </Link>
+              <WineCard wine={pour} />
             </section>
           )}
 

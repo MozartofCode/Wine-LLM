@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
+import { ExploreTools } from "@/components/explore-tools"
 import { Nav } from "@/components/nav"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -59,6 +59,7 @@ export default function PairPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Nav />
+      <ExploreTools />
 
       <main className="flex-1 container mx-auto px-4 py-12 max-w-3xl">
         <div className="text-center mb-8">
@@ -134,9 +135,7 @@ export default function PairPage() {
             {result.wines && result.wines.length > 0 && (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-6">
                 {result.wines.map((wine) => (
-                  <Link key={wine.id} href={`/wine/${wine.id}`}>
-                    <WineCard wine={wine} />
-                  </Link>
+                  <WineCard key={wine.id} wine={wine} />
                 ))}
               </div>
             )}

@@ -6,7 +6,7 @@ import { COUNTRY_TO_REGION_SLUG } from "@/content/learn"
 import regions from "@/content/play/regions.json"
 import { PLACE_PAGES } from "@/lib/learn/library"
 import { breadcrumbs, pageMeta } from "@/lib/site"
-import { termAnchor } from "@/lib/study/cards"
+import { termAnchor } from "@/lib/learn/anchor"
 
 const countries = [...new Set(regions.map((r) => r.country))].sort()
 

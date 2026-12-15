@@ -47,9 +47,9 @@ export function WineDetailContent({ wine, similar }: WineDetailContentProps) {
           <WineVisualPanel wine={wine} />
         </div>
 
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild className="bg-rose-700 hover:bg-rose-800">
-            <Link href={`/chat?prompt=${encodeURIComponent(askPrompt)}`}>Learn more about this wine</Link>
+            <Link href={`/chat?prompt=${encodeURIComponent(askPrompt)}`}>Ask about this wine</Link>
           </Button>
           <Button asChild variant="outline">
             <a href={searchUrl} target="_blank" rel="noopener noreferrer">

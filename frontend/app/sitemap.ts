@@ -1,12 +1,15 @@
 import type { MetadataRoute } from "next"
 import { LESSONS } from "@/content/learn"
+import { NEAR_ME } from "@/lib/features"
 import { PLACE_PAGES, TERM_PAGES, lessonHref } from "@/lib/learn/library"
 import { absolute } from "@/lib/site"
 
 const ROUTES = [
   "",
   "/today",
-  "/practice",
+  "/play",
+  "/taste",
+  "/night",
   "/practice/review",
   "/practice/notes",
   "/play/blind",
@@ -27,8 +30,7 @@ const ROUTES = [
   "/learn/history",
   "/learn/glossary",
   "/learn/places",
-  "/near",
-  "/near/communities",
+  ...(NEAR_ME ? ["/near", "/near/communities"] : []),
   ...LESSONS.map(lessonHref),
   ...TERM_PAGES.map((t) => `/learn/glossary/${t.slug}`),
   ...PLACE_PAGES.map((p) => `/learn/places/${p.slug}`),

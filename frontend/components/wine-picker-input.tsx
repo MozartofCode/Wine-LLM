@@ -9,13 +9,15 @@ import type { Wine } from "@/lib/types"
 interface WinePickerInputProps {
   excludeIds: number[]
   onSelect: (wine: Wine) => void
+  label?: string
+  placeholder?: string
 }
 
 const MIN_CHARS = 3
 const TYPING_PAUSE_MS = 300
 
 /** Searches the whole catalog by name while you type. */
-export function WinePickerInput({ excludeIds, onSelect }: WinePickerInputProps) {
+export function WinePickerInput({ excludeIds, onSelect, label = "Find a wine to compare", placeholder = "Add a wine: winery, name or grape" }: WinePickerInputProps) {
   const [query, setQuery] = useState("")
   const [found, setFound] = useState<{ query: string; wines: Wine[] | null } | null>(null)
   const trimmed = query.trim()
@@ -47,8 +49,8 @@ export function WinePickerInput({ excludeIds, onSelect }: WinePickerInputProps) 
         value={query}
         maxLength={100}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Add a wine: winery, name or grape"
-        aria-label="Find a wine to compare"
+        placeholder={placeholder}
+        aria-label={label}
         className="h-12 bg-white text-base"
       />
       {current && (

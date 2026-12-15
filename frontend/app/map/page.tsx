@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ExploreTools } from "@/components/explore-tools"
 import { Nav } from "@/components/nav"
 import { WorldMap } from "@/components/world-map"
 import { siteFetch } from "@/lib/site-fetch"
@@ -27,6 +28,7 @@ export default async function MapPage() {
   return (
     <div className="min-h-screen">
       <Nav />
+      <ExploreTools />
 
       <main className="container mx-auto px-4 py-12 max-w-5xl">
         <div className="mb-8 text-center">

@@ -1,5 +1,6 @@
 // Every study card is built from content that already exists in /content:
 // glossary terms, grape lessons, the region list and the lesson questions.
+import { termAnchor } from "@/lib/learn/anchor"
 import glossary from "@/content/daily/glossary.json"
 import regions from "@/content/play/regions.json"
 import { LESSONS, getTrack, lessonStamp } from "@/content/learn"
@@ -33,10 +34,6 @@ export const DECKS: { id: DeckId; title: string; about: string }[] = [
   { id: "regions", title: "Regions", about: "Which country, and what is it known for?" },
   { id: "lessons", title: "Lesson questions", about: "Every question from the lessons, brought back over time." },
 ]
-
-export function termAnchor(term: string): string {
-  return term.toLowerCase().replace(/\s+/g, "-")
-}
 
 /** Stable id: survives reordering, changes only if the question is rewritten. */
 export function questionCardId(stampId: string, q: string): string {

@@ -11,6 +11,8 @@ import { Send, AlertCircle } from "lucide-react"
 import type { Wine, ChatApiResponse } from "@/lib/types"
 import { track, type AnalyticsEvents } from "@/lib/analytics"
 import { API_URL } from "@/lib/api"
+import { tastePrompt, tasteProfile } from "@/lib/taste-profile"
+import { useProgress } from "@/lib/use-progress"
 
 const WELCOME_MESSAGE = {
   id: "welcome",
@@ -22,8 +24,9 @@ const WELCOME_MESSAGE = {
 const SUGGESTIONS = [
   "A bold red under $20",
   "What pairs well with grilled salmon?",
+  "A safe bottle to bring to dinner, under $15",
   "Something bubbly for a celebration",
-  "A crisp white for a summer afternoon",
+  "What is tannin?",
 ]
 
 function TypingIndicator() {
@@ -50,6 +53,7 @@ export function Chat() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const searchParams = useSearchParams()
+  const progress = useProgress()
 
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -146,16 +150,19 @@ export function Chat() {
   }
 
   const showSuggestions = messages.length === 1
+  const taste = showSuggestions && progress ? tasteProfile(progress.tastings) : null
+  const suggestions = [...(taste ? [{ label: "Something that fits my taste", ask: tastePrompt(taste) }] : []), ...SUGGESTIONS.map((s) => ({ label: s, ask: s }))]
   const latestWineMessageId = messages.filter((m) => m.role === "assistant" && m.wines?.length).at(-1)?.id
 
   return (
     <div className="flex h-full flex-col bg-white pb-14 md:pb-0">
       <div className="flex-1 overflow-y-auto">
         <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-6">
-          {messages.map((message) => (
+          {messages.map((message, i) => (
             <ChatMessage
               key={message.id}
               message={message}
+              question={messages[i - 1]?.content}
               onRefine={refine}
               showRefineChips={message.id === latestWineMessageId}
               isLoading={isLoading}
@@ -164,14 +171,14 @@ export function Chat() {
 
           {showSuggestions && (
             <div className="flex flex-wrap gap-2">
-              {SUGGESTIONS.map((suggestion) => (
+              {suggestions.map((s) => (
                 <button
-                  key={suggestion}
+                  key={s.label}
                   type="button"
-                  onClick={() => sendMessage(suggestion, "suggestion")}
+                  onClick={() => sendMessage(s.ask, "suggestion")}
                   className="px-3 py-1.5 rounded-full text-sm border border-rose-200 text-rose-700 bg-white hover:bg-rose-50 hover:border-rose-300 transition-colors"
                 >
-                  {suggestion}
+                  {s.label}
                 </button>
               ))}
             </div>

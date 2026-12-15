@@ -2,11 +2,12 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { NEAR_ME } from "@/lib/features"
 
 const LINKS = [
   { title: "Learn", items: [["/learn/taste", "Tasting"], ["/learn/grapes", "Grapes"], ["/learn/regions", "Regions"], ["/learn/places", "Places"], ["/learn/glossary", "Glossary"]] },
-  { title: "Practice", items: [["/practice/review", "Review cards"], ["/practice/notes", "Read a tasting note"], ["/play/blind", "Daily blind guess"], ["/today", "Today in wine"]] },
-  { title: "Explore", items: [["/explore", "Search wines"], ["/compare", "Compare"], ["/pair", "Food pairing"], ["/quiz", "Taste quiz"], ["/near", "Wine near me"]] },
+  { title: "Play and taste", items: [["/play/blind", "Daily blind guess"], ["/practice/review", "Review cards"], ["/today", "Today in wine"], ["/taste", "Tasting guide"], ["/night", "Tasting Night"]] },
+  { title: "Explore", items: [["/explore", "Search wines"], ["/compare", "Compare"], ["/pair", "Food pairing"], ["/quiz", "Taste quiz"], ...(NEAR_ME ? [["/near", "Wine near me"]] : [])] },
 ]
 
 export function SiteFooter() {
@@ -20,7 +21,7 @@ export function SiteFooter() {
         <div className="max-w-xs">
           <p className="font-display text-lg text-white">Pour Decisions</p>
           <p className="mt-2 text-sm leading-6">
-            No account needed. Your progress stays in this browser. For people of legal drinking age; please drink responsibly and never
+            No account needed. Your cellar and progress stay in this browser. For people of legal drinking age; please drink responsibly and never
             drink and drive.
           </p>
           {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (

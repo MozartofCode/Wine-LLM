@@ -2,8 +2,9 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Compass, GraduationCap, MessageCircle, Repeat, Stamp, type LucideIcon } from "lucide-react"
+import { Compass, Dices, GraduationCap, MessageCircle, Wine, type LucideIcon } from "lucide-react"
 import { Glass } from "@/components/glass"
+import { LevelChip } from "@/components/level-chip"
 
 interface NavItem {
   href: string
@@ -15,11 +16,11 @@ interface NavItem {
 
 const NAV: NavItem[] = [
   { href: "/learn", label: "Learn", icon: GraduationCap },
-  { href: "/practice", label: "Practice", icon: Repeat, also: ["/today", "/play"] },
-  { href: "/explore", label: "Explore", icon: Compass, also: ["/wine", "/compare", "/map", "/pair", "/quiz", "/near"] },
+  { href: "/play", label: "Play", icon: Dices, also: ["/practice", "/today", "/night"] },
   { href: "/chat", label: "Ask", icon: MessageCircle },
+  { href: "/explore", label: "Explore", icon: Compass, also: ["/wine", "/compare", "/map", "/pair", "/quiz", "/near"] },
+  { href: "/cellar", label: "My Cellar", icon: Wine, also: ["/taste"] },
 ]
-const PROGRESS: NavItem = { href: "/passport", label: "My progress", icon: Stamp }
 
 function isActive(pathname: string, item: NavItem) {
   return [item.href, ...(item.also ?? [])].some((p) => pathname === p || pathname.startsWith(`${p}/`))
@@ -36,8 +37,8 @@ export function Nav() {
             <Glass color="#7A1836" className="h-7 w-7" />
             Pour Decisions
           </Link>
-          <nav className="hidden h-full items-stretch gap-7 md:flex" aria-label="Main">
-            {[...NAV, PROGRESS].map((item) => {
+          <nav className="hidden h-full items-stretch gap-7 md:ml-auto md:flex" aria-label="Main">
+            {NAV.map((item) => {
               const active = isActive(pathname, item)
               return (
                 <Link
@@ -53,15 +54,13 @@ export function Nav() {
               )
             })}
           </nav>
-          <Link href="/passport" className="text-sm font-medium text-ink/70 md:hidden">
-            My progress
-          </Link>
+          <LevelChip />
         </div>
       </header>
 
-      {/* Phones: the four sections stay within thumb's reach. */}
+      {/* Phones: the five sections stay within thumb's reach. */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-ink/10 bg-white pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-ink/10 bg-white pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
         aria-label="Main"
       >
         {NAV.map((item) => {

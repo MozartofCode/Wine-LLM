@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest"
 import { GRAPES } from "@/content/learn/grapes"
-import { COURSE, nextLesson } from "@/lib/study/next-lesson"
+import { COURSE as ALL } from "@/lib/study/course"
+import { nextLesson } from "@/lib/study/next-lesson"
+import { PATH } from "@/lib/study/path"
 import { lookalikes, pickGrape } from "@/lib/study/notes"
+
+const COURSE = PATH.flatMap((s) => s.steps)
+
+it("puts every lesson on the path exactly once", () => {
+  expect(COURSE.map((c) => c.stampId).sort()).toEqual(ALL.map((c) => c.stampId).sort())
+})
 
 describe("continue where you left off", () => {
   it("starts at the beginning and moves on after the latest lesson", () => {

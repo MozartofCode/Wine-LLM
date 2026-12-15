@@ -3,6 +3,7 @@ import { Hanken_Grotesk, Young_Serif } from 'next/font/google'
 import './globals.css'
 import { Analytics } from '@/components/analytics'
 import { AgeGate } from '@/components/age-gate'
+import { PointsToast } from '@/components/points-toast'
 import { SiteFooter } from '@/components/site-footer'
 import { SITE } from '@/lib/site'
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   // Each page's own address without its filters, so one page is never listed twice.
   alternates: { canonical: './' },
   title: 'Pour Decisions',
-  description: 'Learn wine properly: short lessons, practice that brings back what you forget, and 111,567 reviewed bottles to explore. Free, no account.',
+  description: 'Learn wine by tasting, playing and asking: short lessons, daily games, a guided tasting, and a cellar for the bottles you love. Free, no account.',
 }
 
 export default function RootLayout({
@@ -27,6 +28,7 @@ export default function RootLayout({
       <body>
         {children}
         <SiteFooter />
+        <PointsToast />
         <AgeGate />
         <Analytics />
       </body>

@@ -14,7 +14,7 @@ export default function NotesPage() {
       <main className="container mx-auto max-w-2xl px-4 py-8 sm:py-12">
         <div className="mb-2 flex items-baseline justify-between gap-4">
           <h1 className="text-3xl text-ink">Read a tasting note</h1>
-          <Link href="/practice" className="shrink-0 text-sm font-medium text-ink/70 hover:text-ink">
+          <Link href="/play" className="shrink-0 text-sm font-medium text-ink/70 hover:text-ink">
             Stop for now
           </Link>
         </div>

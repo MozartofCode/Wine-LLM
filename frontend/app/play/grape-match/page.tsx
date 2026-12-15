@@ -6,7 +6,7 @@ import { Check, RotateCcw, X } from "lucide-react"
 import { GameShell, ScoreBar } from "@/components/game-shell"
 import { API_URL } from "@/lib/api"
 import type { BlindPuzzle } from "@/lib/types"
-import { recordHighScore } from "@/lib/progress"
+import { markDailyActivity, recordHighScore } from "@/lib/progress"
 import { useProgress } from "@/lib/use-progress"
 
 const ROUNDS = 5
@@ -73,6 +73,7 @@ export default function GrapeMatchPage() {
   function nextRound() {
     if (round >= ROUNDS) {
       setNewBest(recordHighScore("grape-match", score))
+      markDailyActivity()
       setPhase("finished")
       return
     }

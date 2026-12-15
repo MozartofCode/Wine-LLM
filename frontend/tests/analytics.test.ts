@@ -7,7 +7,7 @@ describe("what leaves the browser", () => {
   it("drops questions, searches, places and transfer codes", () => {
     expect(cleanUrl("https://x.com/chat?prompt=wine+for+my+divorce")).toBe("https://x.com/chat")
     expect(cleanUrl("https://x.com/near?lat=41.01&lng=28.97")).toBe("https://x.com/near")
-    expect(cleanUrl("https://x.com/passport#import=eyJzdHJlYWsi")).toBe("https://x.com/passport")
+    expect(cleanUrl("https://x.com/cellar#import=eyJzdHJlYWsi")).toBe("https://x.com/cellar")
   })
 
   it("keeps campaign tags only", () => {

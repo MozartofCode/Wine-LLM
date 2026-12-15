@@ -5,7 +5,7 @@ import { GlossaryList } from "@/components/learn/glossary-list"
 import { GLOSSARY } from "@/lib/daily"
 import { TERM_PAGES } from "@/lib/learn/library"
 import { absolute, breadcrumbs, pageMeta } from "@/lib/site"
-import { termAnchor } from "@/lib/study/cards"
+import { termAnchor } from "@/lib/learn/anchor"
 
 export const metadata = pageMeta({
   title: "Wine Glossary | Wine Academy",
