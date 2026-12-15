@@ -92,7 +92,7 @@ export default function GrapeMatchPage() {
   const maxScore = ROUNDS * 4
 
   return (
-    <GameShell title="Grape Match" subtitle="Match each critic's note to its grape. Each grape is used once.">
+    <GameShell title="Grape Match" subtitle="Match each line from a critic's note to its grape. Each grape is used once.">
       <div className="mb-4 flex items-center justify-between">
         <ScoreBar score={score} best={progress?.highScores["grape-match"] ?? null} />
         <span className="text-sm text-rose-700">

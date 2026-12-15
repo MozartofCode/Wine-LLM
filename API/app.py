@@ -36,6 +36,7 @@ from places.nominatim import geocode  # noqa: E402
 from places.overpass import ALL_TYPES, find_places  # noqa: E402
 
 from rag.chat import BadRequest, answer, clean_messages, clean_shown_ids  # noqa: E402
+from rag.excerpt import with_excerpts  # noqa: E402
 from rag.retriever import (  # noqa: E402
     get_filter_options,
     get_similar_wines,
@@ -171,6 +172,11 @@ def json_body() -> dict:
     return data if isinstance(data, dict) else {}
 
 
+def wine_reply(data: dict):
+    """Every answer that holds wines goes through here, so no full review leaves the API."""
+    return jsonify(with_excerpts(data))
+
+
 @app.route("/api/health", methods=["GET"])
 @limiter.exempt
 def health():
@@ -189,7 +195,7 @@ def chat():
     except BadRequest as e:
         return jsonify({"error": str(e)}), 400
     try:
-        return jsonify(answer(messages, clean_shown_ids(data.get("shown_ids"))))
+        return wine_reply(answer(messages, clean_shown_ids(data.get("shown_ids"))))
     except Exception as e:
         log.exception("request failed: %s", e)
         return jsonify({"error": GENERIC_ERROR}), 500
@@ -219,7 +225,7 @@ def wines():
             page_size=page_size,
             q=request.args.get("q", "")[:100],
         )
-        return jsonify(result)
+        return wine_reply(result)
     except Exception as e:
         log.exception("request failed: %s", e)
         return jsonify({"error": GENERIC_ERROR}), 500
@@ -240,7 +246,7 @@ def wine_detail(wine_id):
     except Exception as e:  # the wine itself is worth showing without them
         log.exception("similar wines failed: %s", e)
         similar = []
-    return jsonify({"wine": wine, "similar": similar})
+    return wine_reply({"wine": wine, "similar": similar})
 
 
 @app.route("/api/wines/batch", methods=["GET"])
@@ -251,7 +257,7 @@ def wines_batch():
     except ValueError:
         return jsonify({"error": "ids must be a comma-separated list of integers"}), 400
     ids = [i for i in ids if 0 < i <= MAX_ID][:5]
-    return jsonify({"wines": get_wines_by_ids(ids)})
+    return wine_reply({"wines": get_wines_by_ids(ids)})
 
 
 @app.route("/api/wines/of-the-day", methods=["GET"])
@@ -259,7 +265,7 @@ def wine_of_the_day():
     wine = get_wine_of_the_day()
     if wine is None:
         return jsonify({"error": "No wines available"}), 404
-    return jsonify({"wine": wine})
+    return wine_reply({"wine": wine})
 
 
 @app.route("/api/daily/blind", methods=["GET"])
@@ -279,7 +285,7 @@ def daily_blind():
 def play_random_wines():
     count = min(max(request.args.get("count", 10, type=int), 2), 20)
     try:
-        return jsonify({"wines": get_random_wines(count)})
+        return wine_reply({"wines": get_random_wines(count)})
     except Exception as e:
         log.exception("random wines failed: %s", e)
         return jsonify({"error": GENERIC_ERROR}), 500
@@ -318,7 +324,7 @@ def simulate():
     if len(description) < 20:
         return jsonify({"error": "description is too short"}), 400
     try:
-        return jsonify({"wines": search_wines(description, top_k=3)})
+        return wine_reply({"wines": search_wines(description, top_k=3)})
     except Exception as e:
         log.exception("simulate failed: %s", e)
         return jsonify({"error": GENERIC_ERROR}), 500

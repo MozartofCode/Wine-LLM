@@ -84,7 +84,7 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
             <h2 className="text-lg font-bold leading-tight text-ink">
               Guess the Grape {puzzle.number != null && <span className="text-rose-500">#{puzzle.number}</span>}
             </h2>
-            <p className="text-xs text-ink/70">Name the grape from a real critic’s note.</p>
+            <p className="text-xs text-ink/70">Name the grape from one line of a real critic’s note.</p>
           </div>
         </div>
         <div className="flex gap-1" aria-label={`${result.guesses.length} of ${MAX_GUESSES} guesses used`}>

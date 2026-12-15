@@ -1,6 +1,6 @@
 # Vine & Learn
 
-**A free website for learning about wine: short lessons, quick games, a tasting guide, a journal of your own, and a wine guide that only recommends from 111,567 real reviews.**
+**A free website for learning about wine: short lessons, quick games, a tasting guide, a journal of your own, and a wine guide that only recommends from 111,567 reviewed wines.**
 
 It is educational and informational only. Nothing is sold, no money changes hands, there are no ads, and there is no account.
 
@@ -114,7 +114,7 @@ A page for nearby wine bars and shops (`/near`) is switched off. It needs `NEXT_
 cd API && python3.12 -m venv venv && venv/bin/pip install -r requirements-dev.txt && cp .env.example .env
 ```
 
-Fill in `API/.env`. Then load the wines. This empties the wine table first, and OpenAI charges for it:
+Fill in `API/.env`. The reviews are not in this repo, because the text belongs to WineEnthusiast. Download `winemag-data-130k-v2.csv` from [Kaggle](https://www.kaggle.com/datasets/zynicide/wine-reviews) and save it as `API/wine_metadata.csv`. Then load the wines. This empties the wine table first, and OpenAI charges for it:
 
 ```bash
 venv/bin/python scripts/ingest.py
@@ -169,7 +169,7 @@ To be filled in by Bertan after launch:
 
 ## Data
 
-Wine reviews, scores and prices come from the Kaggle [wine-reviews dataset](https://www.kaggle.com/datasets/zynicide/wine-reviews), collected from WineEnthusiast in 2017. It is listed as [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Whether this site may show the full reviews has to be settled before launch. The world map is adapted from Simple World Map by Al MacDonald, edited by Fritz Lekschas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+Wine reviews, scores and prices come from the Kaggle [wine-reviews dataset](https://www.kaggle.com/datasets/zynicide/wine-reviews), collected from WineEnthusiast in 2017. It is listed as [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The site shows one short line of each review, with credit, and never the full text. The search and the wine guide read the full reviews. The world map is adapted from Simple World Map by Al MacDonald, edited by Fritz Lekschas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ## Contact
 

@@ -28,3 +28,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# The wine reviews: copyrighted text, so they stay on your own computer
+API/*.csv

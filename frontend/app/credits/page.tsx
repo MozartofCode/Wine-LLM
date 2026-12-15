@@ -28,8 +28,9 @@ export default function CreditsPage() {
           and shared under the same terms.
         </p>
         <p>
-          We left out wines without a price, and hide the grape&apos;s name in some notes for the games. The words are the critics&apos; own, and each
-          wine&apos;s page names the critic when the dataset does. WineEnthusiast isn&apos;t connected with this site and doesn&apos;t endorse it.
+          The words are the critics&apos; own, so we show only one short line of each review and never the whole text. Each wine&apos;s page names the critic
+          when the dataset does. We left out wines without a price, and hide the grape&apos;s name in some lines for the games. Our search and the wine
+          guide read the full reviews to find and describe wines. WineEnthusiast isn&apos;t connected with this site and doesn&apos;t endorse it.
         </p>
       </Section>
       <Section title="World map">

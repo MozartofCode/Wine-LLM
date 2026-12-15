@@ -18,7 +18,7 @@ const GAMES = [
   { href: "/play/grape-match", name: "Grape Match", about: "Four notes, four grapes. Match them up." },
   { href: "/play/map-drop", name: "Map Drop", about: "Find ten wine regions on the world map." },
   { href: "/play/higher-lower", name: "Higher or Lower", about: "Guess which bottle costs more." },
-  { href: "/practice/notes", name: "Read a tasting note", about: "A critic's note with the grape hidden. Judge it, then name it." },
+  { href: "/practice/notes", name: "Read a tasting note", about: "A line from a critic's note with the grape hidden. Judge it, then name it." },
 ]
 
 export default async function PlayPage() {

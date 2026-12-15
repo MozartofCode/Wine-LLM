@@ -83,7 +83,7 @@ export function NotePractice() {
       <fieldset className="mt-8 border-t border-ink/10 pt-6" disabled={guess != null}>
         <legend className="sr-only">What does the note say about structure?</legend>
         <h2 className="text-xl text-ink">First, how is it built?</h2>
-        <p className="mt-1 text-ink/70">Look for words like crisp, grippy, rich or light. If the note doesn&apos;t say, go with your hunch.</p>
+        <p className="mt-1 text-ink/70">Look for words like crisp, grippy, rich or light. One line can&apos;t say everything, so go with your hunch for the rest.</p>
         <div className="mt-4 space-y-3">
           {traits.map((t) => (
             <div key={t} className="grid grid-cols-[5.5rem_1fr] items-center gap-3">

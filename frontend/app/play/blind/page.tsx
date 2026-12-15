@@ -7,7 +7,7 @@ export const revalidate = 900
 
 export const metadata = {
   title: "Guess the Grape",
-  description: "A daily wine puzzle: name the grape from a real critic's tasting note in five guesses.",
+  description: "A daily wine puzzle: name the grape from one line of a real critic's note in five guesses.",
 }
 
 export default async function BlindPage() {

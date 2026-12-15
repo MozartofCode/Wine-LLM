@@ -4,7 +4,7 @@ import { NotePractice } from "@/components/study/note-practice"
 
 export const metadata = {
   title: "Read a tasting note",
-  description: "Practise on real critics' tasting notes with the grape hidden: judge the structure, then tell similar grapes apart.",
+  description: "Practise on lines from real critics' tasting notes with the grape hidden: judge the structure, then tell similar grapes apart.",
 }
 
 export default function NotesPage() {
@@ -19,7 +19,7 @@ export default function NotesPage() {
           </Link>
         </div>
         <p className="mb-6 leading-7 text-ink/70">
-          Real critics&apos; notes, grape hidden. It trains the reasoning you&apos;d use in a blind tasting; only a glass can train your nose.
+          Lines from real critics&apos; notes, grape hidden. It trains the reasoning you&apos;d use in a blind tasting; only a glass can train your nose.
         </p>
         <NotePractice />
       </main>

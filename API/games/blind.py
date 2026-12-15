@@ -12,6 +12,7 @@ from datetime import date, datetime, timezone
 
 from db.remember import HOUR, remember
 from db.supabase_client import get_supabase_client
+from rag.excerpt import excerpt, taste_words
 from rag.retriever import PUBLIC_COLUMNS, at_once
 
 # Single-grape wines that are common in the dataset and recognisable to players.
@@ -83,7 +84,7 @@ COUNTRY_ADJECTIVES = [
 
 MASK = "▇▇▇"
 LAUNCH_DATE = date(2026, 11, 16)
-PRACTICE_BATCH = 15
+PRACTICE_BATCH = 30
 # The games deal from a pool of random wines that is redrawn every hour, instead
 # of a dozen database lookups per round.
 RANDOM_POOL = 400
@@ -121,7 +122,7 @@ def _public_puzzle(wine: dict, number: int | None = None) -> dict:
     return {
         "number": number,
         "wine_id": wine["id"],
-        "note": _redact(wine["description"], wine),
+        "note": _redact(excerpt(wine["description"]), wine),
         "clues": {
             "price": wine.get("price"),
             "points": wine.get("points"),
@@ -131,6 +132,11 @@ def _public_puzzle(wine: dict, number: int | None = None) -> dict:
         "answer": variety,
         "options": GUESSABLE_VARIETIES,
     }
+
+
+def _clues_in_note(wine: dict) -> int:
+    """How much the line that players see tells them, once the giveaways are hidden."""
+    return taste_words(_redact(excerpt(wine.get("description")), wine))
 
 
 def _guessable_query(client, columns: str, count: str | None = None):
@@ -164,8 +170,8 @@ def get_daily_blind(today: date | None = None) -> dict | None:
     rows = [by_id[i] for i in ids if i in by_id]
     if not rows:
         return None
-    # Walk forward a few rows if the note is too short to be a fair puzzle.
-    wine = next((w for w in rows if len(w.get("description") or "") >= 150), rows[0])
+    # The line that says most about the taste makes the fairest puzzle.
+    wine = max(rows, key=_clues_in_note)
 
     number = (today - LAUNCH_DATE).days + 1
     puzzle = _public_puzzle(wine, number=max(number, 1))
@@ -211,7 +217,8 @@ def get_random_wines(count: int = 10) -> list[dict]:
 def get_grape_match_round(size: int = 4) -> list[dict]:
     """`size` wines, each a different guessable grape, with redacted notes."""
     pools = at_once(_grape_pool, random.sample(GUESSABLE_VARIETIES, size))
-    return [_public_puzzle(random.choice(pool)) for pool in pools if pool]
+    # The best of a few random wines, so that nobody gets a line about the winery's history.
+    return [_public_puzzle(max(random.sample(pool, min(5, len(pool))), key=_clues_in_note)) for pool in pools if pool]
 
 
 _STRUCTURE_RE = re.compile(r"\b(?:tannins?|tannic|acid\w*|bod(?:y|ied)|crisp|sweet\w*|dry|full|light|rich)\b", re.IGNORECASE)
@@ -223,10 +230,14 @@ def _names_another_grape(note: str, variety: str) -> bool:
 
 
 def best_practice_note(wines: list[dict], variety: str) -> dict | None:
-    """The note that says most about structure. Short notes and notes that name
-    another grape ("blended with Merlot") are not fair questions."""
-    fair = [w for w in wines if len(w["description"]) >= 150 and not _names_another_grape(w["description"], variety)]
-    return max(fair, key=lambda w: len(set(m.lower() for m in _STRUCTURE_RE.findall(w["description"]))), default=None)
+    """The line that says most about structure. Lines that say nothing about it, or that
+    name another grape ("blended with Merlot"), are not fair questions."""
+
+    def structure(wine: dict) -> int:
+        return len({m.lower() for m in _STRUCTURE_RE.findall(excerpt(wine["description"]))})
+
+    fair = [w for w in wines if structure(w) and not _names_another_grape(excerpt(w["description"]), variety)]
+    return max(fair, key=lambda w: (structure(w), _clues_in_note(w)), default=None)
 
 
 def get_practice_note(variety: str) -> dict | None:

@@ -25,6 +25,7 @@ INSERT_BATCH_SIZE = 200
 def load_and_clean(csv_path: str) -> pd.DataFrame:
     df = pd.read_csv(csv_path)
     df = df.drop(columns=[c for c in df.columns if c.startswith("Unnamed")], errors="ignore")
+    df = df.drop_duplicates("description")
     df = df.dropna(subset=["title", "description", "price"])
     df = df.where(pd.notnull(df), None)
     return df.reset_index(drop=True)

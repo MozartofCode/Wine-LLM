@@ -28,7 +28,7 @@ const ROWS: { label: string; icon: typeof DollarSign; render: (w: Wine) => React
     render: (w) => [w.region_1, w.province, w.country].filter(Boolean).join(", ") || "—",
   },
   { label: "Winery", icon: Building2, render: (w) => w.winery || "—" },
-  { label: "Description", icon: FileText, render: (w) => w.description },
+  { label: "From a review", icon: FileText, render: (w) => w.description },
 ]
 
 export function CompareContent() {

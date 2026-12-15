@@ -199,3 +199,15 @@ Done last, because it was planned for after OpenAI credits. It was run on the wo
 **Checked, 14 December 2026.** 143 API tests and 61 website tests. No known problems in 56 API packages (OSV) or the website's packages (`npm audit`). The hostile requests were sent again: no server errors. 38 pages at phone and desktop width in the production build: no console errors, no sideways scrolling, one main heading each.
 
 **Not checked.** The new AI instructions with a real AI call, the pages by a lawyer, the name against trademarks, and the app by an outside security tester.
+
+# Phase 12: short excerpts instead of full reviews
+
+**Why.** The reviews belong to WineEnthusiast, and the site showed them in full.
+
+**Changed.** The API sends one line of each review: the sentence that says most about the taste, at most 110 characters and never more than half of the review. It is always the same line, so the pieces can't be put together. Half of the lines are 96 characters or shorter, and a typical line is 39% of its review. The games and note practice use the same lines. The wine guide is told to use its own words.
+
+**Removed.** `API/wine_metadata.csv` from the repo, and review text from the saved outputs of the old notebook. The file stays on Bertan's computer, because imports need it.
+
+**Still true.** Search and the wine guide read full reviews, so search quality is unchanged. Older commits still hold the file.
+
+**Not checked.** Whether the games are harder with one line, and whether the AI follows the new instruction.

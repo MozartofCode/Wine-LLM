@@ -39,9 +39,11 @@ export function WineDetailContent({ wine, similar }: WineDetailContentProps) {
               {[wine.region_1, wine.province, wine.country].filter(Boolean).join(", ")}
             </p>
 
-            <p className="mt-4 text-gray-700 leading-relaxed">{wine.description}</p>
+            <blockquote className="mt-4 text-lg leading-relaxed text-gray-700">“{wine.description}”</blockquote>
 
-            {wine.taster_name && <p className="mt-4 text-sm text-gray-500">Tasting note by {wine.taster_name}</p>}
+            <p className="mt-2 text-sm text-gray-500">
+              One line from a WineEnthusiast review{wine.taster_name ? ` by ${wine.taster_name}` : ""}, 2017 or earlier
+            </p>
           </div>
 
           <WineVisualPanel wine={wine} />
