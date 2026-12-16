@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/site"
 
 export const metadata = pageMeta({
   title: "Privacy",
-  description: "No account, no cookies, no ads. What stays in your browser, what is sent, and who handles it.",
+  description: "No email, no password, no cookies, no ads. What stays in your browser, what is sent, and who handles it.",
   path: "/privacy",
 })
 
@@ -19,8 +19,8 @@ export default function PrivacyPage() {
       updated={LEGAL_UPDATED}
       intro={
         <p>
-          The short version: no account, no cookies, no ads, and we never sell or share your details for marketing. What you save stays in your own
-          browser.
+          The short version: no email, no password, no cookies, no ads, and we never sell or share your details for marketing. Your progress stays in your
+          own browser unless you choose to save a copy with us.
         </p>
       }
     >
@@ -30,17 +30,30 @@ export default function PrivacyPage() {
         </p>
       </Section>
       <Section title="What stays in your browser">
-        <p>These are stored on your device only, in your browser&apos;s local storage. We never receive them:</p>
+        <p>These are stored on your device, in your browser&apos;s local storage. Unless you save a profile, we never receive them:</p>
         <ul>
-          <li>that you confirmed you are of legal drinking age;</li>
           <li>your lessons, scores, review cards, points and the days you were active;</li>
           <li>the wines you saved and your tasting journal;</li>
-          <li>the names and guesses in a Tasting Night.</li>
+          <li>your nickname and save code, if you have a profile;</li>
+          <li>the names and guesses in a Tasting Night, which are never sent to us, even if you save a profile.</li>
         </ul>
         <p>
-          A name you type on a course keepsake isn&apos;t stored at all. Clearing this site&apos;s data in your browser deletes everything. A
+          A name you type on a course keepsake isn&apos;t stored at all. Clearing this site&apos;s data in your browser deletes everything kept there. A
           transfer link from My Cellar contains your whole cellar, so anyone you give it to can read it.
         </p>
+      </Section>
+      <Section title="If you save a profile">
+        <p>
+          This is optional. We then store your nickname, your lessons, scores and review cards, the days you were active, the wines you saved and your
+          tasting journal, including your notes. It lets you carry on from another device, and we use it for nothing else.
+        </p>
+        <ul>
+          <li>We don&apos;t ask for your name, email or a password. Please don&apos;t put them in your nickname or notes.</li>
+          <li>We store your save code only in a scrambled form that can&apos;t be turned back, so we can&apos;t tell you what it was.</li>
+          <li>You can delete the profile at any time in My Cellar. It is removed from our database right away. Copies in our database provider&apos;s
+            backups, if there are any, disappear as those expire.</li>
+          <li>A profile that nobody opens for two years is removed.</li>
+        </ul>
       </Section>
       <Section title="What is sent, and why">
         <ul>
@@ -83,7 +96,7 @@ export default function PrivacyPage() {
       </Section>
       <Section title="Our legal grounds">
         <p>
-          Where the law asks for one: we handle your questions and searches to give you the answer you asked for, and IP addresses
+          Where the law asks for one: we handle your questions, searches and saved profile to give you what you asked for, and IP addresses
           {STATISTICS ? " and visit statistics" : ""} because we have a legitimate interest in keeping a free site safe
           {STATISTICS ? " and improving it" : ""}.
         </p>
@@ -91,13 +104,15 @@ export default function PrivacyPage() {
       <Section title="Your rights">
         <p>
           Depending on where you live, you can ask to see, correct or delete data about you, object to its use, or complain to your data protection
-          authority. Because there are no accounts, we usually hold nothing that we could connect to you, but ask and we will check. We don&apos;t
+          authority. You can do most of this yourself in My Cellar. We can&apos;t look up a profile without its save code, and otherwise we usually hold nothing
+          that we could connect to you, but ask and we will check. We don&apos;t
           sell personal information or share it for advertising.
         </p>
       </Section>
       <Section title="Young people">
         <p>
-          The site is only for people of legal drinking age, and we don&apos;t knowingly collect anything about children. If you think a child sent
+          Saving a profile is for people aged 13 or older, or the age your country asks for. We don&apos;t knowingly collect anything about younger
+          children. If you think a child sent
           us something, tell us and we will delete what we can find.
         </p>
       </Section>

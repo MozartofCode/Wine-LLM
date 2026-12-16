@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/site"
 
 export const metadata = pageMeta({
   title: "About",
-  description: "A free website for learning about wine. Nothing is sold here, there are no ads, and there is no account.",
+  description: "A free website for learning about wine. Nothing is sold here, there are no ads, and no email or password is needed.",
   path: "/about",
 })
 
@@ -46,7 +46,7 @@ export default function AboutPage() {
       </Section>
       <Section title="Wine is alcohol">
         <p>
-          You can learn everything here without drinking. If you do drink, be of legal age, go slowly, eat something, and never drive afterwards.
+          You can learn everything here without drinking, at any age. The tasting guide and Tasting Night are only for people of legal drinking age. If you do drink, go slowly, eat something, and never drive afterwards.
           Nobody should drink while pregnant. Alcohol is harmful to health, and a love of wine doesn&apos;t change that.
         </p>
         <p>

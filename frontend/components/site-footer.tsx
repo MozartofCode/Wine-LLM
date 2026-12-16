@@ -24,9 +24,12 @@ export function SiteFooter() {
         <div className="max-w-xs">
           <p className="font-display text-lg text-white">{BRAND}</p>
           <p className="mt-2 text-sm leading-6">
-            A free website for learning about wine. Nothing is sold here, and no money changes hands. For people of legal drinking age; never drink
-            and drive.
+            A free website for learning about wine. Nothing is sold here, and no money changes hands. Tasting is only for
+            people of legal drinking age. Never drink and drive.
           </p>
+          <Link href="/cellar#saved-profile" className="mt-3 inline-block text-sm text-white underline underline-offset-4">
+            Open my saved progress
+          </Link>
           {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
             <p className="mt-2 text-sm leading-6">
               We count visits and which features get used, without cookies. What you type is never part of it.

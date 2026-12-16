@@ -2,7 +2,7 @@
 
 **A free website for learning about wine: short lessons, quick games, a tasting guide, a journal of your own, and a wine guide that only recommends from 111,567 reviewed wines.**
 
-It is educational and informational only. Nothing is sold, no money changes hands, there are no ads, and there is no account.
+It is educational and informational only. Nothing is sold, no money changes hands, there are no ads, and no email or password is needed.
 
 ![A tour of the site: home, the course, games, search, the map and the cellar](docs/media/tour.gif)
 
@@ -10,7 +10,7 @@ It is educational and informational only. Nothing is sold, no money changes hand
 
 ## Who it's for
 
-- **Beginners of legal drinking age**, such as college students, who want to understand wine without feeling silly.
+- **Beginners**, such as college students, who want to understand wine without feeling silly.
 - **Enthusiasts** who want to taste with more attention, keep notes, and remember what they learn.
 
 One loop holds it together: learn something, play with it, taste it, save it. The reasoning is in the [product plan](docs/PRODUCT_PLAN.md).
@@ -99,8 +99,8 @@ A page for nearby wine bars and shops (`/near`) is switched off. It needs `NEXT_
 ## Privacy, terms and safety
 
 - **Pages:** [About](frontend/app/about/page.tsx), [Terms of use](frontend/app/terms/page.tsx), [Privacy](frontend/app/privacy/page.tsx), and [Sources and credits](frontend/app/credits/page.tsx). They are written in plain language and have not been checked by a lawyer.
-- **Your data:** no account and no cookies. Progress, notes and saved wines stay in the visitor's browser. Questions to the wine guide go to Groq, which runs the AI.
-- **Security:** input checks and size limits on every request, limits per visitor and per day for the AI, strict browser rules about what a page may load, and a database that the website can only read. The details are in the [system design](docs/SYSTEM_DESIGN.md#security).
+- **Your data:** no email, no password and no cookies. Progress, notes and saved wines stay in the visitor's browser. Anyone who wants them on another device can pick a nickname and get a six-word save code. Only a hash of the code is stored. Questions to the wine guide go to Groq, which runs the AI.
+- **Security:** input checks and size limits on every request, limits per visitor and per day for the AI, strict browser rules about what a page may load, and a database where the public key can only read wines and open one saved profile at a time, with its code. The details are in the [system design](docs/SYSTEM_DESIGN.md#security).
 
 ## Run it on your computer
 

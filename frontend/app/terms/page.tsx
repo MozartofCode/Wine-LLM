@@ -38,11 +38,13 @@ export default function TermsPage() {
           between you and them.
         </p>
       </Section>
-      <Section title="3. You must be of legal drinking age">
+      <Section title="3. Who can use it">
         <p>
-          You may use the site only if you are old enough to drink alcohol legally where you are: 21 in the United States, and at least 18 anywhere
-          else. Don&apos;t use it where material about alcohol isn&apos;t allowed.
+          Anyone may use the site to learn. The tasting guide, Tasting Night and wine suggestions are meant only for people old enough to drink alcohol
+          legally where they are: 21 in the United States, and at least 18 anywhere else. Nothing here allows or encourages underage drinking.
+          Don&apos;t use the site where material about alcohol isn&apos;t allowed.
         </p>
+        <p>You need to be 13 or older, or the age your country asks for, to save a profile.</p>
       </Section>
       <Section title="4. Drink responsibly, or not at all">
         <p>
@@ -92,7 +94,9 @@ export default function TermsPage() {
       </Section>
       <Section title="9. Your notes are yours">
         <p>
-          What you save in My Cellar stays in your browser. We have no copy and can&apos;t restore it, so keep a backup if it matters to you.
+          What you do here is kept in your browser. If you save a profile, we also keep a copy that your save code opens. You are responsible for
+          keeping the code safe and private: anyone who has it can open, change or delete your profile, and we can&apos;t recover it for you. We may
+          remove profiles that nobody has opened for two years, or that are used to abuse the site. Keep a backup if your notes matter to you.
         </p>
       </Section>
       <Section title="10. Other websites">

@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import { Hanken_Grotesk, Young_Serif } from 'next/font/google'
 import './globals.css'
 import { Analytics } from '@/components/analytics'
-import { AgeGate } from '@/components/age-gate'
 import { PointsToast } from '@/components/points-toast'
+import { ProfileSync } from '@/components/profile/profile-sync'
 import { SiteFooter } from '@/components/site-footer'
 import { SITE } from '@/lib/site'
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   // Each page's own address without its filters, so one page is never listed twice.
   alternates: { canonical: './' },
   title: { default: `${BRAND}: learn wine for free`, template: `%s | ${BRAND}` },
-  description: 'A free, educational website about wine: short lessons, daily games, a tasting guide and a journal of your own. Nothing is sold, and there is no account.',
+  description: 'A free, educational website about wine: short lessons, daily games, a tasting guide and a journal of your own. Nothing is sold, and no email or password is needed.',
 }
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <PointsToast />
-        <AgeGate />
+        <ProfileSync />
         <Analytics />
       </body>
     </html>

@@ -7,7 +7,7 @@ import { exportProgressCode, importProgressJson, loadProgress, localDayKey } fro
 
 const MAX_FILE = 5_000_000
 
-/** Everything lives in this browser, so a copy matters. */
+/** A copy to keep yourself, with or without a saved profile. */
 export function Backup() {
   const fileInput = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState("")
@@ -42,11 +42,11 @@ export function Backup() {
   return (
     <section className="mt-14 border-t border-ink/10 pt-8" aria-labelledby="backup-title">
       <h2 id="backup-title" className="text-2xl text-ink">
-        Keep it safe
+        Keep your own copy
       </h2>
       <p className="mt-2 max-w-2xl leading-7 text-ink/70">
-        There are no accounts, so your cellar lives only in this browser. Clearing the browser&apos;s data erases it. Download a backup now and
-        then, or copy a private link to move everything to another device. Anyone with the link can see your cellar.
+        Clearing the browser&apos;s data erases what is kept here. Download a backup now and then, or copy a private link that holds everything.
+        Anyone with the link can see your cellar.
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" onClick={download} className={secondary}>

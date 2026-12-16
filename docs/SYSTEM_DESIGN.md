@@ -8,7 +8,7 @@ Vine & Learn is a free, educational web app for learning wine. It has short less
 
 ```mermaid
 flowchart TB
-    visitor["Visitor's browser<br/>progress saved here, no account"]
+    visitor["Visitor's browser<br/>progress kept here"]
     next["Next.js website<br/>lessons built in advance, wine pages made on request"]
     api["Flask API<br/>reads the question, finds wines, limits use, remembers answers"]
     db[("Supabase Postgres<br/>111,567 wines, text search, vectors")]
@@ -40,7 +40,9 @@ flowchart TB
 | Risk | What stops it |
 |---|---|
 | Database injection | No SQL is built from what people type. Grapes and countries must be on a fixed list, and search words are stripped to letters and numbers |
-| Someone changing the data | The public database roles can only read. The live API needs only the publishable key |
+| Someone changing the data | The public database roles can only read wines. The live API needs only the publishable key |
+| Reading other people's saved progress | The table is closed to everyone. Four database functions each need the hash of a six-word code (about 54 bits), so profiles can't be listed or guessed. No emails or passwords exist, and errors are logged without contents |
+| Filling the database with profiles | 10 new profiles an hour per visitor, 600 KB each, and none at all once the table reaches 60 MB |
 | Scripts injected into pages | React escapes text, and a Content Security Policy limits which servers a page may load from or talk to |
 | The site shown inside another one | Framing is refused |
 | Oversized or malformed requests | Bodies stop at 64 KB. Wrong types, huge numbers and deep nesting get a clear refusal |
@@ -54,7 +56,7 @@ flowchart TB
 
 | Decision | Why | What it costs |
 |---|---|---|
-| **Progress stays in the browser, no accounts** | Learners can start at once, and there is no personal progress data to protect | Clearing the browser loses progress. Moving to another device takes a transfer link, and My Cellar offers a backup file |
+| **Progress stays in the browser, with an optional saved copy** | Learners can start at once. Saving uses a nickname and a generated code, because passwords get reused and stolen, and resetting one needs an email | A lost code can't be recovered, except on a device that still has it. Without saving, clearing the browser loses progress. Moving to another device takes a transfer link, and My Cellar offers a backup file |
 | **Points and badges are calculated, never stored** | They can't drift from the progress behind them, and old progress counted at once | Changing the rules changes everyone's level |
 | **Tasting Night runs on one shared phone** | No server, no room codes, and guests' names never leave the device | Guests wait their turn |
 | **One Postgres database for everything** | Filters, text search and vectors work in one query, with one service to run and pay for | Vector search competes with the rest for the same small machine |

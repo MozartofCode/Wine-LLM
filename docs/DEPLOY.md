@@ -18,11 +18,13 @@ That is about $32 a month plus chat. To try it with a few friends, the free plan
 **Must be done**
 
 - [ ] **Decide about the wine data.** Copies of the dataset are listed as CC BY-NC-SA 4.0: non-commercial, with credit, and shared under the same terms. The reviews came from WineEnthusiast, which may have rights of its own. The site now shows one short line of each review, at most 110 characters and never more than half, and the file is out of the current repo. That lowers the risk but doesn't remove it: the full reviews are still in the database and some are sent to Groq with wine questions. The file was also removed from the repo's history on 14 December 2026, but GitHub still served it at old commit addresses that day, and one fork has its own copy. Ask GitHub Support to clear the old commits, and ask a lawyer about the rest.
-- [ ] **Have a lawyer read the privacy, terms and credits pages.** They are written and linked from every page, but they are not legal advice. Ask about the law that should govern the terms, which they leave open. The privacy page names Vercel, Render and Supabase, so change it if you host elsewhere.
+- [ ] **Have a lawyer read the privacy, terms and credits pages.** They are written and linked from every page, but they are not legal advice. Ask about the law that should govern the terms, which they leave open, about running without an age check, and about the minimum age of 13 for saving a profile. The privacy page names Vercel, Render and Supabase, so change it if you host elsewhere.
 - [ ] **Choose a contact email** that can be public. The website won't build without it.
 - [ ] **Check the name.** A web search found no wine business called Vine & Learn, and vineandlearn.com showed no registration on 14 December 2026. Trademarks were not searched. Register the domain.
-- [ ] **Copy the Supabase publishable key** for the API (Project Settings, API Keys). It can only read the wines, which is all the live site needs. Keep the secret key, which can change everything, for importing wines on your own computer.
+- [ ] **Copy the Supabase publishable key** for the API (Project Settings, API Keys). It can read the wines and open or save one profile at a time, which is all the live site needs. Keep the secret key, which can change everything, for importing wines on your own computer.
 - [ ] **Set a monthly spending limit** at Groq, and at OpenAI if you add credits. This is the only hard stop on cost.
+
+- [ ] **Keep this database to one app.** Another app shares the Supabase project. Anyone who finds the project's public key there could read the full wine reviews and create saved profiles without the API's limits. Move one of the two to its own project.
 
 **Should be done**
 
@@ -133,6 +135,7 @@ If it shows `1.2.3.4`, `TRUST_PROXY` is too high and anyone could avoid the limi
 - [ ] `/sitemap.xml` shows your address, not `localhost`.
 - [ ] Sharing a wine link shows its picture.
 - [ ] The four pages at the bottom (About, Terms, Privacy, Sources) open, and the contact link works.
+- [ ] Save a profile after a lesson, open it with the code in another browser, then delete it.
 - [ ] The browser's console shows no "Content Security Policy" errors.
 
 Set up a free uptime monitor on `/api/health`. It only shows that the API is running, so add a second one on `/api/wines/of-the-day`, which also needs the database at least once a day.
@@ -149,6 +152,8 @@ Render and Vercel can both go back to an earlier version from their dashboards. 
 | Winemaking simulator | 20 a minute and 100 a day per visitor |
 | Chat and simulator for everyone together | 1,000 a day |
 | Community form | 5 an hour per visitor |
+| New saved profiles | 10 an hour per visitor, and none once the table reaches 60 MB |
+| Saving and opening a profile | 60 a minute per visitor |
 | Any other page of the API | between 20 and 120 a minute per visitor |
 | Pages loaded by the website's server | 1,200 a minute |
 

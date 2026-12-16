@@ -15,7 +15,8 @@ import {
 import { cleanNight, type Night } from "@/lib/night"
 import { cleanCards, review, type CardState, type Grade } from "@/lib/study/srs"
 
-// Everything a visitor "owns" lives in their browser — there are no accounts.
+// Everything a visitor "owns" lives in their browser. They can also save a copy
+// to open on another device, see lib/profile.ts.
 // Every read/write is wrapped so private windows or blocked storage just
 // fall back to a fresh, in-memory state instead of crashing the page.
 
@@ -126,6 +127,19 @@ function save(next: Progress, isImport = false) {
   importing = isImport
   listeners.forEach((fn) => fn())
   importing = false
+}
+
+/** True while progress from the server is being put in place, so it isn't sent straight back. */
+export let applying = false
+
+export function applyProgress(next: Progress) {
+  applying = true
+  save(next, true)
+  applying = false
+}
+
+export function clearProgress() {
+  applyProgress(structuredClone(EMPTY))
 }
 
 export function subscribe(fn: () => void): () => void {

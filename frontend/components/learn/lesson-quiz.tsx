@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Check, RotateCcw, Stamp, X } from "lucide-react"
+import { SavePrompt } from "@/components/profile/save-prompt"
 import type { QuizQuestion } from "@/content/learn/types"
 import { addStamp, markDailyActivity, reviewCard } from "@/lib/progress"
 import { shuffleOptions } from "@/lib/shuffle"
@@ -131,6 +132,7 @@ export function LessonQuiz({ questions, stampId }: { questions: QuizQuestion[]; 
           )}
         </div>
       )}
+      {showSummary && score >= PASS && <SavePrompt />}
     </section>
   )
 }

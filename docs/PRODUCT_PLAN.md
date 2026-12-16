@@ -28,7 +28,7 @@ The menu holds five: Learn, Play, Ask, Explore, My Cellar. Taste and Tasting Nig
 
 - **Drinking never earns points.** Points come from lessons, cards and games. Logging a wine or tasting one earns none, and doesn't count for the streak. A daily streak that rewards drinking would be harmful.
 - **Points are worked out, not stored.** They are calculated from the progress already kept, so they can't drift, and old progress counted from day one.
-- **No accounts.** Everything stays in the browser. My Cellar offers a backup file and a transfer link, because clearing the browser erases it. Optional login is worth adding only if people ask for it.
+- **No accounts.** (Changed on 15 December 2026: progress can now be saved with a nickname and a code, see the build log.) Everything stays in the browser. My Cellar offers a backup file and a transfer link, because clearing the browser erases it. Optional login is worth adding only if people ask for it.
 - **Tasting Night uses one phone.** Passing a phone needs no server, no room codes and no guest data leaving the device. Joining from several phones would need all three. TODO: decide after watching real groups use it.
 - **Near Me is hidden for launch.** It depends on outside map servers, and the communities list is empty. Set `NEXT_PUBLIC_NEAR_ME=1` to bring its links back.
 - **The taste profile is arithmetic, not AI.** It averages what you wrote about the wines you rated 4 or 5, and it waits for three of them before saying anything.

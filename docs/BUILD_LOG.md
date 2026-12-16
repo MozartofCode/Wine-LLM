@@ -213,3 +213,15 @@ Done last, because it was planned for after OpenAI credits. It was run on the wo
 **History cleaned, 14 December 2026.** The review file and the notebook's old outputs were removed from every commit, so all commit IDs changed. A fresh download was checked and holds neither. GitHub still served the file at old commit addresses that day, and one fork has its own copy.
 
 **Not checked.** Whether the games are harder with one line, and whether the AI follows the new instruction.
+
+# Phase 13: no age question, and progress that travels
+
+**Removed.** The age pop-up. Anyone can learn; the tasting guide, Tasting Night and the footer say that tasting is for people of legal drinking age. `age_confirmed` is no longer counted.
+
+**Added.** After a passed lesson, the site offers to save progress: pick a nickname, get a six-word code, and type it on any device. Nothing is asked before that, and "Not now" is remembered. My Cellar can show the code, sign out, or delete the profile.
+
+**Why not a username and password.** Reused passwords are worth stealing, and without an email a forgotten one can't be reset.
+
+**How devices stay in step.** Every save names the version it started from. If another device was first, both copies are merged and nothing is lost. One limit: a wine removed on one device can come back if the other device changed something at the same time. A Tasting Night stays on its own phone, because it holds friends' names.
+
+**Not checked.** Whether people keep their code. TODO: watch `profile_created` and `profile_opened`.

@@ -8,7 +8,7 @@ All four come from plain events, so they need no paid Plausible features. Use **
 
 | Metric | Question it answers | How to calculate it | Target |
 |---|---|---|---|
-| **Activation rate** | Do new people get to the point of the app? | `activated` ÷ `age_confirmed`, same period | TODO |
+| **Activation rate** | Do new people get to the point of the app? | `activated` ÷ unique visitors in Plausible, same period | TODO |
 | **Weekly returning users** | Do people come back in a later week? | `weekly_returning`, per Monday-to-Sunday week | TODO |
 | **Returning share** | Is the weekly audience loyal or all new? | `weekly_returning` ÷ `weekly_active` | TODO |
 | **Lessons per active user** | How much do people learn in a week? | `lesson_completed` ÷ `weekly_active`, per week | TODO |
@@ -24,7 +24,8 @@ Names are sent exactly as written. "Detail" is the extra information sent with t
 
 | Event | Sent when | Not counted | Detail |
 |---|---|---|---|
-| `age_confirmed` | Someone answers yes to the age question | Later visits in the same browser | none |
+| `profile_created` | Someone saves their progress under a nickname | Later saves | none |
+| `profile_opened` | Someone opens saved progress with a code | Automatic updates | none |
 | `activated` | The first lesson ever is completed | Later lessons | none |
 | `weekly_active` | First learning activity of the week | Anything else that week | none |
 | `weekly_returning` | Same moment, if active in an earlier week | First-ever week | none |
@@ -45,18 +46,18 @@ Plausible also records page views, time on page, country, device type and where 
 
 ## Privacy
 
-- No cookies, no accounts, no visitor ID of our own.
+- No cookies and no visitor ID of our own. Saved profiles are never connected to statistics.
 - Plausible's normal script sends the full page address. Ours can contain a chat question, a wine search, a location, or someone's whole progress (the My Cellar transfer link). So the app removes everything after `?` and `#`, except campaign tags such as `utm_source`, before anything is sent. Tests cover this.
 - The code allows only the events and details listed above. Typed text is never sent.
 - Returning weeks are worked out in the browser, from the active days already kept for the streak. Only "came back" is sent, never the days.
 - When analytics is on, the footer says so in one sentence.
 
-**To check before launch:** using information stored in someone's browser for statistics may need consent in some countries, even without cookies. `weekly_active`, `weekly_returning`, `activated` and `age_confirmed` depend on it. Ask someone qualified about your main countries. A privacy page is also still missing.
+**To check before launch:** using information stored in someone's browser for statistics may need consent in some countries, even without cookies. `weekly_active`, `weekly_returning`, and `activated` depend on it. Ask someone qualified about your main countries.
 
 ## Limits
 
 - **Unique visitors are per day.** Plausible counts one person on two days as two visitors. Don't use weekly "unique visitors" as a number of people.
-- **A browser is not a person.** A second device, a private window or cleared data looks like someone new. Moving progress with the transfer link keeps the history, but the new device still counts in `age_confirmed`.
+- **A browser is not a person.** A second device, a private window or cleared data looks like someone new. Moving progress with the transfer link keeps the history, but the new device still counts as a new visitor. The same is true for a save code.
 - **Some visitors are missing.** Ad blockers can block Plausible.
 - **Activation lags.** Someone may confirm their age one week and finish a lesson the next. Compare whole months once there is enough data.
 - **Small numbers mislead.** With a few dozen users, one person moves every rate.

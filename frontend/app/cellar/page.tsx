@@ -4,7 +4,7 @@ import { CellarContent } from "./cellar-content"
 
 export const metadata = {
   title: "My Cellar",
-  description: "Wines to try, your tasting journal, what you like, and how far you've come. Saved in your browser, no account needed.",
+  description: "Wines to try, your tasting journal, what you like, and how far you've come. Kept in your browser, with no email or password.",
   robots: { index: false },
 }
 

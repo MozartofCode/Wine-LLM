@@ -158,7 +158,7 @@ function Pour({ draft, set, heading }: StepProps) {
 
   return (
     <>
-      <Title heading={heading} about="Fill the glass a third full, so there's room to swirl. A small taste is plenty.">
+      <Title heading={heading} about="Fill the glass a third full, so there's room to swirl. A small taste is plenty. Only taste if you are of legal drinking age.">
         What&apos;s in your glass?
       </Title>
       <div role="group" aria-label="Color" className="flex flex-wrap gap-3">

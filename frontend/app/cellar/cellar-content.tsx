@@ -8,6 +8,7 @@ import { Journal, ToTry } from "@/components/cellar/journal"
 import { MyTaste } from "@/components/cellar/my-taste"
 import { ProgressTab } from "@/components/cellar/progress-tab"
 import { Rack } from "@/components/cellar/rack"
+import { ProfileCard } from "@/components/profile/profile-card"
 import { primary, secondary } from "@/lib/button-styles"
 import { importProgressCode } from "@/lib/progress"
 import { useProgress } from "@/lib/use-progress"
@@ -96,6 +97,7 @@ export function CellarContent() {
       {tab === "taste" && <MyTaste tastings={progress.tastings} />}
       {tab === "progress" && <ProgressTab progress={progress} />}
 
+      <ProfileCard />
       <Backup />
     </>
   )

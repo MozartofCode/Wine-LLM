@@ -34,6 +34,7 @@ from places.communities import (  # noqa: E402
 )
 from places.nominatim import geocode  # noqa: E402
 from places.overpass import ALL_TYPES, find_places  # noqa: E402
+from profiles import saved  # noqa: E402
 
 from rag.chat import BadRequest, answer, clean_messages, clean_shown_ids  # noqa: E402
 from rag.excerpt import with_excerpts  # noqa: E402
@@ -394,6 +395,65 @@ def submit_community_route():
         log.exception("community submit failed: %s", e)
         return jsonify({"error": GENERIC_ERROR}), 500
     return jsonify({"ok": True}), 201
+
+
+# Saved progress. Everything is a POST, so a code never ends up in an address or a log.
+MAX_PROFILE_BODY = 1024 * 1024
+
+
+def profile_reply(action):
+    """Runs one profile action. Errors are logged by type only, never with someone's notes."""
+    request.max_content_length = MAX_PROFILE_BODY
+    data = json_body()
+    try:
+        return action(data)
+    except saved.BadProfile as e:
+        return jsonify({"error": str(e)}), 400
+    except Exception as e:
+        log.error("%s failed: %s", request.path, type(e).__name__)
+        return jsonify({"error": GENERIC_ERROR}), 500
+
+
+def found(profile: dict | None):
+    if profile is None:
+        return jsonify({"error": "We couldn't find that code. Check each word and try again.", "gone": True}), 404
+    return jsonify(profile), 409 if profile.get("conflict") else 200
+
+
+@app.route("/api/profile", methods=["POST"])
+@limiter.limit("10 per hour")
+def profile_create():
+    def create(data):
+        profile = saved.create(data.get("nickname"), data.get("progress"))
+        if profile is None:
+            return jsonify({"error": "We can't save new profiles right now. Your progress is still in this browser."}), 503
+        return jsonify(profile), 201
+
+    return profile_reply(create)
+
+
+@app.route("/api/profile/load", methods=["POST"])
+@limiter.limit("60 per minute;1000 per day")
+def profile_load():
+    return profile_reply(lambda data: found(saved.load(data.get("code"))))
+
+
+@app.route("/api/profile/save", methods=["POST"])
+@limiter.limit("60 per minute")
+def profile_save():
+    return profile_reply(
+        lambda data: found(saved.save(data.get("code"), data.get("version"), data.get("nickname"), data.get("progress")))
+    )
+
+
+@app.route("/api/profile/delete", methods=["POST"])
+@limiter.limit("20 per minute")
+def profile_delete():
+    def delete(data):
+        saved.delete(data.get("code"))
+        return jsonify({"ok": True})
+
+    return profile_reply(delete)
 
 
 if __name__ == "__main__":

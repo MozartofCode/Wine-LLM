@@ -17,7 +17,8 @@ export interface AnalyticsEvents {
   wine_saved: undefined
   tasting_saved: { described: boolean }
   night_finished: { theme: string; guests: number }
-  age_confirmed: undefined
+  profile_created: undefined
+  profile_opened: undefined
   activated: undefined
   weekly_active: undefined
   weekly_returning: undefined
