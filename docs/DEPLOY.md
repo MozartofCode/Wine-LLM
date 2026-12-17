@@ -21,10 +21,8 @@ That is about $32 a month plus chat. To try it with a few friends, the free plan
 - [ ] **Have a lawyer read the privacy, terms and credits pages.** They are written and linked from every page, but they are not legal advice. Ask about the law that should govern the terms, which they leave open, about running without an age check, and about the minimum age of 13 for saving a profile. The privacy page names Vercel, Render and Supabase, so change it if you host elsewhere.
 - [ ] **Choose a contact email** that can be public. The website won't build without it.
 - [ ] **Check the name.** A web search found no wine business called Vine & Learn, and vineandlearn.com showed no registration on 14 December 2026. Trademarks were not searched. Register the domain.
-- [ ] **Copy the Supabase publishable key** for the API (Project Settings, API Keys). It can read the wines and open or save one profile at a time, which is all the live site needs. Keep the secret key, which can change everything, for importing wines on your own computer.
+- [ ] **Have the Supabase secret key ready** for the API (Project Settings, API Keys). Make one just for the live site, so you can replace it without touching your own computer. It opens the whole project, so it goes only into the API host's settings.
 - [ ] **Set a monthly spending limit** at Groq, and at OpenAI if you add credits. This is the only hard stop on cost.
-
-- [ ] **Keep this database to one app.** Another app shares the Supabase project. Anyone who finds the project's public key there could read the full wine reviews and create saved profiles without the API's limits. Move one of the two to its own project.
 
 **Should be done**
 
@@ -81,7 +79,7 @@ Add these settings:
 | `GROQ_API_KEY` | from Groq |
 | `OPENAI_API_KEY` | from OpenAI. The API won't start without some value here, even with no credits |
 | `SUPABASE_URL` | from Supabase |
-| `SUPABASE_KEY` | the publishable key |
+| `SUPABASE_KEY` | a secret key. The publishable one can't read anything here |
 | `CORS_ORIGINS` | the website's address, for example `https://example.com`, with no slash at the end. Add the `www` address after a comma if you use it |
 | `SITE_KEY` | a long random secret (below) |
 | `TRUST_PROXY` | start with `1`, then check it in step 4 |
@@ -178,7 +176,6 @@ The map of nearby places and the community form are off, so the site collects no
 | API | `NEAR_ME` | `1` |
 | API | `TURNSTILE_SECRET` | from Cloudflare. Without it the form stays closed |
 | API | `OSM_USER_AGENT` | `VineAndLearn/1.0 (+https://your-site)`, so the map services can reach you |
-| API | `SUPABASE_KEY` | a secret key, because the form writes to the database |
 | Website | `NEXT_PUBLIC_NEAR_ME` | `1` |
 | Website | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | from Cloudflare |
 | Website | `NEXT_PUBLIC_MAP_TILE_URL`, `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | from a map provider. OpenStreetMap's own tiles are for light use |

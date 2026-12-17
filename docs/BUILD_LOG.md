@@ -225,3 +225,7 @@ Done last, because it was planned for after OpenAI credits. It was run on the wo
 **How devices stay in step.** Every save names the version it started from. If another device was first, both copies are merged and nothing is lost. One limit: a wine removed on one device can come back if the other device changed something at the same time. A Tasting Night stays on its own phone, because it holds friends' names.
 
 **Not checked.** Whether people keep their code. TODO: watch `profile_created` and `profile_opened`.
+
+**Closed on 16 December 2026.** Another app shares the Supabase project and its public key, which could still read the full reviews. The public key now gets nothing from the wine app, and the API uses the secret key. Trade-off: that key opens the whole project, so it must never leave the server.
+
+Six first-time name searches hit the database's 8-second limit in the minutes after this change. The same words then worked, as did more than 90 other new searches, 60 of them made ten at a time. The cause was not found. If searches fail after launch, look for code `57014` in the API's log.

@@ -40,8 +40,8 @@ flowchart TB
 | Risk | What stops it |
 |---|---|
 | Database injection | No SQL is built from what people type. Grapes and countries must be on a fixed list, and search words are stripped to letters and numbers |
-| Someone changing the data | The public database roles can only read wines. The live API needs only the publishable key |
-| Reading other people's saved progress | The table is closed to everyone. Four database functions each need the hash of a six-word code (about 54 bits), so profiles can't be listed or guessed. No emails or passwords exist, and errors are logged without contents |
+| Someone changing the data | Only the API gets in, with a secret key kept on its server. The public key can neither read nor change the wine app's data. The price: a stolen secret key opens the whole Supabase project |
+| Reading other people's saved progress | The table is closed to everyone. The four database functions behind it each need the hash of a six-word code (about 54 bits), so profiles can't be listed or guessed. No emails or passwords exist, and errors are logged without contents |
 | Filling the database with profiles | 10 new profiles an hour per visitor, 600 KB each, and none at all once the table reaches 60 MB |
 | Scripts injected into pages | React escapes text, and a Content Security Policy limits which servers a page may load from or talk to |
 | The site shown inside another one | Framing is refused |

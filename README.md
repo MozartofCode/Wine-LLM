@@ -100,7 +100,7 @@ A page for nearby wine bars and shops (`/near`) is switched off. It needs `NEXT_
 
 - **Pages:** [About](frontend/app/about/page.tsx), [Terms of use](frontend/app/terms/page.tsx), [Privacy](frontend/app/privacy/page.tsx), and [Sources and credits](frontend/app/credits/page.tsx). They are written in plain language and have not been checked by a lawyer.
 - **Your data:** no email, no password and no cookies. Progress, notes and saved wines stay in the visitor's browser. Anyone who wants them on another device can pick a nickname and get a six-word save code. Only a hash of the code is stored. Questions to the wine guide go to Groq, which runs the AI.
-- **Security:** input checks and size limits on every request, limits per visitor and per day for the AI, strict browser rules about what a page may load, and a database where the public key can only read wines and open one saved profile at a time, with its code. The details are in the [system design](docs/SYSTEM_DESIGN.md#security).
+- **Security:** input checks and size limits on every request, limits per visitor and per day for the AI, strict browser rules about what a page may load, and a database that only the API can open. The details are in the [system design](docs/SYSTEM_DESIGN.md#security).
 
 ## Run it on your computer
 
