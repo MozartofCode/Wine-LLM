@@ -1,10 +1,14 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Check, RotateCcw, Stamp, X } from "lucide-react"
+import { FlightStatus } from "@/components/flight/flight-status"
+import { Glass } from "@/components/glass"
+import { POINTS } from "@/lib/rewards"
 import { SavePrompt } from "@/components/profile/save-prompt"
 import type { QuizQuestion } from "@/content/learn/types"
-import { addStamp, markDailyActivity, reviewCard } from "@/lib/progress"
+import { addStamp, loadProgress, markDailyActivity, reviewCard } from "@/lib/progress"
+import { pourFlight } from "@/lib/flight"
 import { shuffleOptions } from "@/lib/shuffle"
 import { questionCardId } from "@/lib/study/cards"
 import { useProgress } from "@/lib/use-progress"
@@ -40,10 +44,13 @@ export function LessonQuiz({ questions, stampId }: { questions: QuizQuestion[]; 
   }
 
   // Award the stamp once every question is answered with enough right.
+  const newlyEarned = useRef(false)
   useEffect(() => {
     if (done && score >= PASS) {
+      if (!loadProgress().stamps.includes(stampId)) newlyEarned.current = true
       addStamp(stampId)
       markDailyActivity()
+      pourFlight("lesson")
     }
   }, [done, score, stampId])
 
@@ -75,14 +82,33 @@ export function LessonQuiz({ questions, stampId }: { questions: QuizQuestion[]; 
       </div>
 
       {showSummary ? (
-        <div aria-live="polite" className={`mt-5 rounded-2xl p-5 ${score >= PASS ? "bg-emerald-50 text-emerald-950" : "bg-amber-50 text-amber-950"}`}>
-          <p className="text-2xl font-bold">
-            {score}/{questions.length}
-          </p>
-          <p className="mt-1 text-sm">{score >= PASS ? "Lesson complete." : `Get ${PASS} right to complete the lesson.`}
-            {score < questions.length && " The ones you missed are waiting in Practice."}</p>
-          <button type="button" onClick={retry} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold underline">
-            <RotateCcw className="h-3.5 w-3.5" /> Try again
+        <div aria-live="polite" className="mt-5">
+          {score >= PASS ? (
+            <>
+              <div className="mb-4 flex items-center gap-4">
+                <span className="duration-500 animate-in zoom-in-50">
+                  <Glass color="#7A1836" className="h-14 w-14" />
+                </span>
+                <p>
+                  <span className="block font-display text-2xl text-ink">Lesson complete</span>
+                  <span className="text-ink/70">
+                    {score} of {questions.length} right{newlyEarned.current ? `, ${POINTS.lesson} points` : ""}
+                    {score < questions.length && ". The one you missed comes back in your review cards"}
+                  </span>
+                </p>
+              </div>
+              <FlightStatus here="lesson" />
+            </>
+          ) : (
+            <div className="rounded-2xl bg-amber-50 p-5 text-amber-950">
+              <p className="font-display text-2xl">
+                {score} of {questions.length}
+              </p>
+              <p className="mt-1">Get {PASS} right to complete the lesson. Have another look and try again.</p>
+            </div>
+          )}
+          <button type="button" onClick={retry} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink/70 underline hover:text-ink">
+            <RotateCcw className="h-3.5 w-3.5" /> Try the check again
           </button>
         </div>
       ) : (

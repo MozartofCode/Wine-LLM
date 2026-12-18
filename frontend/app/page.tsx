@@ -1,82 +1,60 @@
 import Link from "next/link"
-import { AskForm } from "@/components/ask-form"
-import { Glass } from "@/components/glass"
-import { NextSteps } from "@/components/home/next-step"
-import { TastingMat } from "@/components/learn/tasting-mat"
-import { TrackProgressBar } from "@/components/learn/track-progress"
+import { BookOpen, Compass, Dices, MessageCircle, Users, Wine } from "lucide-react"
+import { FlightCard } from "@/components/flight/flight-card"
+import { Journey } from "@/components/home/journey"
 import { Nav } from "@/components/nav"
-import { NightCard } from "@/components/play/night-card"
-import { TRACKS, trackHref, trackStampIds } from "@/content/learn"
+import { GLOSSARY } from "@/lib/daily"
 import { textLink } from "@/lib/button-styles"
 
-const PROMPTS = ["A good red under $15", "What goes with spicy food?", "What is tannin?"]
+const MORE = [
+  { href: "/chat", name: "Ask the wine guide", about: "A bottle for tonight", icon: MessageCircle, tint: "bg-rose-100 text-rose-800" },
+  { href: "/explore", name: "Explore wines", about: "Search real reviews", icon: Compass, tint: "bg-bottle-100 text-bottle-800" },
+  { href: "/play", name: "Games", about: "Six quick ones", icon: Dices, tint: "bg-amber-100 text-amber-800" },
+  { href: "/taste", name: "Tasting guide", about: "With a glass in hand", icon: Wine, tint: "bg-rose-100 text-rose-800" },
+  { href: "/night", name: "Tasting Night", about: "Play it with friends", icon: Users, tint: "bg-bottle-100 text-bottle-800" },
+  { href: "/learn/glossary", name: "Glossary", about: `${GLOSSARY.length} wine words`, icon: BookOpen, tint: "bg-amber-100 text-amber-800" },
+]
 
 export default function Home() {
   return (
     <>
       <Nav />
-      <main>
-        <section className="container mx-auto grid max-w-6xl items-center gap-8 px-4 py-9 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:py-16">
-          <div>
-            <h1 className="text-[2.5rem] leading-[1.08] text-ink sm:text-6xl">Learn wine, one grape at a time</h1>
-            <p className="mb-7 mt-4 max-w-lg text-lg leading-8 text-ink/75">Five-minute lessons and quick games. All free.</p>
-            <NextSteps />
+      <main className="container mx-auto max-w-6xl px-4 pb-6 pt-7 lg:pt-12">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+          <div className="lg:sticky lg:top-24">
+            <h1 className="text-[2.1rem] leading-[1.1] text-ink sm:text-5xl">Learn wine, a few minutes a day</h1>
+            <p className="mb-6 mt-3 text-lg leading-8 text-ink/75">One short lesson, five cards and a quick game. Free.</p>
+            <FlightCard />
           </div>
-          <TastingMat />
-        </section>
 
-        <section aria-labelledby="ask-title" className="border-y border-ink/10 bg-white">
-          <div className="container mx-auto grid max-w-6xl items-center gap-x-12 gap-y-4 px-4 py-9 lg:grid-cols-[1fr_1.6fr]">
-            <h2 id="ask-title" className="text-2xl text-ink sm:text-3xl">
-              Ask the wine guide
-            </h2>
-            <div>
-              <AskForm to="/chat" param="prompt" label="Your wine question" placeholder="A grape, a place or a dish" button="Ask" />
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {PROMPTS.map((p) => (
-                  <li key={p}>
-                    <Link
-                      href={`/chat?prompt=${encodeURIComponent(p)}`}
-                      className="block rounded-full border border-ink/15 px-3.5 py-1.5 text-sm font-medium text-ink/80 hover:border-ink/40 hover:text-ink"
-                    >
-                      {p}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <div className="container mx-auto grid max-w-6xl gap-4 px-4 pt-10 lg:grid-cols-2 lg:pt-14">
-          <section className="flex flex-wrap items-center gap-x-8 gap-y-5 rounded-3xl bg-amber-100 p-6 text-amber-950 sm:p-8">
-            <div className="min-w-0 flex-1 basis-64">
-              <h2 className="text-2xl sm:text-3xl">Glass in hand?</h2>
-              <p className="mt-2 max-w-lg leading-7">Say what you see, smell and feel. The guide shows which grape it&apos;s most like.</p>
-              <Link href="/taste" className="mt-5 inline-flex rounded-full bg-amber-950 px-6 py-3 font-semibold text-white hover:bg-amber-900">
-                Start tasting
+          <section aria-labelledby="path-title">
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h2 id="path-title" className="text-2xl text-ink sm:text-3xl">
+                Your path
+              </h2>
+              <Link href="/learn" className={textLink}>
+                All lessons as a list
               </Link>
             </div>
-            <Glass color="#7A1836" className="hidden h-24 w-24 sm:block" />
+            <Journey />
           </section>
-          <NightCard />
         </div>
 
-        <section className="container mx-auto max-w-6xl px-4 pb-6 pt-12 lg:pt-16" aria-labelledby="course-title">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h2 id="course-title" className="text-3xl text-ink">
-              The course
-            </h2>
-            <Link href="/learn" className={textLink}>
-              See the whole path
-            </Link>
-          </div>
-          <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-            {TRACKS.map((t) => (
-              <li key={t.id}>
-                <Link href={trackHref(t.id)} className="group flex h-full flex-col justify-between gap-5 rounded-2xl border border-ink/10 bg-white p-4 hover:border-ink/40">
-                  <span className="font-semibold leading-snug text-ink group-hover:underline">{t.title}</span>
-                  <TrackProgressBar stampIds={trackStampIds(t.id)} />
+        <section aria-labelledby="more-title" className="mt-14 border-t border-ink/10 pt-9">
+          <h2 id="more-title" className="text-2xl text-ink">
+            When you want more
+          </h2>
+          <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+            {MORE.map((m) => (
+              <li key={m.href}>
+                <Link href={m.href} className="group flex h-full flex-col gap-3 rounded-2xl border border-ink/10 bg-white p-4 hover:border-ink/40">
+                  <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${m.tint}`}>
+                    <m.icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="block font-semibold leading-snug text-ink group-hover:underline">{m.name}</span>
+                    <span className="text-sm text-ink/65">{m.about}</span>
+                  </span>
                 </Link>
               </li>
             ))}

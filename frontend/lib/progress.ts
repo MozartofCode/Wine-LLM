@@ -28,6 +28,16 @@ export interface BlindResult {
   done: boolean
 }
 
+/** One day's three small things: a lesson, a few review cards and a game. */
+export interface FlightDay {
+  day: string
+  lesson: boolean
+  cards: number
+  play: boolean
+}
+
+export const FLIGHT_CARDS = 5
+
 export interface Progress {
   streak: { count: number; best: number; lastDay: string | null }
   daysPlayed: string[]
@@ -44,6 +54,10 @@ export interface Progress {
   nightsHosted: number
   /** Spaced-repetition state per study card, see lib/study. */
   cards: Record<string, CardState>
+  /** The latest day's flight. An older day counts as nothing poured yet. */
+  flight: FlightDay | null
+  /** Days on which all three parts were done. */
+  flights: string[]
 }
 
 const EMPTY: Progress = {
@@ -58,6 +72,8 @@ const EMPTY: Progress = {
   night: null,
   nightsHosted: 0,
   cards: {},
+  flight: null,
+  flights: [],
 }
 
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [])
@@ -85,6 +101,11 @@ export function withDefaults(raw: unknown): Progress {
     night: cleanNight(p.night),
     nightsHosted: count(p.nightsHosted),
     cards: cleanCards(p.cards),
+    flight:
+      isObject(p.flight) && typeof p.flight.day === "string"
+        ? { day: p.flight.day, lesson: p.flight.lesson === true, cards: count(p.flight.cards), play: p.flight.play === true }
+        : null,
+    flights: [...new Set(strings(p.flights))].sort().slice(-400),
   }
 }
 

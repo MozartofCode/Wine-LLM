@@ -8,6 +8,7 @@ import { WorldMap } from "@/components/world-map"
 import { COUNTRY_TO_ISO } from "@/lib/country-iso"
 import { getCountryFlag } from "@/lib/country-flags"
 import { markDailyActivity, recordHighScore } from "@/lib/progress"
+import { pourFlight } from "@/lib/flight"
 import { useProgress } from "@/lib/use-progress"
 import regions from "@/content/play/regions.json"
 
@@ -51,6 +52,7 @@ export default function MapDropPage() {
     if (index + 1 >= deck.length) {
       setNewBest(recordHighScore("map-drop", score))
       markDailyActivity()
+      pourFlight("play")
       setFinished(true)
       return
     }

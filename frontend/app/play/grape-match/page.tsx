@@ -7,6 +7,7 @@ import { GameShell, ScoreBar } from "@/components/game-shell"
 import { API_URL } from "@/lib/api"
 import type { BlindPuzzle } from "@/lib/types"
 import { markDailyActivity, recordHighScore } from "@/lib/progress"
+import { pourFlight } from "@/lib/flight"
 import { useProgress } from "@/lib/use-progress"
 
 const ROUNDS = 5
@@ -74,6 +75,7 @@ export default function GrapeMatchPage() {
     if (round >= ROUNDS) {
       setNewBest(recordHighScore("grape-match", score))
       markDailyActivity()
+      pourFlight("play")
       setPhase("finished")
       return
     }

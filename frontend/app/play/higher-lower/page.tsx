@@ -7,6 +7,7 @@ import { GameShell, ScoreBar } from "@/components/game-shell"
 import { API_URL } from "@/lib/api"
 import type { Wine } from "@/lib/types"
 import { markDailyActivity, recordHighScore } from "@/lib/progress"
+import { pourFlight } from "@/lib/flight"
 import { useProgress } from "@/lib/use-progress"
 import { shortWineTitle } from "@/lib/wine-format"
 import { getWineVisual } from "@/lib/wine-visual"
@@ -81,6 +82,7 @@ export default function HigherLowerPage() {
     } else {
       setNewBest(recordHighScore("higher-lower", score))
       markDailyActivity()
+      pourFlight("play")
       setPhase("over")
     }
   }

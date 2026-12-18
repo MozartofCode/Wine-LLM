@@ -5,8 +5,10 @@ import Link from "next/link"
 import { useMemo, useState } from "react"
 import { Check, Copy, EyeOff, Lightbulb } from "lucide-react"
 import type { BlindPuzzle } from "@/lib/types"
+import { FlightStatus } from "@/components/flight/flight-status"
 import { track } from "@/lib/analytics"
 import { markDailyActivity, updateProgress, type BlindResult } from "@/lib/progress"
+import { pourFlight } from "@/lib/flight"
 import { useProgress } from "@/lib/use-progress"
 import { getCountryFlag } from "@/lib/country-flags"
 
@@ -51,6 +53,7 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
     updateProgress((p) => ({ ...p, blind: { ...p.blind, [key]: { guesses, solved, done } } }))
     if (done) {
       markDailyActivity()
+      pourFlight("play")
       track("blind_guess_played", { solved, guesses: guesses.length })
     }
   }
@@ -152,6 +155,11 @@ export function BlindGuess({ puzzle, compact = false }: { puzzle: BlindPuzzle; c
               </Link>
             )}
           </div>
+          {!compact && (
+            <div className="mt-5">
+              <FlightStatus here="play" />
+            </div>
+          )}
         </div>
       ) : (
         <div>

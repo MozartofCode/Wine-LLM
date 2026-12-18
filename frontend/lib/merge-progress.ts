@@ -1,4 +1,4 @@
-import type { Progress } from "@/lib/progress"
+import type { FlightDay, Progress } from "@/lib/progress"
 
 /** Both lists, each thing once. Where both have it, the first list's copy wins. */
 function union<T>(a: T[], b: T[], id: (x: T) => unknown): T[] {
@@ -7,6 +7,12 @@ function union<T>(a: T[], b: T[], id: (x: T) => unknown): T[] {
 }
 
 const byDay = <T extends { at: string }>(list: T[]) => [...list].sort((x, y) => x.at.localeCompare(y.at))
+
+function mergeFlight(a: FlightDay | null, b: FlightDay | null): FlightDay | null {
+  if (!a || !b) return a ?? b
+  if (a.day !== b.day) return a.day > b.day ? a : b
+  return { day: a.day, lesson: a.lesson || b.lesson, cards: Math.max(a.cards, b.cards), play: a.play || b.play }
+}
 
 /** Puts together what two devices did apart. Nothing anyone did gets lost. */
 export function mergeProgress(mine: Progress, theirs: Progress): Progress {
@@ -45,5 +51,7 @@ export function mergeProgress(mine: Progress, theirs: Progress): Progress {
     night: mine.night,
     nightsHosted: Math.max(mine.nightsHosted, theirs.nightsHosted),
     cards,
+    flight: mergeFlight(mine.flight, theirs.flight),
+    flights: [...new Set([...mine.flights, ...theirs.flights])].sort().slice(-400),
   }
 }

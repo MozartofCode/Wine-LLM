@@ -6,6 +6,7 @@ import { NEAR_ME } from "@/lib/features"
 
 const TOOLS = [
   ["/explore", "Search"],
+  ["/chat", "Ask the guide"],
   ["/map", "World map"],
   ["/pair", "Food pairing"],
   ["/quiz", "Taste quiz"],

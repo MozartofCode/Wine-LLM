@@ -7,6 +7,7 @@ import type { Grape } from "@/content/learn/grapes"
 import { track } from "@/lib/analytics"
 import { API_URL } from "@/lib/api"
 import { loadProgress, markDailyActivity, reviewCard } from "@/lib/progress"
+import { pourFlight } from "@/lib/flight"
 import { LEVELS, grapeName, level, lookalikes, pickGrape, traitsFor, type Level, type Trait } from "@/lib/study/notes"
 import type { BlindPuzzle } from "@/lib/types"
 
@@ -63,6 +64,7 @@ export function NotePractice() {
     setScore((s) => ({ right: s.right + (g === grape ? 1 : 0), total: s.total + 1 }))
     reviewCard(`grape:${grape.slug}:aromas`, g === grape ? "good" : "again")
     markDailyActivity()
+    pourFlight("play")
     track("note_practice_answered", { correct: g === grape })
   }
 

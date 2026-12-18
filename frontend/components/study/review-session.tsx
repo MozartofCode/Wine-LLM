@@ -4,8 +4,10 @@ import { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Check, X } from "lucide-react"
+import { FlightStatus } from "@/components/flight/flight-status"
 import { track } from "@/lib/analytics"
-import { loadProgress, localDayKey, markDailyActivity, reviewCard } from "@/lib/progress"
+import { FLIGHT_CARDS, loadProgress, localDayKey, markDailyActivity, reviewCard } from "@/lib/progress"
+import { pourFlight } from "@/lib/flight"
 import { shuffleOptions } from "@/lib/shuffle"
 import { CARDS, DECKS, type StudyCard } from "@/lib/study/cards"
 import { buildSession, dueCards } from "@/lib/study/session"
@@ -19,12 +21,13 @@ interface Session {
   total: number
 }
 
-function start(deck: string | null, topic: string | null): Session {
+function start(deck: string | null, topic: string | null, short = false): Session {
   const p = loadProgress()
   const queue = buildSession(p.cards, p.stamps, localDayKey(), {
     deck: DECKS.find((d) => d.id === deck)?.id,
     topic: CARDS.some((c) => c.topic === topic) ? topic! : undefined,
   })
+  if (short) queue.length = Math.min(queue.length, FLIGHT_CARDS)
   return { queue, missed: [], done: 0, total: queue.length }
 }
 
@@ -32,15 +35,16 @@ export function ReviewSession() {
   const params = useSearchParams()
   const deck = params.get("deck")
   const topic = params.get("topic")
+  const short = params.get("flight") === "1"
   const [session, setSession] = useState<Session | null>(null)
   const [picked, setPicked] = useState<string | null>(null)
   const [revealed, setRevealed] = useState(false)
 
   useEffect(() => {
-    setSession(start(deck, topic))
+    setSession(start(deck, topic, short))
     setPicked(null)
     setRevealed(false)
-  }, [deck, topic])
+  }, [deck, topic, short])
 
   const card = session?.queue[0]
 
@@ -48,6 +52,7 @@ export function ReviewSession() {
     (grade: Grade) => {
       if (!card || !session) return
       reviewCard(card.id, grade)
+      pourFlight("cards")
       const wrong = grade === "again"
       const rest = session.queue.slice(1)
       // A missed card comes round again before the session ends.
@@ -229,16 +234,14 @@ function Finished({ session, onMore }: { session: Session; onMore: () => void })
         </>
       )}
 
-      <div className="mt-8 flex flex-wrap gap-3">
-        {canContinue && session.total > 0 && (
-          <button type="button" onClick={onMore} className="rounded-full bg-rose-700 px-6 py-3 font-semibold text-white hover:bg-rose-800">
-            Do another round
-          </button>
-        )}
-        <Link href="/play" className="rounded-full border border-ink/25 px-6 py-3 font-semibold text-ink hover:border-ink/50">
-          Back to Play
-        </Link>
+      <div className="mt-8">
+        <FlightStatus here="cards" />
       </div>
+      {canContinue && session.total > 0 && (
+        <button type="button" onClick={onMore} className="mt-5 font-medium text-rose-700 underline underline-offset-4 hover:text-rose-900">
+          Do another round of cards
+        </button>
+      )}
     </div>
   )
 }

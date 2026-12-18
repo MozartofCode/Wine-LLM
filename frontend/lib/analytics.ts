@@ -8,6 +8,7 @@ export interface AnalyticsEvents {
   chat_message_sent: { from: "typed" | "suggestion" | "refine" | "link" }
   quiz_completed: undefined
   lesson_completed: { lesson: string }
+  flight_finished: undefined
   blind_guess_played: { solved: boolean; guesses: number }
   blind_guess_shared: undefined
   compare_used: undefined

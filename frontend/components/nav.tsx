@@ -3,9 +3,9 @@
 import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Compass, Dices, GraduationCap, MessageCircle, Wine, type LucideIcon } from "lucide-react"
+import { Compass, Dices, GraduationCap, Grape, Wine, type LucideIcon } from "lucide-react"
 import { Glass } from "@/components/glass"
-import { LevelChip } from "@/components/level-chip"
+import { LevelChip, StreakChip } from "@/components/level-chip"
 
 interface NavItem {
   href: string
@@ -16,15 +16,15 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-  { href: "/learn", label: "Learn", icon: GraduationCap },
+  { href: "/", label: "Today", icon: Grape },
+  { href: "/learn", label: "Lessons", icon: GraduationCap },
   { href: "/play", label: "Play", icon: Dices, also: ["/practice", "/today", "/night"] },
-  { href: "/chat", label: "Ask", icon: MessageCircle },
-  { href: "/explore", label: "Explore", icon: Compass, also: ["/wine", "/compare", "/map", "/pair", "/quiz", "/near"] },
+  { href: "/explore", label: "Explore", icon: Compass, also: ["/chat", "/wine", "/compare", "/map", "/pair", "/quiz", "/near"] },
   { href: "/cellar", label: "My Cellar", icon: Wine, also: ["/taste"] },
 ]
 
 function isActive(pathname: string, item: NavItem) {
-  return [item.href, ...(item.also ?? [])].some((p) => pathname === p || pathname.startsWith(`${p}/`))
+  return [item.href, ...(item.also ?? [])].some((p) => pathname === p || (p !== "/" && pathname.startsWith(`${p}/`)))
 }
 
 export function Nav() {
@@ -55,7 +55,10 @@ export function Nav() {
               )
             })}
           </nav>
-          <LevelChip />
+          <div className="flex items-center gap-2">
+            <StreakChip />
+            <LevelChip />
+          </div>
         </div>
       </header>
 

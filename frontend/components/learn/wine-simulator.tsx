@@ -7,6 +7,7 @@ import { FlavorRadar } from "@/components/learn/flavor-radar"
 import { API_URL } from "@/lib/api"
 import type { Wine } from "@/lib/types"
 import { addStamp, markDailyActivity } from "@/lib/progress"
+import { pourFlight } from "@/lib/flight"
 import { shortWineTitle } from "@/lib/wine-format"
 import { lessonStamp } from "@/content/learn"
 import { SIM_AGING, SIM_CLIMATES, SIM_GRAPES, SIM_HARVEST, SIM_OAK, SIM_SKIN } from "@/content/learn/winemaking"
@@ -111,6 +112,7 @@ export function WineSimulator() {
       setStatus("idle")
       addStamp(lessonStamp("winemaking", "simulator"))
       markDailyActivity()
+      pourFlight("lesson")
     } catch {
       setStatus("error")
     }

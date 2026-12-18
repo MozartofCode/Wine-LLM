@@ -5,7 +5,7 @@ import type { Progress } from "@/lib/progress"
 // stored, so they can't drift. Only learning earns points. Drinking never does:
 // not logging a wine, not tasting one, not how many.
 
-export const POINTS = { lesson: 20, rightCard: 2, blindPlayed: 5, blindSolved: 10, activeDay: 10, gamePoint: 2, gameCap: 40 }
+export const POINTS = { lesson: 20, rightCard: 2, blindPlayed: 5, blindSolved: 10, activeDay: 10, flight: 15, gamePoint: 2, gameCap: 40 }
 
 export function pointsFor(p: Progress): number {
   const cards = Object.values(p.cards).reduce((n, c) => n + c.right, 0)
@@ -17,6 +17,7 @@ export function pointsFor(p: Progress): number {
     blind.length * POINTS.blindPlayed +
     blind.filter((b) => b.solved).length * POINTS.blindSolved +
     p.daysPlayed.length * POINTS.activeDay +
+    p.flights.length * POINTS.flight +
     games
   )
 }
@@ -75,6 +76,9 @@ export const BADGES: Badge[] = [
   { id: "streak-3", name: "Three in a row", how: "Learn three days running", goal: 3, have: (p) => p.streak.best },
   { id: "streak-7", name: "A full week", how: "Learn seven days running", goal: 7, have: (p) => p.streak.best },
   { id: "streak-30", name: "Well aged", how: "Learn thirty days running", goal: 30, have: (p) => p.streak.best },
+  { id: "flight-1", name: "Full flight", how: "Finish a day's flight", goal: 1, have: (p) => p.flights.length },
+  { id: "flight-7", name: "Regular", how: "Finish seven flights", goal: 7, have: (p) => p.flights.length },
+  { id: "flight-30", name: "House favorite", how: "Finish thirty flights", goal: 30, have: (p) => p.flights.length },
   { id: "blind-first", name: "One sniff", how: "Solve Guess the Grape on the first try", goal: 1, have: (p) => blindSolved(p).filter((b) => b.guesses.length === 1).length },
   { id: "blind-10", name: "Trained nose", how: "Solve ten daily puzzles", goal: 10, have: (p) => blindSolved(p).length },
   { id: "cards-50", name: "Good memory", how: "Know 50 review cards well", goal: 50, have: (p) => Object.values(p.cards).filter((c) => c.box >= KNOWN_BOX).length },
