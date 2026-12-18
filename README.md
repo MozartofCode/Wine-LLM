@@ -13,7 +13,7 @@ It is educational and informational only. Nothing is sold, no money changes hand
 - **Beginners**, such as college students, who want to understand wine without feeling silly.
 - **Enthusiasts** who want to taste with more attention, keep notes, and remember what they learn.
 
-One loop holds it together: learn something, play with it, taste it, save it. The reasoning is in the [product plan](docs/PRODUCT_PLAN.md). Every feature and the files behind it are listed in the [feature map](docs/FEATURES.md).
+The main thing is a daily flight: one short lesson, five review cards and a quick game, about ten minutes. It keeps a streak, gives points and badges, and moves you along one path through 34 lessons. Everything else (the wine guide, search, the tasting guide, Tasting Night, the cellar) is there for when you want more. The reasoning is in the [product plan](docs/PRODUCT_PLAN.md). Every feature and the files behind it are listed in the [feature map](docs/FEATURES.md).
 
 ## See it work
 

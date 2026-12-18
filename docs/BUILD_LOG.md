@@ -263,3 +263,25 @@ Six first-time name searches hit the database's 8-second limit in the minutes af
 **Not checked.** Whether people finish more lessons or come back more. TODO: compare `lesson_completed` before and after, once there are visitors.
 
 **Added.** [FEATURES.md](FEATURES.md): every feature, its files, and how to add or remove one.
+
+# Phase 15: the daily flight
+
+**Why.** Bertan's note on 17 December 2026: the main product is the education, done daily, with the other features to the side.
+
+**Added.**
+- A daily flight of three parts: pass one lesson check, answer five review cards, finish the daily puzzle or any game. Finishing all three is worth 15 points.
+- Home is now today's flight, the streak with this week's days, the level bar, and the course as a path of glasses that fill as lessons are passed.
+- After a lesson, a review round or the puzzle, a panel shows how the day stands and offers the next part.
+- The streak sits next to the level in the menu on every page.
+- Three badges for 1, 7 and 30 finished flights. There are now 20 badges.
+- A short review round of five cards for the flight (`/practice/review?flight=1`).
+
+**Changed.** The menu is Today, Lessons, Play, Explore, My Cellar. Ask the wine guide moved under Explore and onto the home tiles. The site's title and description now lead with learning a few minutes a day.
+
+**Kept.** Lessons, review cards and games are the ones that existed. No wine facts were added. Drinking still earns nothing. The streak rule did not change: any learning activity keeps it.
+
+**Stored.** Two new fields in the browser's progress, `flight` and `flights`. Older saved progress loads without them, and two devices merge them.
+
+**Checked.** 83 website tests pass (12 new, for the flight, the week, points, badges, loading old progress and merging). A script played a whole day on a phone-sized screen: lesson, five cards, puzzle, with the streak going from 2 to 3 and the flight recorded. All 38 pages at 375 and 1280 px have no problems.
+
+**Not checked.** Whether a daily flight brings people back. TODO: once there are visitors, compare `flight_finished` with `weekly_returning`. Whether ten minutes is the right size is a guess, not a measurement.

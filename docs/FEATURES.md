@@ -14,13 +14,38 @@ Two outside AI services are called by the API only: Groq writes chat answers and
 
 **What works with the API switched off:** the course, glossary, places, review cards, Map Drop, the tasting guide, Tasting Night planning, the cellar, points and badges. **What needs it:** anything that shows real wines (Explore, wine pages, Ask, Guess the Grape, Grape Match, Higher or Lower, Name the grape, food pairing, saved progress).
 
+## The main thing: the daily flight
+
+The site is built around one habit. Each day has a flight of three small parts:
+
+| Part | What counts | Where it is marked |
+| --- | --- | --- |
+| Learn | Passing a lesson's quick check (2 of 3 right) | `components/learn/lesson-quiz.tsx` |
+| Recall | Answering 5 review cards | `components/study/review-session.tsx` |
+| Play | Finishing the daily puzzle or any game | `components/blind-guess.tsx` and each game page |
+
+Each of those calls `pourFlight("lesson" | "cards" | "play")` from `lib/flight.ts`. That file also decides what today's three parts are (`flightView`) and builds the week of streak dots (`weekOf`).
+
+What the learner sees:
+
+- **Home** (`app/page.tsx`): today's flight and the streak (`components/flight/flight-card.tsx`, `week-strip.tsx`), then the course as a path of glasses, one per lesson (`components/home/journey.tsx`), then the side features as tiles.
+- **After a lesson, a review or the puzzle**: how the day stands and a button for the next part (`components/flight/flight-status.tsx`).
+- **In the menu on every page**: the streak and the level (`components/level-chip.tsx`).
+
+Rules worth knowing before changing it:
+
+- A streak day is any day with a learning activity. A flight needs all three parts and is worth 15 extra points.
+- If no cards are due and none are new, the Recall part counts as done, so a flight is never impossible.
+- With the course finished, the Learn part asks for a lesson check to retake, a different one each day.
+- To change the daily goal, edit `FLIGHT_CARDS` in `lib/progress.ts` or the `parts` list in `flightView`.
+
 ## Where a person's progress lives
 
 Everything a person does is one object in their browser, under the key `pour-decisions:progress:v1`. `lib/progress.ts` defines it and is the only file that writes it; `lib/use-progress.ts` lets a page read it.
 
-It holds: finished lessons (`stamps`), review-card history (`cards`), daily puzzle results (`blind`), best game scores (`highScores`), days played, saved wines, tastings, and Tasting Nights.
+It holds: today's flight (`flight`) and the days a flight was finished (`flights`), finished lessons (`stamps`), review-card history (`cards`), daily puzzle results (`blind`), best game scores (`highScores`), days played, saved wines, tastings, and Tasting Nights.
 
-Points, levels and badges are never stored. `lib/rewards.ts` works them out from that object each time: 20 points a lesson, 2 a right card, 5 for playing the daily puzzle and 10 more for solving it, 10 for each day played, up to 40 per game. Drinking earns nothing.
+Points, levels and badges are never stored. `lib/rewards.ts` works them out from that object each time: 20 points a lesson, 15 a finished flight, 2 a right card, 5 for playing the daily puzzle and 10 more for solving it, 10 for each day played, up to 40 per game. Drinking earns nothing.
 
 Saving to the server is optional. `lib/profile.ts` sends the same object to `/api/profile/*`; `lib/merge-progress.ts` joins two copies when two devices disagree.
 
@@ -32,8 +57,8 @@ Each row can be removed on its own unless "Needs" says otherwise.
 
 | Feature | Page | Main files | Needs |
 | --- | --- | --- | --- |
-| Home | `/` | `app/page.tsx`, `components/home/next-step.tsx` (what to do next), `components/learn/tasting-mat.tsx` | |
-| The course as a path | `/learn` | `components/learn/learning-path.tsx`, order in `lib/study/path.ts` | Lessons |
+| Home: today's flight and the path | `/` | `app/page.tsx`, `components/flight/*`, `components/home/journey.tsx`, `lib/flight.ts` | Lessons, review cards |
+| All lessons as a list | `/learn` | `components/learn/learning-path.tsx`, order in `lib/study/path.ts` | Lessons |
 | Lessons (34) | `/learn/taste/…`, `/learn/grapes/…`, `/learn/regions/…` | Text in `content/learn/*.ts`; page `app/learn/[track]/[slug]/page.tsx`; steps `components/learn/lesson-steps.tsx`; quiz `components/learn/lesson-quiz.tsx` | |
 | How wine is made, with the simulator | `/learn/winemaking` | `content/learn/winemaking.ts`, `components/learn/making-steps.tsx`, `components/learn/wine-simulator.tsx` | Simulator: `/api/simulate` (Groq) |
 | Wine history | `/learn/history` | `content/learn/history.ts`, `components/learn/history-timeline.tsx` | |
@@ -86,7 +111,7 @@ The row of tabs above these pages is `components/explore-tools.tsx`.
 
 | Feature | Where |
 | --- | --- |
-| Menus | `components/nav.tsx` (top and phone bar), `components/site-footer.tsx` |
+| Menus | `components/nav.tsx` (top and phone bar: Today, Lessons, Play, Explore, My Cellar), `components/site-footer.tsx` |
 | About, terms, privacy, credits | `app/about`, `app/terms`, `app/privacy`, `app/credits`, shared layout `components/info-page.tsx` |
 | Site name and address | `lib/brand.ts`, `lib/site.ts` |
 | Colors and fonts | `tailwind.config.ts`, `app/layout.tsx`; button looks in `lib/button-styles.ts`; the glass drawing in `components/glass.tsx` |

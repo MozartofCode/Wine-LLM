@@ -24,7 +24,7 @@ export function ProgressTab({ progress }: { progress: Progress }) {
           <summary className="cursor-pointer font-medium text-ink">How points work</summary>
           <p className="mt-2 max-w-2xl leading-7">
             A lesson is worth {POINTS.lesson}, a right card {POINTS.rightCard}, a daily puzzle {POINTS.blindPlayed} plus {POINTS.blindSolved} if you
-            solve it, and each day you learn something {POINTS.activeDay}. Your best game scores count too, up to {POINTS.gameCap} each. Drinking
+            solve it, each day you learn something {POINTS.activeDay}, and a finished daily flight {POINTS.flight} more. Your best game scores count too, up to {POINTS.gameCap} each. Drinking
             never earns points.
           </p>
         </details>
@@ -55,7 +55,7 @@ export function ProgressTab({ progress }: { progress: Progress }) {
         </section>
         <section aria-labelledby="scores-title">
           <h2 id="scores-title" className="text-2xl text-ink">
-            Best scores
+            Your numbers
           </h2>
           <ul className="mt-3 divide-y divide-ink/10 border-y border-ink/10">
             {GAMES.map(([id, href, label]) => (
@@ -66,6 +66,16 @@ export function ProgressTab({ progress }: { progress: Progress }) {
                 <span className="tabular-nums text-ink/75">{progress.highScores[id] ?? "Not played"}</span>
               </li>
             ))}
+            <li className="flex justify-between gap-4 py-3">
+              <Link href="/" className="font-semibold text-ink hover:underline">
+                Daily flights finished
+              </Link>
+              <span className="tabular-nums text-ink/75">{progress.flights.length}</span>
+            </li>
+            <li className="flex justify-between gap-4 py-3">
+              <span className="font-semibold text-ink">Longest run of days</span>
+              <span className="tabular-nums text-ink/75">{progress.streak.best}</span>
+            </li>
             <li className="flex justify-between gap-4 py-3">
               <Link href="/play/blind" className="font-semibold text-ink hover:underline">
                 Daily puzzles solved

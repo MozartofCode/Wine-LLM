@@ -12,7 +12,7 @@ interface News {
 const SHOW_MS = 4500
 const snapshot = () => {
   const p = loadProgress()
-  return { points: pointsFor(p), badges: new Set(earnedBadges(p).map((b) => b.id)) }
+  return { points: pointsFor(p), badges: new Set(earnedBadges(p).map((b) => b.id)), flights: p.flights.length }
 }
 
 /** Says what was just earned, by comparing progress before and after each change. */
@@ -34,6 +34,7 @@ export function PointsToast() {
       const [was, is] = [levelFor(prev.points), levelFor(now.points)]
       const points = gained > 0 ? `${gained} points` : ""
       if (badge) setNews({ title: `New badge: ${badge.name}`, detail: [badge.how, points].filter(Boolean).join(". ") })
+      else if (now.flights > prev.flights) setNews({ title: "Today's flight is finished", detail: `${gained} points. A new one is poured tomorrow` })
       else if (is.number > was.number) setNews({ title: `Level ${is.number}: ${is.name}`, detail: `${now.points} points so far` })
       // Every card would be too chatty; a lesson, a game or a first activity of the day is worth a word.
       else if (gained >= 5) setNews({ title: `${gained} points`, detail: is.next ? `${is.next.pointsLeft} more to ${is.next.name}` : "Top level" })

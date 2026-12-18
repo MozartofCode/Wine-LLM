@@ -22,7 +22,7 @@ export default function Home() {
       <main className="container mx-auto max-w-6xl px-4 pb-6 pt-7 lg:pt-12">
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
           <div className="lg:sticky lg:top-24">
-            <h1 className="text-[2.1rem] leading-[1.1] text-ink sm:text-5xl">Learn wine, a few minutes a day</h1>
+            <h1 className="text-[2.1rem] leading-[1.1] text-ink sm:text-[2.6rem]">Learn wine, a few minutes a day</h1>
             <p className="mb-6 mt-3 text-lg leading-8 text-ink/75">One short lesson, five cards and a quick game. Free.</p>
             <FlightCard />
           </div>

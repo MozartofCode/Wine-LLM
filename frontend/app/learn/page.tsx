@@ -14,8 +14,8 @@ export default function LearnPage() {
     <>
       <Nav />
       <main className="container mx-auto max-w-5xl px-4 py-10 sm:py-14">
-        <h1 className="text-4xl text-ink sm:text-5xl">Learn</h1>
-        <p className="mt-3 max-w-2xl text-lg leading-8 text-ink/75">One path, a few minutes at a time. Skip ahead whenever you like.</p>
+        <h1 className="text-4xl text-ink sm:text-5xl">Lessons</h1>
+        <p className="mt-3 max-w-2xl text-lg leading-8 text-ink/75">Every lesson in order. Skip ahead whenever you like.</p>
         <ul className="mb-10 mt-5 flex gap-2 overflow-x-auto pb-1" aria-label="Look something up">
           {[...TRACKS.map((t) => [trackHref(t.id), t.title]), ["/learn/places", "Places"], ["/learn/glossary", `${GLOSSARY.length} wine words`]].map(([href, name]) => (
             <li key={href} className="shrink-0">

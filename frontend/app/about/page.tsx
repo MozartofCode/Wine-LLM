@@ -17,7 +17,8 @@ export default function AboutPage() {
       intro={
         <p>
           {BRAND} is a free website for learning about wine: where it comes from, how it is made, why it tastes the way it does, and how to describe
-          it. It exists to teach and inform, and for nothing else.
+          it. The heart of it is a daily flight: one short lesson, five review cards and a quick game. It exists to teach and inform, and for
+          nothing else.
         </p>
       }
     >

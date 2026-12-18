@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   // Each page's own address without its filters, so one page is never listed twice.
   alternates: { canonical: './' },
-  title: { default: `${BRAND}: learn wine for free`, template: `%s | ${BRAND}` },
-  description: 'A free, educational website about wine: short lessons, daily games, a tasting guide and a journal of your own. Nothing is sold, and no email or password is needed.',
+  title: { default: `${BRAND}: learn wine a few minutes a day`, template: `%s | ${BRAND}` },
+  description: 'Learn wine a few minutes a day: one short lesson, five review cards and a quick game. Free and educational, with a tasting guide and a journal of your own. Nothing is sold, and no email or password is needed.',
 }
 
 export default function RootLayout({
