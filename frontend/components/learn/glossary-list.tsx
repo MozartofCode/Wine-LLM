@@ -1,52 +1,74 @@
 "use client"
 
 import Link from "next/link"
-import { useMemo, useState } from "react"
-import { Search } from "lucide-react"
+import { useEffect, useMemo, useState } from "react"
+import { ChevronDown, Search } from "lucide-react"
 import { GLOSSARY } from "@/lib/daily"
+import { termAnchor } from "@/lib/learn/anchor"
 
 const sorted = [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term))
 
-/** `pages` has a link for each term the course says enough about to fill a page. */
+/** Words to scan, each opening to its meaning. `pages` has a link for each term with a page of its own. */
 export function GlossaryList({ pages }: { pages: Record<string, string> }) {
   const [q, setQ] = useState("")
-  const results = useMemo(() => {
-    const needle = q.trim().toLowerCase()
-    if (!needle) return sorted
-    return sorted.filter((t) => t.term.toLowerCase().includes(needle) || t.def.toLowerCase().includes(needle))
-  }, [q])
+  const [open, setOpen] = useState<string | null>(null)
+  const needle = q.trim().toLowerCase()
+  const results = useMemo(
+    () => (needle ? sorted.filter((t) => t.term.toLowerCase().includes(needle) || t.def.toLowerCase().includes(needle)) : sorted),
+    [needle],
+  )
+
+  // A link from a lesson or a card names its word after the #.
+  useEffect(() => {
+    const asked = decodeURIComponent(window.location.hash.slice(1))
+    const term = sorted.find((t) => termAnchor(t.term) === asked)
+    if (!term) return
+    setOpen(term.term)
+    document.getElementById(asked)?.scrollIntoView()
+  }, [])
 
   return (
     <div>
       <label className="relative block">
         <span className="sr-only">Search the glossary</span>
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-rose-400" />
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50" />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search: tannin, brut, terroir…"
-          className="w-full rounded-full border border-rose-200 bg-white py-3 pl-11 pr-4 text-base outline-none focus:border-rose-400"
+          placeholder="Search: tannin, brut, terroir"
+          className="w-full rounded-full border border-ink/20 bg-white py-3 pl-11 pr-4 text-base outline-none focus:border-ink/50"
         />
       </label>
-      <p className="mt-3 text-sm text-rose-700">{results.length} terms</p>
-      <dl className="mt-3 flex flex-col gap-3">
-        {results.map((t) => (
-          <div key={t.term} id={t.term.toLowerCase().replace(/\s+/g, "-")} className="scroll-mt-24 rounded-2xl border border-rose-100 bg-white p-4 shadow-sm">
-            <dt className="flex flex-wrap items-baseline gap-2">
-              <span className="text-lg font-bold text-ink">{t.term}</span>
-              <span className="text-sm text-rose-500">/{t.say}/</span>
-            </dt>
-            <dd className="mt-1 text-sm leading-relaxed text-gray-700">{t.def}</dd>
-            <dd className="mt-1 text-sm italic text-ink/70">“{t.example}”</dd>
-            {pages[t.term] && (
-              <dd className="mt-2 text-sm">
-                <Link href={pages[t.term]} className="font-medium text-rose-700 underline decoration-rose-300 underline-offset-4 hover:text-rose-900">
-                  More about {t.term}
-                </Link>
+      <p className="mt-3 text-sm text-ink/65" aria-live="polite">
+        {results.length} {results.length === 1 ? "word" : "words"}
+      </p>
+      <dl className="mt-3 grid items-start gap-2.5 sm:grid-cols-2">
+        {results.map((t) => {
+          // A search for a few words shows their meanings straight away.
+          const shown = open === t.term || (needle !== "" && results.length <= 4)
+          return (
+            <div key={t.term} id={termAnchor(t.term)} className="scroll-mt-24 rounded-2xl border border-ink/10 bg-white">
+              <dt>
+                <button type="button" aria-expanded={shown} onClick={() => setOpen(shown ? null : t.term)} className="flex w-full items-center gap-2 px-4 py-3 text-left">
+                  <span className="min-w-0 flex-1">
+                    <span className="font-semibold text-ink">{t.term}</span>
+                    <span className="ml-2 text-sm text-ink/60">{t.say}</span>
+                  </span>
+                  <ChevronDown className={`h-4 w-4 shrink-0 text-ink/50 transition-transform ${shown ? "rotate-180" : ""}`} aria-hidden />
+                </button>
+              </dt>
+              <dd hidden={!shown} className="px-4 pb-4">
+                <p className="leading-7 text-ink/80">{t.def}</p>
+                <p className="mt-1 text-sm italic text-ink/65">“{t.example}”</p>
+                {pages[t.term] && (
+                  <Link href={pages[t.term]} className="mt-2 inline-block text-sm font-medium text-rose-700 underline underline-offset-4 hover:text-rose-900">
+                    More about {t.term}
+                  </Link>
+                )}
               </dd>
-            )}
-          </div>
-        ))}
+            </div>
+          )
+        })}
       </dl>
     </div>
   )

@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/json-ld"
 import { Nav } from "@/components/nav"
 import { FlavorRadar } from "@/components/learn/flavor-radar"
 import { LessonActions } from "@/components/learn/lesson-actions"
+import { LessonSteps } from "@/components/learn/lesson-steps"
 import { LessonQuiz } from "@/components/learn/lesson-quiz"
 import { Breadcrumb, LinkRows, Passages } from "@/components/learn/reference"
 import { RegionMap } from "@/components/learn/region-map"
@@ -70,76 +71,28 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
         ]}
       />
       <Nav />
-      <main className="container mx-auto max-w-3xl px-4 py-10">
+      <main className="container mx-auto max-w-3xl px-4 py-8 sm:py-10">
         <Breadcrumb items={[["The course", "/learn"], [t.title, `/learn/${t.id}`]]} />
 
         <header className="mt-3">
           {lesson.track === "grapes" && <Glass color={grapeColor(lesson.slug)} className="h-14 w-14" />}
-          <h1 className="mt-2 text-4xl text-ink">{lesson.title}</h1>
-          <p className="mt-2 text-lg text-rose-800/90">{lesson.summary}</p>
-          <p className="mt-3 flex items-center gap-3 text-sm text-rose-600">
+          <h1 className="mt-2 text-3xl text-ink sm:text-4xl">{lesson.title}</h1>
+          <p className="mt-2 text-lg text-ink/75">{lesson.summary}</p>
+          <p className="mt-3 flex items-center gap-4 text-sm text-ink/65">
             <span className="inline-flex items-center gap-1">
               <Clock className="h-4 w-4" /> {lesson.minutes} min
             </span>
-            <span>·</span>
-            <span>{lesson.level}</span>
-            <span>·</span>
             <span>
               Lesson {index + 1} of {siblings.length}
             </span>
           </p>
         </header>
 
-        {(lesson.profile || lesson.mapCountries) && (
-          <div className={`mt-8 grid gap-4 ${lesson.profile && lesson.mapCountries ? "sm:grid-cols-2" : ""}`}>
-            {lesson.profile && <FlavorRadar profile={lesson.profile} name={lesson.title} />}
-            {lesson.mapCountries && <RegionMap countries={lesson.mapCountries} />}
-          </div>
-        )}
-
-        <article className="mt-10 flex max-w-prose flex-col gap-10">
-          {lesson.sections.map((s, i) => (
-            <section key={i}>
-              {s.heading && <h2 className="text-xl font-bold text-ink">{s.heading}</h2>}
-              {s.body.map((p, j) => (
-                <p key={j} className="mt-3 text-[17px] leading-8 text-gray-700">
-                  {p}
-                </p>
-              ))}
-              {s.points && (
-                <dl className="mt-4 divide-y divide-rose-100 overflow-hidden rounded-2xl border border-rose-100 bg-white">
-                  {s.points.map((pt) => (
-                    <div key={pt.label} className="grid gap-0.5 px-4 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4">
-                      <dt className="text-sm font-semibold text-rose-900">{pt.label}</dt>
-                      <dd className="text-sm leading-6 text-gray-700">{pt.text}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              {s.tip && (
-                <p className="mt-4 flex gap-2.5 rounded-2xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
-                  <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                  {s.tip}
-                </p>
-              )}
-            </section>
-          ))}
-        </article>
-
-        <div className="mt-10 space-y-10 empty:hidden">
-          <Passages title={`${shortName(lesson.title)} in other lessons`} passages={elsewhere(lesson)} />
-          <LinkRows
-            rows={[
-              { label: "Grapes here", links: related.grapes.map((g) => ({ name: shortName(g.name), href: `/learn/grapes/${g.slug}` })) },
-              { label: "Places", links: related.places.map((p) => ({ name: p.name, href: `/learn/places/${p.slug}` })) },
-              { label: "Wine words", links: related.terms.map((w) => ({ name: w.term, href: `/learn/glossary/${w.slug}` })) },
-            ]}
-          />
-        </div>
-
-        <div className="mt-10">
-          <LessonQuiz questions={lesson.quiz} stampId={lessonStamp(lesson.track, lesson.slug)} />
-        </div>
+        <div className="mt-8">
+          <LessonSteps
+            labels={[...lesson.sections.map((s, i) => s.heading ?? (i === 0 ? "Start" : `Part ${i + 1}`)), "Quick check"]}
+            after={
+              <>
 
         {lesson.tasteIt && (
           <div className="mt-10">
@@ -155,16 +108,69 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
           />
         </div>
 
-        <div className="mt-10 flex justify-between gap-3 border-t border-rose-100 pt-6">
-          <Link href={`/learn/${t.id}`} className="text-sm font-medium text-rose-700 hover:text-rose-900">
-            ← All {t.title} lessons
+        {next && (
+          <Link href={`/learn/${t.id}/${next.slug}`} className="mt-10 block rounded-3xl bg-bottle-800 p-5 text-white hover:bg-bottle-900 sm:p-6">
+            <span className="block text-sm text-bottle-100">Next lesson</span>
+            <span className="font-display text-xl">{next.title}</span>
           </Link>
-          {next && (
-            <Link href={`/learn/${t.id}/${next.slug}`} className="text-right text-sm font-semibold text-rose-800 hover:text-ink">
-              Next: {next.title} →
-            </Link>
-          )}
+        )}
+              </>
+            }
+          >
+            {lesson.sections.map((s, i) => (
+              <section key={i} className="max-w-prose">
+                {s.heading && <h2 className="text-2xl text-ink">{s.heading}</h2>}
+                {s.body.map((p, j) => (
+                  <p key={j} className="mt-3 text-[17px] leading-8 text-ink/80">
+                    {p}
+                  </p>
+                ))}
+                {s.points && (
+                  <dl className="mt-4 divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-white">
+                    {s.points.map((pt) => (
+                      <div key={pt.label} className="grid gap-0.5 px-4 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4">
+                        <dt className="text-sm font-semibold text-rose-900">{pt.label}</dt>
+                        <dd className="leading-6 text-ink/80">{pt.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {s.tip && (
+                  <p className="mt-4 flex gap-2.5 rounded-2xl bg-amber-50 px-4 py-3 leading-6 text-amber-950">
+                    <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                    {s.tip}
+                  </p>
+                )}
+                {i === 0 && (lesson.profile || lesson.mapCountries) && (
+                  <div className={`mt-6 grid gap-4 ${lesson.profile && lesson.mapCountries ? "sm:grid-cols-2" : ""}`}>
+                    {lesson.profile && <FlavorRadar profile={lesson.profile} name={lesson.title} />}
+                    {lesson.mapCountries && <RegionMap countries={lesson.mapCountries} />}
+                  </div>
+                )}
+              </section>
+            ))}
+            <LessonQuiz questions={lesson.quiz} stampId={lessonStamp(lesson.track, lesson.slug)} />
+          </LessonSteps>
         </div>
+        <details className="group mt-10 border-t border-ink/10 pt-5">
+          <summary className="cursor-pointer font-semibold text-ink">Related lessons and words</summary>
+          <div className="mt-5 space-y-8">
+            <LinkRows
+              rows={[
+                { label: "Grapes here", links: related.grapes.map((g) => ({ name: shortName(g.name), href: `/learn/grapes/${g.slug}` })) },
+                { label: "Places", links: related.places.map((p) => ({ name: p.name, href: `/learn/places/${p.slug}` })) },
+                { label: "Wine words", links: related.terms.map((w) => ({ name: w.term, href: `/learn/glossary/${w.slug}` })) },
+              ]}
+            />
+            <Passages title={`${shortName(lesson.title)} in other lessons`} passages={elsewhere(lesson)} />
+          </div>
+        </details>
+
+        <p className="mt-6">
+          <Link href={`/learn/${t.id}`} className="font-medium text-rose-700 underline underline-offset-4 hover:text-rose-900">
+            All {t.title} lessons
+          </Link>
+        </p>
       </main>
     </div>
   )

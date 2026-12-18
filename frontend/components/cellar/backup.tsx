@@ -40,13 +40,11 @@ export function Backup() {
   }
 
   return (
-    <section className="mt-14 border-t border-ink/10 pt-8" aria-labelledby="backup-title">
-      <h2 id="backup-title" className="text-2xl text-ink">
-        Keep your own copy
-      </h2>
-      <p className="mt-2 max-w-2xl leading-7 text-ink/70">
-        Clearing the browser&apos;s data erases what is kept here. Download a backup now and then, or copy a private link that holds everything.
-        Anyone with the link can see your cellar.
+    <details className="mt-8 border-t border-ink/10 pt-5">
+      <summary className="cursor-pointer font-semibold text-ink">Backup and transfer</summary>
+      <p className="mt-3 max-w-2xl leading-7 text-ink/70">
+        Clearing the browser&apos;s data erases what is kept here. Keep a backup file, or copy a private link that holds everything. Anyone with
+        the link can see your cellar.
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" onClick={download} className={secondary}>
@@ -72,6 +70,6 @@ export function Backup() {
       <p role="status" className="mt-3 min-h-6 text-ink/75">
         {message}
       </p>
-    </section>
+    </details>
   )
 }

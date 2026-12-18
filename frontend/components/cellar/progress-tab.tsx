@@ -17,7 +17,7 @@ const GAMES: [id: string, href: string, label: string][] = [
 export function ProgressTab({ progress }: { progress: Progress }) {
   const blind = Object.values(progress.blind).filter((b) => b.done)
   return (
-    <div className="space-y-12">
+    <div className="space-y-10">
       <div>
         <LevelCard />
         <details className="mt-3 text-ink/75">

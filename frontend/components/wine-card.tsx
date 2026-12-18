@@ -7,24 +7,26 @@ import { shortWineTitle } from "@/lib/wine-format"
 
 /** The whole card opens the wine; the bookmark sits above that link. */
 export function WineCard({ wine }: { wine: Wine }) {
-  const region = [wine.region_1, wine.province, wine.country].filter(Boolean).join(", ")
+  const place = [wine.province, wine.country].filter(Boolean).join(", ")
 
   return (
-    <article className="group relative flex h-full flex-col rounded-2xl border border-ink/10 bg-white p-5 transition-colors hover:border-ink/40">
-      <div className="flex items-center gap-3">
-        <Glass color={STYLE_COLORS[getWineCategory(wine.variety)]} />
-        {wine.price != null && <span className="text-lg font-semibold text-ink">${wine.price.toFixed(0)}</span>}
-        <span className="relative z-10 ml-auto">
+    <article className="group relative flex h-full gap-3.5 rounded-2xl border border-ink/10 bg-white p-4 transition-colors hover:border-ink/40">
+      <Glass color={STYLE_COLORS[getWineCategory(wine.variety)]} className="mt-0.5 h-10 w-10 shrink-0" />
+      <div className="min-w-0 flex-1">
+        <h3 title={wine.title} className="line-clamp-2 font-semibold leading-snug text-ink">
+          <Link href={`/wine/${wine.id}`} className="after:absolute after:inset-0 after:rounded-2xl group-hover:underline">
+            {shortWineTitle(wine.title)}
+          </Link>
+        </h3>
+        <p className="mt-1 line-clamp-1 text-sm text-ink/65">{[wine.variety || "Wine", place].filter(Boolean).join(", ")}</p>
+        <p className="mt-1.5 line-clamp-1 text-sm text-ink/75">{wine.description}</p>
+      </div>
+      <div className="flex shrink-0 flex-col items-end justify-between gap-2">
+        <span className="relative z-10">
           <SaveButton wine={wine} />
         </span>
+        {wine.price != null && <span className="font-semibold text-ink">${wine.price.toFixed(0)}</span>}
       </div>
-      <h3 title={wine.title} className="mt-3 line-clamp-2 font-semibold leading-snug text-ink">
-        <Link href={`/wine/${wine.id}`} className="after:absolute after:inset-0 after:rounded-2xl group-hover:underline">
-          {shortWineTitle(wine.title)}
-        </Link>
-      </h3>
-      <p className="mt-1 line-clamp-1 text-sm text-ink/65">{[wine.variety || "Wine", region].filter(Boolean).join(", ")}</p>
-      <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/75">{wine.description}</p>
     </article>
   )
 }

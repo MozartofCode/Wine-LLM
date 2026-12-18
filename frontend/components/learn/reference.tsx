@@ -27,7 +27,7 @@ export function Passages({ title, passages }: { title: string; passages: Passage
     <section className="max-w-prose">
       <h2 className="text-2xl text-ink">{title}</h2>
       <ul className="mt-2 divide-y divide-ink/10">
-        {passages.map((p) => (
+        {passages.slice(0, 3).map((p) => (
           <li key={p.text} className="py-5">
             <p className="text-[17px] leading-8 text-gray-700">{p.text}</p>
             <p className="mt-1.5 text-sm text-ink/70">
@@ -42,6 +42,19 @@ export function Passages({ title, passages }: { title: string; passages: Passage
           </li>
         ))}
       </ul>
+      {passages.length > 3 && (
+        <details className="border-t border-ink/10 pt-4">
+          <summary className="cursor-pointer font-medium text-rose-700">Show {passages.length - 3} more</summary>
+          <ul className="divide-y divide-ink/10">
+            {passages.slice(3).map((p) => (
+              <li key={p.text} className="py-5">
+                <p className="text-[17px] leading-8 text-gray-700">{p.text}</p>
+                <p className="mt-1.5 text-sm text-ink/70">{p.href ? <Link href={p.href} className={textLink}>{p.source}</Link> : p.source}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </section>
   )
 }

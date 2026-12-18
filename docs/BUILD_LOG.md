@@ -229,3 +229,37 @@ Done last, because it was planned for after OpenAI credits. It was run on the wo
 **Closed on 16 December 2026.** Another app shares the Supabase project and its public key, which could still read the full reviews. The public key now gets nothing from the wine app, and the API uses the secret key. Trade-off: that key opens the whole project, so it must never leave the server.
 
 Six first-time name searches hit the database's 8-second limit in the minutes after this change. The same words then worked, as did more than 90 other new searches, 60 of them made ten at a time. The cause was not found. If searches fail after launch, look for code `57014` in the API's log.
+
+# Phase 14: less text, shorter pages
+
+**Why.** Bertan's note on 17 December 2026: too much text on every page.
+
+**Changed.**
+- Home: one sentence, what to do next, the ask box, two cards and the course as tiles.
+- Lessons: one step at a time with Back and Next, the quiz as the last step. "Show the whole lesson" puts it back on one page. What to do next appears after the last step.
+- Learn: only the stage you are on is open.
+- Play: games are tiles. The weak-spots box shows only when there is one.
+- Explore: on phones the filters sit behind one button. Wine cards are smaller.
+- My Cellar: six badges first, nearest to earned; backup is folded away.
+- Glossary: words open on tap, on search, and when a lesson links to one.
+- Footer: link lists are hidden on phones.
+
+**Measured on a 390 px phone, in words on the page and screens of scrolling, before then after.**
+
+| Page | Words | Screens |
+| --- | --- | --- |
+| Home | 286 to 183 | 5.4 to 3.6 |
+| Learn | 268 to 99 | 5.4 to 1.9 |
+| Lesson: how to taste | 354 to 144 | 4.6 to 2.2 |
+| Lesson: Merlot | 354 to 210 | 5.3 to 3.3 |
+| Play | 268 to 176 | 4.7 to 3.3 |
+| Explore | 705 to 654 | 8.4 to 5.1 |
+| My Cellar, progress | 377 to 194 | 6.2 to 3.4 |
+| Glossary | 979 to 83 | 9.2 to 3.9 |
+| Places | 366 to 358 | 6.7 to 5.8 |
+
+**Checked.** 71 website tests, types and lint pass. All 38 pages at 375 and 1280 px: no sideways scroll, no missing labels, no console errors. The new buttons were clicked by script: stages, filters, badges, glossary words, lesson steps, and the saved-profile flow in two browsers.
+
+**Not checked.** Whether people finish more lessons or come back more. TODO: compare `lesson_completed` before and after, once there are visitors.
+
+**Added.** [FEATURES.md](FEATURES.md): every feature, its files, and how to add or remove one.

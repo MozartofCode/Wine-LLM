@@ -20,12 +20,11 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-16 bg-bottle-900 pb-20 text-bottle-100 md:pb-0 print:hidden">
-      <div className="container mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+      <div className="container mx-auto grid max-w-6xl gap-8 px-4 py-9 sm:grid-cols-2 sm:py-12 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
           <p className="font-display text-lg text-white">{BRAND}</p>
           <p className="mt-2 text-sm leading-6">
-            A free website for learning about wine. Nothing is sold here, and no money changes hands. Tasting is only for
-            people of legal drinking age. Never drink and drive.
+            Free wine lessons. Nothing is sold here. Tasting is only for people of legal drinking age. Never drink and drive.
           </p>
           <Link href="/cellar#saved-profile" className="mt-3 inline-block text-sm text-white underline underline-offset-4">
             Open my saved progress
@@ -37,7 +36,7 @@ export function SiteFooter() {
           )}
         </div>
         {LINKS.map((group) => (
-          <nav key={group.title} aria-label={group.title}>
+          <nav key={group.title} aria-label={group.title} className="hidden sm:block">
             <p className="text-sm font-semibold text-white">{group.title}</p>
             <ul className="mt-2 space-y-1.5 text-sm">
               {group.items.map(([href, label]) => (

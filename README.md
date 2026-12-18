@@ -13,7 +13,7 @@ It is educational and informational only. Nothing is sold, no money changes hand
 - **Beginners**, such as college students, who want to understand wine without feeling silly.
 - **Enthusiasts** who want to taste with more attention, keep notes, and remember what they learn.
 
-One loop holds it together: learn something, play with it, taste it, save it. The reasoning is in the [product plan](docs/PRODUCT_PLAN.md).
+One loop holds it together: learn something, play with it, taste it, save it. The reasoning is in the [product plan](docs/PRODUCT_PLAN.md). Every feature and the files behind it are listed in the [feature map](docs/FEATURES.md).
 
 ## See it work
 

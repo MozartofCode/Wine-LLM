@@ -59,8 +59,7 @@ export function SaveForm({ startWithCode = false }: { startWithCode?: boolean })
           "Anything already saved in this browser is added to it."
         ) : (
           <>
-            No email and no password: you get a code that opens your progress anywhere. Don&apos;t use your real name. Saving is for people aged 13
-            or older.{" "}
+            No email, no password: you get a code. Don&apos;t use your real name. For ages 13 and up.{" "}
             <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
               What we store
             </Link>

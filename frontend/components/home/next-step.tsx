@@ -35,32 +35,37 @@ export function NextSteps() {
       : { href: "/taste", title: "Taste with the guide", about: "When you have a glass in hand" }
 
   return (
-    <section aria-labelledby="next-title" className="border-y border-ink/10 bg-white">
-      <div className="container mx-auto max-w-6xl px-4 py-10">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 id="next-title" className="text-2xl text-ink">
-            {points > 0 ? "Pick up where you left off" : "Three ways in"}
-          </h2>
-          {points > 0 && level.next && (
-            <p className="text-ink/70">
-              {level.name}, {level.next.pointsLeft} points to {level.next.name.toLowerCase()}
-            </p>
-          )}
-        </div>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-3 sm:gap-5">
-          {[learn, play, taste].map((s, i) => (
-            <li key={s.href}>
-              <Link
-                href={s.href}
-                className={`group flex h-full min-h-28 flex-col justify-between rounded-3xl p-5 ${["bg-bottle-100 text-bottle-900", "bg-rose-100 text-rose-900", "bg-amber-100 text-amber-900"][i]}`}
-              >
-                <span className="font-display text-xl leading-snug underline-offset-4 group-hover:underline">{s.title}</span>
-                <span className="mt-3">{s.about}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+    <section aria-labelledby="next-title">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 id="next-title" className="font-sans text-base font-semibold text-ink">
+          {points > 0 ? "Pick up where you left off" : "Start here"}
+        </h2>
+        {points > 0 && level.next && (
+          <p className="text-sm text-ink/70">
+            {level.next.pointsLeft} points to {level.next.name.toLowerCase()}
+          </p>
+        )}
       </div>
+      <ul className="mt-3 grid gap-2.5">
+        {[learn, play, taste].map((s, i) => (
+          <li key={s.href}>
+            <Link
+              href={s.href}
+              className={`group flex items-center gap-4 rounded-2xl px-5 py-4 ${
+                i === 0 ? "bg-rose-700 text-white hover:bg-rose-800" : "border border-ink/10 bg-white text-ink hover:border-ink/40"
+              }`}
+            >
+              <span className="min-w-0 flex-1">
+                <span className={`block text-sm ${i === 0 ? "text-rose-100" : "text-ink/65"}`}>{s.about}</span>
+                <span className="font-display text-lg leading-snug">{s.title}</span>
+              </span>
+              <span className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold ${i === 0 ? "bg-white text-rose-800" : "bg-paper text-ink"}`}>
+                {["Learn", "Play", "Taste"][i]}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

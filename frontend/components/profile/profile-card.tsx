@@ -28,7 +28,7 @@ export function ProfileCard() {
   }
 
   return (
-    <section ref={section} id="saved-profile" className="mt-14 scroll-mt-24 border-t border-ink/10 pt-8" aria-labelledby="profile-title">
+    <section ref={section} id="saved-profile" className="mt-12 scroll-mt-24 border-t border-ink/10 pt-8" aria-labelledby="profile-title">
       <h2 id="profile-title" className="text-2xl text-ink">
         {profile ? `Saved as ${profile.nickname}` : "Use it on any device"}
       </h2>
@@ -82,9 +82,7 @@ export function ProfileCard() {
         </>
       ) : (
         <>
-          <p className="mb-4 mt-2 max-w-2xl leading-7 text-ink/70">
-            Your lessons, games and cellar are kept in this browser. Save them to carry on from another device too.
-          </p>
+          <p className="mb-4 mt-2 max-w-2xl leading-7 text-ink/70">Your progress is kept in this browser. Save it to carry on anywhere.</p>
           <SaveForm />
         </>
       )}

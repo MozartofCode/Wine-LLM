@@ -22,31 +22,31 @@ export default function PlacesPage() {
     <div className="min-h-screen">
       <JsonLd graph={[breadcrumbs([["The course", "/learn"], ["Places", "/learn/places"]])]} />
       <Nav />
-      <main className="container mx-auto max-w-3xl px-4 py-10">
+      <main className="container mx-auto max-w-4xl px-4 py-8 sm:py-10">
         <Breadcrumb items={[["The course", "/learn"], ["Regions", "/learn/regions"]]} />
         <h1 className="mt-3 text-4xl text-ink">Places to know</h1>
         <p className="mt-2 max-w-prose text-ink/70">
-          {regions.length} wine regions in {countries.length} countries, and what each one is known for. You can also{" "}
+          {regions.length} regions in {countries.length} countries. You can also{" "}
           <Link href="/play/map-drop" className="font-medium text-rose-700 underline underline-offset-4 hover:text-rose-900">
             find them on a map
           </Link>
           .
         </p>
-        <div className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
+        <div className="mt-7 grid gap-4 sm:grid-cols-2">
           {countries.map((country) => {
             const lesson = COUNTRY_TO_REGION_SLUG[country]
             return (
-              <section key={country} className="gap-6 py-6 sm:grid sm:grid-cols-[10rem_1fr]">
+              <section key={country} className="rounded-2xl border border-ink/10 bg-white p-5">
                 <h2 className="text-xl text-ink">
                   {lesson ? (
-                    <Link href={`/learn/regions/${lesson}`} className="hover:text-rose-700">
+                    <Link href={`/learn/regions/${lesson}`} className="hover:text-rose-700 hover:underline">
                       {country}
                     </Link>
                   ) : (
                     country
                   )}
                 </h2>
-                <ul className="mt-3 space-y-4 sm:mt-0">
+                <ul className="mt-3 space-y-3">
                   {regions
                     .filter((r) => r.country === country)
                     .map((r) => {
@@ -60,7 +60,7 @@ export default function PlacesPage() {
                           ) : (
                             <span className="font-semibold text-ink">{r.region}</span>
                           )}
-                          <p className="mt-1 leading-7 text-gray-700">{r.fact}</p>
+                          <p className="mt-0.5 text-sm leading-6 text-ink/70">{r.fact}</p>
                         </li>
                       )
                     })}

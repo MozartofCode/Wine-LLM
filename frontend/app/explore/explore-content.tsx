@@ -25,7 +25,7 @@ import type { Wine } from "@/lib/types"
 import { API_URL } from "@/lib/api"
 import { track } from "@/lib/analytics"
 import { MAX_PAGE, SORTS, filterAdded, readFilters, writeFilters, type ExploreFilters, type Sort } from "@/lib/explore-params"
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react"
 
 const PAGE_SIZE = 24
 
@@ -114,6 +114,7 @@ export function ExploreContent() {
   const [result, setResult] = useState<{ wines: Wine[]; total: number } | null>(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const [showFilters, setShowFilters] = useState(false)
 
   const update = useCallback((change: Partial<ExploreFilters>) => {
     // Read the live address: two quick changes must not undo each other.
@@ -175,10 +176,10 @@ export function ExploreContent() {
       <Nav />
       <ExploreTools />
 
-      <main className="container mx-auto max-w-6xl px-4 py-10">
-        <h1 className="text-4xl text-ink">Explore wines</h1>
+      <main className="container mx-auto max-w-6xl px-4 py-7 sm:py-10">
+        <h1 className="text-3xl text-ink sm:text-4xl">Explore wines</h1>
 
-        <div className="mt-7 rounded-3xl border border-ink/10 bg-white p-4 sm:p-5">
+        <div className="mt-5 rounded-3xl border border-ink/10 bg-white p-4 sm:p-5">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/50" aria-hidden />
             <Input
@@ -191,7 +192,16 @@ export function ExploreContent() {
               className="h-12 pl-11 text-base"
             />
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-5">
+          <button
+            type="button"
+            aria-expanded={showFilters}
+            onClick={() => setShowFilters(!showFilters)}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-ink/20 py-2.5 font-semibold text-ink sm:hidden"
+          >
+            <SlidersHorizontal className="h-4 w-4" aria-hidden />
+            {showFilters ? "Hide filters" : "Filters and sorting"}
+          </button>
+          <div className={`mt-4 grid-cols-2 gap-4 sm:grid sm:grid-cols-5 ${showFilters ? "grid" : "hidden"}`}>
             <div>
               <Label>Grape or blend</Label>
               <MultiSelectPopover label="Varieties" options={options.varieties} selected={varieties} onChange={(v) => update({ varieties: v })} searchable />
@@ -284,7 +294,7 @@ export function ExploreContent() {
             </p>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {result.wines.map((wine) => (
               <WineCard key={wine.id} wine={wine} />
             ))}
