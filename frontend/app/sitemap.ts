@@ -11,6 +11,7 @@ const ROUTES = [
   "/privacy",
   "/credits",
   "/today",
+  "/journey",
   "/play",
   "/taste",
   "/night",

@@ -41,12 +41,12 @@ export function FlightStatus({ here }: { here?: "lesson" | "cards" | "play" }) {
             Next: {next.id === "lesson" ? next.title : next.title.toLowerCase()}
           </Link>
         ) : (
-          <Link href="/" className={primary}>
+          <Link href="/journey" className={primary}>
             Back to your journey
           </Link>
         )}
         {next && (
-          <Link href="/" className={`${secondary} !border-white/30 !bg-transparent !text-white hover:!border-white`}>
+          <Link href="/journey" className={`${secondary} !border-white/30 !bg-transparent !text-white hover:!border-white`}>
             Done for now
           </Link>
         )}

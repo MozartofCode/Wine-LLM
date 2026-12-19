@@ -16,7 +16,7 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-  { href: "/", label: "Learn", icon: GraduationCap, also: ["/learn", "/play", "/practice", "/today", "/night"] },
+  { href: "/", label: "Learn", icon: GraduationCap, also: ["/journey", "/learn", "/play", "/practice", "/today", "/night"] },
   { href: "/explore", label: "Explore", icon: Compass, also: ["/chat", "/wine", "/compare", "/map", "/pair", "/quiz", "/near"] },
   { href: "/cellar", label: "My Cellar", icon: Wine, also: ["/taste"] },
 ]

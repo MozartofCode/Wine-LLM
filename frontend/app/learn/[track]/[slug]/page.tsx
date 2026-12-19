@@ -67,12 +67,12 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
             isAccessibleForFree: true,
             provider: { "@type": "Organization", name: BRAND, url: absolute("/") },
           },
-          breadcrumbs([["The course", "/"], [t.title, `/learn/${t.id}`], [lesson.title, lessonHref(lesson)]]),
+          breadcrumbs([["The course", "/journey"], [t.title, `/learn/${t.id}`], [lesson.title, lessonHref(lesson)]]),
         ]}
       />
       <Nav />
       <main className="container mx-auto max-w-3xl px-4 py-8 sm:py-10">
-        <Breadcrumb items={[["The course", "/"], [t.title, `/learn/${t.id}`]]} />
+        <Breadcrumb items={[["The course", "/journey"], [t.title, `/learn/${t.id}`]]} />
 
         <header className="mt-3">
           {lesson.track === "grapes" && <Glass color={grapeColor(lesson.slug)} className="h-14 w-14" />}

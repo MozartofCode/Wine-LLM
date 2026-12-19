@@ -43,12 +43,12 @@ export default async function Place({ params }: Props) {
             isAccessibleForFree: true,
             about: { "@type": "Place", name: p.name, containedInPlace: { "@type": "Country", name: p.country } },
           },
-          breadcrumbs([["The course", "/"], ["Places", "/learn/places"], [p.name, path]]),
+          breadcrumbs([["The course", "/journey"], ["Places", "/learn/places"], [p.name, path]]),
         ]}
       />
       <Nav />
       <main className="container mx-auto max-w-3xl px-4 py-10">
-        <Breadcrumb items={[["The course", "/"], ["Places", "/learn/places"]]} />
+        <Breadcrumb items={[["The course", "/journey"], ["Places", "/learn/places"]]} />
         <h1 className="mt-3 text-4xl text-ink">{p.name}</h1>
         <p className="mt-1 text-ink/70">{p.country}</p>
         <p className="mt-5 max-w-prose text-xl leading-8 text-ink">{p.fact}</p>

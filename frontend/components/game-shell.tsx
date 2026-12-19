@@ -10,7 +10,7 @@ export function GameShell({ title, subtitle, children }: { title: string; subtit
         <p className="mt-1 text-ink/70">{subtitle}</p>
         <div className="mt-6">{children}</div>
         <p className="mt-10">
-          <Link href="/" className="font-medium text-rose-700 underline underline-offset-4 hover:text-rose-900">
+          <Link href="/journey" className="font-medium text-rose-700 underline underline-offset-4 hover:text-rose-900">
             Back to your journey
           </Link>
         </p>

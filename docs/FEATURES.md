@@ -28,7 +28,8 @@ Each of those calls `pourFlight("lesson" | "cards" | "play")` from `lib/flight.t
 
 What the learner sees:
 
-- **Home** (`app/page.tsx`, `components/flight/journey.tsx`): one road. Each day it reads: a lesson, then a stop for five review cards, then a stop for the day's game, then the next lesson. Finished stops have a tick, the one to do has the button, later lessons are locked. Region lessons show their countries' flags. The day's game takes turns between four games (`GAMES` in `lib/flight.ts`). There is no Lessons page and no Play tab; `/learn` sends people to home, and `/play` (all games and review decks) is linked under the road.
+- **Home** (`app/page.tsx`, `components/flight/home-card.tsx`): one card that fits on one screen. It names the next thing to do, shows how many of the 34 lessons are done, and has one button (Start, Continue, or See your journey) that opens the journey.
+- **The journey** (`/journey`, `app/journey/page.tsx`, `components/flight/journey.tsx`): one road. Each day it reads: a lesson, then a stop for five review cards, then a stop for the day's game, then the next lesson. Finished stops have a tick, the one to do has the button, later lessons are locked. Region lessons show their countries' flags. The day's game takes turns between four games (`GAMES` in `lib/flight.ts`). There is no Lessons page and no Play tab; `/learn` sends people to the journey, and `/play` (all games and review decks) is linked under the road.
 - **After a lesson, a review or the puzzle**: how the day stands and a button for the next part (`components/flight/flight-status.tsx`).
 - **In the menu on every page**: one badge with the days in a row and the level (`components/level-chip.tsx`). It is not a link.
 
@@ -57,7 +58,8 @@ Each row can be removed on its own unless "Needs" says otherwise.
 
 | Feature | Page | Main files | Needs |
 | --- | --- | --- | --- |
-| Home: today and the journey | `/` | `app/page.tsx`, `components/flight/journey.tsx`, `lib/flight.ts` | Lessons, review cards |
+| Home: one card and one button | `/` | `app/page.tsx`, `components/flight/home-card.tsx`, `lib/flight.ts` | The journey |
+| The journey | `/journey` | `app/journey/page.tsx`, `components/flight/journey.tsx`, `lib/flight.ts` | Lessons, review cards, games |
 | Lessons (34) | `/learn/taste/…`, `/learn/grapes/…`, `/learn/regions/…` | Text in `content/learn/*.ts`; page `app/learn/[track]/[slug]/page.tsx`; steps `components/learn/lesson-steps.tsx`; quiz `components/learn/lesson-quiz.tsx` | |
 | How wine is made, with the simulator | `/learn/winemaking` | `content/learn/winemaking.ts`, `components/learn/making-steps.tsx`, `components/learn/wine-simulator.tsx` | Simulator: `/api/simulate` (Groq) |
 | Wine history | `/learn/history` | `content/learn/history.ts`, `components/learn/history-timeline.tsx` | |
