@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Nav } from "@/components/nav"
 
 export function GameShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
@@ -8,6 +9,11 @@ export function GameShell({ title, subtitle, children }: { title: string; subtit
         <h1 className="text-4xl text-ink">{title}</h1>
         <p className="mt-1 text-ink/70">{subtitle}</p>
         <div className="mt-6">{children}</div>
+        <p className="mt-10">
+          <Link href="/" className="font-medium text-rose-700 underline underline-offset-4 hover:text-rose-900">
+            Back to your journey
+          </Link>
+        </p>
       </main>
     </div>
   )

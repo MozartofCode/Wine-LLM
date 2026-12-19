@@ -32,6 +32,14 @@ export interface FlightView {
 
 const STEPS = PATH.flatMap((s) => s.steps)
 
+/** One game a day, in turn. Any game counts; this is the one the road points to. */
+const GAMES = [
+  { href: "/play/blind", title: "Guess the Grape" },
+  { href: "/play/map-drop", title: "Map Drop" },
+  { href: "/play/grape-match", title: "Grape Match" },
+  { href: "/play/higher-lower", title: "Higher or Lower" },
+]
+
 function dayNumber(key: string): number {
   const [y, m, d] = key.split("-").map(Number)
   return Math.round(Date.UTC(y, m - 1, d) / 86_400_000)
@@ -47,6 +55,7 @@ export function flightView(p: Progress, today = localDayKey()): FlightView {
   // With the course finished, a lesson check to retake, a different one each day.
   const lesson = upNext ?? STEPS[dayNumber(today) % STEPS.length]
   const left = FLIGHT_CARDS - f.cards
+  const game = GAMES[dayNumber(today) % GAMES.length]
   // Some days nothing is due and nothing is new. That isn't the learner's fault.
   const nothingToReview = left > 0 && buildSession(p.cards, p.stamps, today).length === 0
 
@@ -72,9 +81,9 @@ export function flightView(p: Progress, today = localDayKey()): FlightView {
     {
       id: "play",
       label: "Play",
-      title: "Guess today's grape",
-      about: "Or any other game",
-      href: "/play/blind",
+      title: game.title,
+      about: "Today's game",
+      href: game.href,
       done: f.play,
       color: "#EBA08F",
     },

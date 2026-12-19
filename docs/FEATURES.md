@@ -28,7 +28,7 @@ Each of those calls `pourFlight("lesson" | "cards" | "play")` from `lib/flight.t
 
 What the learner sees:
 
-- **Home** (`app/page.tsx`): one line for today's three parts (`components/flight/today.tsx`), then the journey (`components/flight/journey.tsx`): every lesson as a stop on one road. Finished stops have a tick, the next one has the Start button, later ones are locked. Region lessons show their countries' flags. There is no separate Lessons page; `/learn` sends people to home.
+- **Home** (`app/page.tsx`, `components/flight/journey.tsx`): one road. Each day it reads: a lesson, then a stop for five review cards, then a stop for the day's game, then the next lesson. Finished stops have a tick, the one to do has the button, later lessons are locked. Region lessons show their countries' flags. The day's game takes turns between four games (`GAMES` in `lib/flight.ts`). There is no Lessons page and no Play tab; `/learn` sends people to home, and `/play` (all games and review decks) is linked under the road.
 - **After a lesson, a review or the puzzle**: how the day stands and a button for the next part (`components/flight/flight-status.tsx`).
 - **In the menu on every page**: the streak and the level (`components/level-chip.tsx`).
 
@@ -57,7 +57,7 @@ Each row can be removed on its own unless "Needs" says otherwise.
 
 | Feature | Page | Main files | Needs |
 | --- | --- | --- | --- |
-| Home: today and the journey | `/` | `app/page.tsx`, `components/flight/today.tsx`, `components/flight/journey.tsx`, `lib/flight.ts` | Lessons, review cards |
+| Home: today and the journey | `/` | `app/page.tsx`, `components/flight/journey.tsx`, `lib/flight.ts` | Lessons, review cards |
 | Lessons (34) | `/learn/taste/…`, `/learn/grapes/…`, `/learn/regions/…` | Text in `content/learn/*.ts`; page `app/learn/[track]/[slug]/page.tsx`; steps `components/learn/lesson-steps.tsx`; quiz `components/learn/lesson-quiz.tsx` | |
 | How wine is made, with the simulator | `/learn/winemaking` | `content/learn/winemaking.ts`, `components/learn/making-steps.tsx`, `components/learn/wine-simulator.tsx` | Simulator: `/api/simulate` (Groq) |
 | Wine history | `/learn/history` | `content/learn/history.ts`, `components/learn/history-timeline.tsx` | |
@@ -70,7 +70,7 @@ To add a lesson: add an entry to the right file in `content/learn/`, then add it
 
 | Feature | Page | Main files | Needs |
 | --- | --- | --- | --- |
-| Play hub | `/play` | `app/play/page.tsx` (the `GAMES` list is the tile menu) | |
+| All games and practice | `/play` | `app/play/page.tsx` (the `GAMES` list is the tile menu). Not in the menu; linked under the road on home | |
 | Guess the Grape (daily) | `/play`, `/play/blind`, `/today` | `components/blind-guess.tsx`, `API/games/blind.py` | `/api/daily/blind` |
 | Grape Match | `/play/grape-match` | `app/play/grape-match/page.tsx`, `components/game-shell.tsx` | `/api/play/grape-match` |
 | Higher or Lower | `/play/higher-lower` | `app/play/higher-lower/page.tsx` | `/api/play/random-wines` |
@@ -110,7 +110,7 @@ The row of tabs above these pages is `components/explore-tools.tsx`.
 
 | Feature | Where |
 | --- | --- |
-| Menus | `components/nav.tsx` (top and phone bar: Learn, Play, Explore, My Cellar), `components/site-footer.tsx` |
+| Menus | `components/nav.tsx` (top and phone bar: Learn, Explore, My Cellar), `components/site-footer.tsx` |
 | About, terms, privacy, credits | `app/about`, `app/terms`, `app/privacy`, `app/credits`, shared layout `components/info-page.tsx` |
 | Site name and address | `lib/brand.ts`, `lib/site.ts` |
 | Colors and fonts | `tailwind.config.ts`, `app/layout.tsx`; button looks in `lib/button-styles.ts`; the glass drawing in `components/glass.tsx` |

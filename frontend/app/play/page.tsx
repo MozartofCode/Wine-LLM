@@ -28,7 +28,7 @@ export default async function PlayPage() {
     <>
       <Nav />
       <main className="container mx-auto max-w-5xl px-4 py-10 sm:py-14">
-        <h1 className="mb-6 text-4xl text-ink">Play</h1>
+        <h1 className="mb-6 text-4xl text-ink">Games and practice</h1>
 
         <div className="grid items-start gap-5 lg:grid-cols-[1.5fr_1fr]">
           <div className="rounded-3xl border border-ink/10 bg-white p-5 sm:p-8">
