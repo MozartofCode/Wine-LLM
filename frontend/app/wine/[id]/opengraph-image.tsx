@@ -1,3 +1,4 @@
+import { roughPrice } from "@/lib/wine-format"
 import { BRAND } from "@/lib/brand"
 import { ImageResponse } from "next/og"
 import { siteFetch } from "@/lib/site-fetch"
@@ -20,7 +21,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
 
   const subtitle = wine
     ? [wine.variety, wine.country].filter(Boolean).join(" · ") +
-      (wine.price != null ? ` · $${Math.round(wine.price)}` : "")
+      (wine.price != null ? ` · ${roughPrice(wine.price)}` : "")
     : ""
 
   return new ImageResponse(

@@ -1,5 +1,6 @@
 "use client"
 
+import { roughPrice } from "@/lib/wine-format"
 import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import { useMemo, useState } from "react"
@@ -22,7 +23,7 @@ interface Clue {
 function buildClues(p: BlindPuzzle): Clue[] {
   const { price, points, country, province } = p.clues
   return [
-    { label: "Price", value: price != null ? `$${Math.round(price)}` : "Unknown" },
+    { label: "Price", value: price != null ? roughPrice(price) : "Unknown" },
     { label: "Critic score", value: points != null ? `${points} / 100` : "Unknown" },
     { label: "Country", value: country ? `${getCountryFlag(country)} ${country}` : "Unknown" },
     { label: "Region", value: province ?? "Unknown" },

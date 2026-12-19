@@ -1,3 +1,4 @@
+import { roughPrice } from "@/lib/wine-format"
 import { describe, expect, it } from "vitest"
 import { readFilters, writeFilters } from "@/lib/explore-params"
 
@@ -17,5 +18,15 @@ describe("explorer address", () => {
     expect(roundTrip("sort=points_desc&page=1")).toBe("")
     expect(roundTrip("page=99999")).toBe("page=100")
     expect(roundTrip("sort=drop&page=-4&price_min=abc&price_max=-5&variety=")).toBe("")
+  })
+})
+
+describe("rough prices", () => {
+  it("rounds to a friendly number with a ~ sign", () => {
+    expect(roughPrice(11)).toBe("~$10")
+    expect(roughPrice(13)).toBe("~$15")
+    expect(roughPrice(4)).toBe("~$5")
+    expect(roughPrice(117)).toBe("~$120")
+    expect(roughPrice(1480)).toBe("~$1,500")
   })
 })

@@ -4,7 +4,7 @@ import Link from "next/link"
 import { STYLE_COLORS, Glass } from "@/components/glass"
 import { RatingDots } from "@/components/rating-input"
 import { primary, secondary, textLink } from "@/lib/button-styles"
-import { formatDay, shortWineTitle } from "@/lib/wine-format"
+import { formatDay, shortWineTitle, roughPrice } from "@/lib/wine-format"
 import { type SavedWine, type Tasting } from "@/lib/cellar"
 import { logWine, removeTasting, toggleSaved } from "@/lib/progress"
 import { getWineCategory } from "@/lib/wine-visual"
@@ -50,7 +50,7 @@ export function ToTry({ saved }: { saved: SavedWine[] }) {
             <Link href={`/wine/${w.id}`} className="font-semibold text-ink hover:underline">
               {shortWineTitle(w.title)}
             </Link>
-            <p className="text-sm text-ink/65">{[w.variety, w.country, w.price != null && `$${Math.round(w.price)} in 2017`].filter(Boolean).join(", ")}</p>
+            <p className="text-sm text-ink/65">{[w.variety, w.country, w.price != null && roughPrice(w.price)].filter(Boolean).join(", ")}</p>
           </div>
           <div className="flex gap-2">
             <button type="button" onClick={() => logWine(w)} className={small}>

@@ -1,3 +1,4 @@
+import { roughPrice } from "@/lib/wine-format"
 import Link from "next/link"
 import { ScrollText, Sparkles, Wine as WineIcon, Volume2, ArrowRight, Gamepad2 } from "lucide-react"
 import { Nav } from "@/components/nav"
@@ -127,7 +128,7 @@ export default async function TodayPage() {
                   {weekendPick.title}
                 </Link>
                 <p className="mt-1 text-sm text-rose-700">
-                  {weekendPick.price != null && `$${Math.round(weekendPick.price)} · `}
+                  {weekendPick.price != null && `${roughPrice(weekendPick.price)} · `}
                   {weekendPick.points} points
                 </p>
                 <p className="mt-3 text-sm text-gray-700">{theme.placeTip}</p>

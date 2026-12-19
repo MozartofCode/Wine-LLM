@@ -3,7 +3,7 @@ import type { Wine } from "@/lib/types"
 import { Glass, STYLE_COLORS } from "@/components/glass"
 import { SaveButton } from "@/components/save-button"
 import { getWineCategory } from "@/lib/wine-visual"
-import { shortWineTitle } from "@/lib/wine-format"
+import { shortWineTitle, roughPrice } from "@/lib/wine-format"
 
 /** The whole card opens the wine; the bookmark sits above that link. */
 export function WineCard({ wine }: { wine: Wine }) {
@@ -25,7 +25,7 @@ export function WineCard({ wine }: { wine: Wine }) {
         <span className="relative z-10">
           <SaveButton wine={wine} />
         </span>
-        {wine.price != null && <span className="font-semibold text-ink">${wine.price.toFixed(0)}</span>}
+        {wine.price != null && <span className="font-semibold text-ink">{roughPrice(wine.price)}</span>}
       </div>
     </article>
   )

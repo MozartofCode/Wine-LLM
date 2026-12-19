@@ -8,7 +8,7 @@ import { primary, textLink } from "@/lib/button-styles"
 import { BAGS, getTheme, nightItems, type Night, type NightItem } from "@/lib/night"
 import { setNight } from "@/lib/progress"
 import type { Wine } from "@/lib/types"
-import { shortWineTitle } from "@/lib/wine-format"
+import { shortWineTitle, roughPrice } from "@/lib/wine-format"
 
 export function Shopping({ night }: { night: Night }) {
   const theme = getTheme(night.theme)!
@@ -91,7 +91,7 @@ function Example({ item, budget }: { item: NightItem; budget?: number }) {
           <Link href={`/wine/${wine.id}`} target="_blank" className={textLink}>
             {shortWineTitle(wine.title)}
           </Link>
-          {wine.price != null && `, $${Math.round(wine.price)}`}
+          {wine.price != null && `, ${roughPrice(wine.price)}`}
         </>
       )}
     </p>

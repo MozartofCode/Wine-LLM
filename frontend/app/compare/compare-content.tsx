@@ -13,14 +13,14 @@ import { Award, DollarSign, Grape, MapPin, Building2, FileText, Plus, X } from "
 import { parseIdsParam, fetchWinesByIds } from "@/lib/wine-ids"
 import { getWineCategory } from "@/lib/wine-visual"
 import { Glass, STYLE_COLORS } from "@/components/glass"
-import { shortWineTitle } from "@/lib/wine-format"
+import { shortWineTitle, roughPrice } from "@/lib/wine-format"
 import type { Wine } from "@/lib/types"
 
 const MAX_COMPARE = 3
 
 const ROWS: { label: string; icon: typeof DollarSign; render: (w: Wine) => React.ReactNode }[] = [
   { label: "Score", icon: Award, render: (w) => (w.points != null ? `${w.points} / 100` : "—") },
-  { label: "Price", icon: DollarSign, render: (w) => (w.price != null ? `$${w.price.toFixed(0)}` : "—") },
+  { label: "Price", icon: DollarSign, render: (w) => (w.price != null ? roughPrice(w.price) : "") },
   { label: "Variety", icon: Grape, render: (w) => w.variety || "—" },
   {
     label: "Region",

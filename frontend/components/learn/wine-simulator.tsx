@@ -8,7 +8,7 @@ import { API_URL } from "@/lib/api"
 import type { Wine } from "@/lib/types"
 import { addStamp, markDailyActivity } from "@/lib/progress"
 import { pourFlight } from "@/lib/flight"
-import { shortWineTitle } from "@/lib/wine-format"
+import { shortWineTitle, roughPrice } from "@/lib/wine-format"
 import { lessonStamp } from "@/content/learn"
 import { SIM_AGING, SIM_CLIMATES, SIM_GRAPES, SIM_HARVEST, SIM_OAK, SIM_SKIN } from "@/content/learn/winemaking"
 
@@ -168,7 +168,7 @@ export function WineSimulator() {
             </Link>
             <p className="text-sm text-rose-800">
               {[match.variety, match.province, match.country].filter(Boolean).join(" · ")}
-              {match.price != null && ` · $${Math.round(match.price)}`}
+              {match.price != null && ` · ${roughPrice(match.price)}`}
             </p>
             <p className="mt-2 line-clamp-3 text-sm text-gray-700">{match.description}</p>
           </div>

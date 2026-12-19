@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { Input } from "@/components/ui/input"
 import { API_URL } from "@/lib/api"
-import { shortWineTitle } from "@/lib/wine-format"
+import { shortWineTitle, roughPrice } from "@/lib/wine-format"
 import type { Wine } from "@/lib/types"
 
 interface WinePickerInputProps {
@@ -66,7 +66,7 @@ export function WinePickerInput({ excludeIds, onSelect, label = "Find a wine to 
               className="w-full border-b border-ink/10 px-4 py-2.5 text-left last:border-0 hover:bg-paper"
             >
               <span className="block text-sm font-medium text-ink">{shortWineTitle(wine.title)}</span>
-              <span className="text-sm text-ink/65">{[wine.variety, wine.price != null && `$${wine.price.toFixed(0)}`].filter(Boolean).join(", ")}</span>
+              <span className="text-sm text-ink/65">{[wine.variety, wine.price != null && roughPrice(wine.price)].filter(Boolean).join(", ")}</span>
             </button>
           ))}
           {matches.length === 0 && (

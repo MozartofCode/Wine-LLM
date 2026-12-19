@@ -1,5 +1,6 @@
 "use client"
 
+import { roughPrice } from "@/lib/wine-format"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { WineStrip } from "@/components/wine-strip"
@@ -31,7 +32,7 @@ export function WineDetailContent({ wine, similar }: WineDetailContentProps) {
             <p className="text-rose-700 mt-2">
               {wine.variety || "Wine"}
               {wine.winery ? ` · ${wine.winery}` : ""}
-              {wine.price != null ? ` · $${wine.price.toFixed(0)}` : ""}
+              {wine.price != null ? ` · ${roughPrice(wine.price)}` : ""}
             </p>
 
             <p className="text-sm text-gray-500 mt-1">
