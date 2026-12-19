@@ -101,14 +101,3 @@ export function pourFlight(part: FlightPart) {
     track("flight_finished")
   }
 }
-
-/** Monday to Sunday of this week, and whether each was a learning day. */
-export function weekOf(daysPlayed: string[], today = localDayKey()): { key: string; letter: string; played: boolean; isToday: boolean; ahead: boolean }[] {
-  const [y, m, d] = today.split("-").map(Number)
-  const weekday = (new Date(y, m - 1, d).getDay() + 6) % 7
-  const played = new Set(daysPlayed)
-  return ["M", "T", "W", "T", "F", "S", "S"].map((letter, i) => {
-    const key = localDayKey(new Date(y, m - 1, d - weekday + i))
-    return { key, letter, played: played.has(key), isToday: key === today, ahead: key > today }
-  })
-}

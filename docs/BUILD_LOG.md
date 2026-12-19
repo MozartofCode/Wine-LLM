@@ -285,3 +285,5 @@ Six first-time name searches hit the database's 8-second limit in the minutes af
 **Checked.** 83 website tests pass (12 new, for the flight, the week, points, badges, loading old progress and merging). A script played a whole day on a phone-sized screen: lesson, five cards, puzzle, with the streak going from 2 to 3 and the flight recorded. All 38 pages at 375 and 1280 px have no problems.
 
 **Not checked.** Whether a daily flight brings people back. TODO: once there are visitors, compare `flight_finished` with `weekly_returning`. Whether ten minutes is the right size is a guess, not a measurement.
+
+**Simplified on 18 December 2026.** Bertan found the first version of the Today page crowded. It is now one card: the next thing to do, one button, and three glasses for the day's parts. The streak panel, level bar, path of glasses and feature tiles were removed from it. The streak and level stay in the menu, the lessons on the Lessons page, and the other features in the menu.

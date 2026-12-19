@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { flightView, weekOf } from "@/lib/flight"
+import { flightView } from "@/lib/flight"
 import { mergeProgress } from "@/lib/merge-progress"
 import { withDefaults, type Progress } from "@/lib/progress"
 import { BADGES, POINTS, pointsFor } from "@/lib/rewards"
@@ -38,16 +38,6 @@ describe("today's flight", () => {
     const v = flightView(with_({ stamps }), DAY)
     expect(v.parts[0].about).toBe("Retake a lesson check")
     expect(v.parts[0].href).toMatch(/^\/learn\//)
-  })
-})
-
-describe("the week", () => {
-  it("runs Monday to Sunday and marks today", () => {
-    const week = weekOf(["2026-12-14", "2026-12-16"], DAY)
-    expect(week.map((d) => d.key)[0]).toBe("2026-12-14")
-    expect(week.map((d) => d.played)).toEqual([true, false, true, false, false, false, false])
-    expect(week.findIndex((d) => d.isToday)).toBe(3)
-    expect(week[4].ahead).toBe(true)
   })
 })
 

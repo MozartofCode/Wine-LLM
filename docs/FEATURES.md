@@ -24,11 +24,11 @@ The site is built around one habit. Each day has a flight of three small parts:
 | Recall | Answering 5 review cards | `components/study/review-session.tsx` |
 | Play | Finishing the daily puzzle or any game | `components/blind-guess.tsx` and each game page |
 
-Each of those calls `pourFlight("lesson" | "cards" | "play")` from `lib/flight.ts`. That file also decides what today's three parts are (`flightView`) and builds the week of streak dots (`weekOf`).
+Each of those calls `pourFlight("lesson" | "cards" | "play")` from `lib/flight.ts`. That file also decides what today's three parts are (`flightView`).
 
 What the learner sees:
 
-- **Home** (`app/page.tsx`): today's flight and the streak (`components/flight/flight-card.tsx`, `week-strip.tsx`), then the course as a path of glasses, one per lesson (`components/home/journey.tsx`), then the side features as tiles.
+- **Home** (`app/page.tsx`, `components/flight/today.tsx`): one card with the next thing to do, one button, and three glasses for today's parts. Nothing else.
 - **After a lesson, a review or the puzzle**: how the day stands and a button for the next part (`components/flight/flight-status.tsx`).
 - **In the menu on every page**: the streak and the level (`components/level-chip.tsx`).
 
@@ -57,7 +57,7 @@ Each row can be removed on its own unless "Needs" says otherwise.
 
 | Feature | Page | Main files | Needs |
 | --- | --- | --- | --- |
-| Home: today's flight and the path | `/` | `app/page.tsx`, `components/flight/*`, `components/home/journey.tsx`, `lib/flight.ts` | Lessons, review cards |
+| Home: the next thing to do | `/` | `app/page.tsx`, `components/flight/today.tsx`, `lib/flight.ts` | Lessons, review cards |
 | All lessons as a list | `/learn` | `components/learn/learning-path.tsx`, order in `lib/study/path.ts` | Lessons |
 | Lessons (34) | `/learn/taste/…`, `/learn/grapes/…`, `/learn/regions/…` | Text in `content/learn/*.ts`; page `app/learn/[track]/[slug]/page.tsx`; steps `components/learn/lesson-steps.tsx`; quiz `components/learn/lesson-quiz.tsx` | |
 | How wine is made, with the simulator | `/learn/winemaking` | `content/learn/winemaking.ts`, `components/learn/making-steps.tsx`, `components/learn/wine-simulator.tsx` | Simulator: `/api/simulate` (Groq) |
