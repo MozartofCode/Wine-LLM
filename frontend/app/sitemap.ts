@@ -26,7 +26,6 @@ const ROUTES = [
   "/pair",
   "/compare",
   "/map",
-  "/learn",
   "/learn/taste",
   "/learn/grapes",
   "/learn/regions",

@@ -20,10 +20,10 @@ export default function PlacesPage() {
   const pages = new Map(PLACE_PAGES.map((p) => [p.name, `/learn/places/${p.slug}`]))
   return (
     <div className="min-h-screen">
-      <JsonLd graph={[breadcrumbs([["The course", "/learn"], ["Places", "/learn/places"]])]} />
+      <JsonLd graph={[breadcrumbs([["The course", "/"], ["Places", "/learn/places"]])]} />
       <Nav />
       <main className="container mx-auto max-w-4xl px-4 py-8 sm:py-10">
-        <Breadcrumb items={[["The course", "/learn"], ["Regions", "/learn/regions"]]} />
+        <Breadcrumb items={[["The course", "/"], ["Regions", "/learn/regions"]]} />
         <h1 className="mt-3 text-4xl text-ink">Places to know</h1>
         <p className="mt-2 max-w-prose text-ink/70">
           {regions.length} regions in {countries.length} countries. You can also{" "}

@@ -42,7 +42,7 @@ export function FlightStatus({ here }: { here?: "lesson" | "cards" | "play" }) {
           </Link>
         ) : (
           <Link href="/" className={primary}>
-            See your path
+            Back to your journey
           </Link>
         )}
         {next && (

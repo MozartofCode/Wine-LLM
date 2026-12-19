@@ -37,12 +37,12 @@ export default async function TermPage({ params }: Props) {
             url: absolute(path),
             inDefinedTermSet: { "@type": "DefinedTermSet", name: "Wine glossary", url: absolute("/learn/glossary") },
           },
-          breadcrumbs([["The course", "/learn"], ["Glossary", "/learn/glossary"], [t.term, path]]),
+          breadcrumbs([["The course", "/"], ["Glossary", "/learn/glossary"], [t.term, path]]),
         ]}
       />
       <Nav />
       <main className="container mx-auto max-w-3xl px-4 py-10">
-        <Breadcrumb items={[["The course", "/learn"], ["Glossary", "/learn/glossary"]]} />
+        <Breadcrumb items={[["The course", "/"], ["Glossary", "/learn/glossary"]]} />
         <h1 className="mt-3 text-4xl text-ink">{t.term}</h1>
         <p className="mt-1 text-ink/70">Say it: {t.say}</p>
         <p className="mt-5 max-w-prose text-xl leading-8 text-ink">{t.def}</p>

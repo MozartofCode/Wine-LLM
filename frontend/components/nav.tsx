@@ -3,7 +3,7 @@
 import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Compass, Dices, GraduationCap, Grape, Wine, type LucideIcon } from "lucide-react"
+import { Compass, Dices, GraduationCap, Wine, type LucideIcon } from "lucide-react"
 import { Glass } from "@/components/glass"
 import { LevelChip, StreakChip } from "@/components/level-chip"
 
@@ -16,8 +16,7 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-  { href: "/", label: "Today", icon: Grape },
-  { href: "/learn", label: "Lessons", icon: GraduationCap },
+  { href: "/", label: "Learn", icon: GraduationCap, also: ["/learn"] },
   { href: "/play", label: "Play", icon: Dices, also: ["/practice", "/today", "/night"] },
   { href: "/explore", label: "Explore", icon: Compass, also: ["/chat", "/wine", "/compare", "/map", "/pair", "/quiz", "/near"] },
   { href: "/cellar", label: "My Cellar", icon: Wine, also: ["/taste"] },
@@ -64,7 +63,7 @@ export function Nav() {
 
       {/* Phones: the five sections stay within thumb's reach. */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-ink/10 bg-white pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-ink/10 bg-white pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
         aria-label="Main"
       >
         {NAV.map((item) => {

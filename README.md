@@ -29,7 +29,7 @@ The main thing is a daily flight: one short lesson, five review cards and a quic
 
 | | |
 |---|---|
-| **Home**<br><img src="docs/media/home.png" alt="Home"> | **Learn: the whole course**<br><img src="docs/media/learn.png" alt="Learn: the whole course"> |
+| **Home**<br><img src="docs/media/home.png" alt="Home"> | **The journey**<br><img src="docs/media/learn.png" alt="The journey of lessons"> |
 | **A grape lesson**<br><img src="docs/media/lesson.png" alt="A grape lesson"> | **Play**<br><img src="docs/media/play.png" alt="Play"> |
 | **Ask the wine guide**<br><img src="docs/media/ask.png" alt="Ask the wine guide"> | **Explore**<br><img src="docs/media/explore.png" alt="Explore"> |
 | **World map**<br><img src="docs/media/map.png" alt="World map"> | **A wine's page**<br><img src="docs/media/wine.png" alt="A wine's page"> |

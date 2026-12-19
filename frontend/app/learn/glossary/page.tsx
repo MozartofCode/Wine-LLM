@@ -31,12 +31,12 @@ export default function GlossaryPage() {
               url: absolute(pages[g.term] ?? `/learn/glossary#${encodeURIComponent(termAnchor(g.term))}`),
             })),
           },
-          breadcrumbs([["The course", "/learn"], ["Glossary", "/learn/glossary"]]),
+          breadcrumbs([["The course", "/"], ["Glossary", "/learn/glossary"]]),
         ]}
       />
       <Nav />
       <main className="container mx-auto max-w-3xl px-4 py-10">
-        <Link href="/learn" className="text-sm font-medium text-rose-600 hover:text-rose-800">
+        <Link href="/" className="text-sm font-medium text-rose-600 hover:text-rose-800">
           ← The course
         </Link>
         <h1 className="mt-2 text-4xl text-ink">Glossary</h1>

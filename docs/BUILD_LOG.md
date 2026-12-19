@@ -287,3 +287,7 @@ Six first-time name searches hit the database's 8-second limit in the minutes af
 **Not checked.** Whether a daily flight brings people back. TODO: once there are visitors, compare `flight_finished` with `weekly_returning`. Whether ten minutes is the right size is a guess, not a measurement.
 
 **Simplified on 18 December 2026.** Bertan found the first version of the Today page crowded. It is now one card: the next thing to do, one button, and three glasses for the day's parts. The streak panel, level bar, path of glasses and feature tiles were removed from it. The streak and level stay in the menu, the lessons on the Lessons page, and the other features in the menu.
+
+**One journey, 18 December 2026.** Bertan asked for Today and Lessons to be one thing, a journey from stop to stop. Home is now a single road of lessons: done ones ticked, the next one with the Start button, later ones locked, and flags on the region lessons. The Lessons page is gone (`/learn` redirects to home) and the menu is Learn, Play, Explore, My Cellar. Locking is in the journey only: a lesson's own address still opens, so links from the glossary, wine pages and search engines keep working.
+
+**Removed the same day.** The "Look it up on Wine-Searcher" button on wine pages. The site no longer links to anywhere a wine can be bought. Prices shown are the ones in the 2017 review dataset.

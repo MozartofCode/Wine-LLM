@@ -7,7 +7,7 @@ import { WineVisualPanel } from "@/components/wine-visual-panel"
 import { ShareButton } from "@/components/share-button"
 import { WineLearnLinks } from "@/components/wine-learn-links"
 import type { Wine } from "@/lib/types"
-import { ArrowLeft, ExternalLink } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 
 interface WineDetailContentProps {
   wine: Wine
@@ -15,7 +15,6 @@ interface WineDetailContentProps {
 }
 
 export function WineDetailContent({ wine, similar }: WineDetailContentProps) {
-  const searchUrl = `https://www.wine-searcher.com/find/${encodeURIComponent(wine.title)}`
   const askPrompt = `Please tell me about ${wine.title}`
 
   return (
@@ -52,11 +51,6 @@ export function WineDetailContent({ wine, similar }: WineDetailContentProps) {
         <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild className="bg-rose-700 hover:bg-rose-800">
             <Link href={`/chat?prompt=${encodeURIComponent(askPrompt)}`}>Ask about this wine</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <a href={searchUrl} target="_blank" rel="noopener noreferrer">
-              Look it up on Wine-Searcher <ExternalLink className="h-4 w-4 ml-1" />
-            </a>
           </Button>
           <ShareButton title={wine.title} text={`Check out this wine: ${wine.title}`} />
         </div>
