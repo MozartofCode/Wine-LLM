@@ -30,7 +30,7 @@ What the learner sees:
 
 - **Home** (`app/page.tsx`, `components/flight/journey.tsx`): one road. Each day it reads: a lesson, then a stop for five review cards, then a stop for the day's game, then the next lesson. Finished stops have a tick, the one to do has the button, later lessons are locked. Region lessons show their countries' flags. The day's game takes turns between four games (`GAMES` in `lib/flight.ts`). There is no Lessons page and no Play tab; `/learn` sends people to home, and `/play` (all games and review decks) is linked under the road.
 - **After a lesson, a review or the puzzle**: how the day stands and a button for the next part (`components/flight/flight-status.tsx`).
-- **In the menu on every page**: the streak and the level (`components/level-chip.tsx`).
+- **In the menu on every page**: one badge with the days in a row and the level (`components/level-chip.tsx`). It is not a link.
 
 Rules worth knowing before changing it:
 

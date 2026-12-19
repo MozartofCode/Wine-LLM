@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Compass, GraduationCap, Wine, type LucideIcon } from "lucide-react"
 import { Glass } from "@/components/glass"
-import { LevelChip, StreakChip } from "@/components/level-chip"
+import { LevelChip } from "@/components/level-chip"
 
 interface NavItem {
   href: string
@@ -53,10 +53,7 @@ export function Nav() {
               )
             })}
           </nav>
-          <div className="flex items-center gap-2">
-            <StreakChip />
-            <LevelChip />
-          </div>
+          <LevelChip />
         </div>
       </header>
 
